@@ -8,6 +8,7 @@ import pino from "pino";
 import qrcode from "qrcode-terminal";
 import dotenv from "dotenv";
 import { GoogleGenAI, Type } from "@google/genai";
+import { readFile, writeFile } from "node:fs/promises";
 import { USER_PREFERENCES } from "./config.js";
 
 dotenv.config();
@@ -16,6 +17,7 @@ dotenv.config();
 const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
 const DEBOUNCE_MS = 2500;
 const GEMINI_MODEL = process.env.GEMINI_MODEL || "gemini-flash-lite-latest";
+const SENT_LINKS_PATH = "./sent_links.json";
 
 const ALLOWED_GROUPS = new Set(
   (process.env.ALLOWED_GROUP_JIDS || "")
@@ -30,6 +32,86 @@ let messageSequence = 0;
 let activeSock = null;
 let isReconnecting = false;
 let reconnectTimer = null;
+let sentLinks = null;
+let sentLinksWrite = Promise.resolve();
+
+function normalizeMessageText(text) {
+  return text
+    .toLowerCase()
+    .replace(/[*_\u200B-\u200D\uFEFF]/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function markerPattern(marker) {
+  const escaped = marker.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/\s+/g, "\\s+");
+  return new RegExp(`(^|[^\\p{L}\\p{N}])${escaped}(?=$|[^\\p{L}\\p{N}])`, "iu");
+}
+
+function hasAnyMarker(text, markers) {
+  return markers.some((marker) => markerPattern(marker).test(text));
+}
+
+function shouldRejectDeterministically(messageText) {
+  const normalized = normalizeMessageText(messageText);
+  const hasEntryCue = hasAnyMarker(normalized, USER_PREFERENCES.entryLevelCues);
+  if (!hasEntryCue && hasAnyMarker(normalized, USER_PREFERENCES.nonTargetSeniorityMarkers)) {
+    return true;
+  }
+
+  const hasTargetRole = hasAnyMarker(normalized, USER_PREFERENCES.targetRoleMarkers);
+  return !hasTargetRole &&
+    hasAnyMarker(normalized, USER_PREFERENCES.nonTargetRoleMarkers);
+}
+
+function extractNormalizedLinks(messageText) {
+  const candidates = messageText.match(
+    /(?:https?:\/\/|www\.)[^\s<>"']+|\b(?:[a-z0-9-]+\.)+[a-z]{2,}(?:\/[^\s<>"']*)?/gi
+  ) || [];
+
+  return [...new Set(candidates.map((candidate) => {
+    const trimmed = candidate.replace(/[.,!?;:)}\]]+$/, "");
+    const withProtocol = /^https?:\/\//i.test(trimmed) ? trimmed : `https://${trimmed}`;
+    try {
+      const url = new URL(withProtocol);
+      const query = [...url.searchParams.entries()]
+        .filter(([key]) => !key.toLowerCase().startsWith("utm_"))
+        .sort(([keyA, valueA], [keyB, valueB]) =>
+          keyA.localeCompare(keyB) || valueA.localeCompare(valueB)
+        );
+      const pathname = url.pathname.replace(/\/+$/, "");
+      const search = new URLSearchParams(query).toString();
+      return `${url.origin}${pathname}${search ? `?${search}` : ""}`.toLowerCase();
+    } catch {
+      return null;
+    }
+  }).filter(Boolean))];
+}
+
+async function loadSentLinks() {
+  if (sentLinks !== null) return sentLinks;
+  try {
+    const contents = await readFile(SENT_LINKS_PATH, "utf8");
+    const parsed = JSON.parse(contents);
+    if (!Array.isArray(parsed) || parsed.some((link) => typeof link !== "string")) {
+      throw new Error(`${SENT_LINKS_PATH} must contain a JSON array of URLs`);
+    }
+    sentLinks = new Set(parsed);
+  } catch (err) {
+    if (err.code !== "ENOENT") throw err;
+    sentLinks = new Set();
+  }
+  return sentLinks;
+}
+
+async function persistSentLinks(links) {
+  const allSentLinks = await loadSentLinks();
+  for (const link of links) allSentLinks.add(link);
+  sentLinksWrite = sentLinksWrite.catch(() => {}).then(() =>
+    writeFile(SENT_LINKS_PATH, `${JSON.stringify([...allSentLinks], null, 2)}\n`)
+  );
+  await sentLinksWrite;
+}
 
 // --- Gemini request with retry for 503 / 429 ---
 async function callGeminiWithRetry(params, maxRetries = 4) {
@@ -71,7 +153,7 @@ Candidate profile:
 - Experience: up to ${USER_PREFERENCES.maxExperienceYears} years
 - Clear exclusions: ${USER_PREFERENCES.excludedKeywords.join(", ")}
 
-Return should_forward=true only for a job matching or plausibly/borderline matching this profile. Return false for clear non-jobs and obvious mismatches. If job or candidate fit is uncertain, return true. Do not extract, summarize, rewrite, or return any message fields.
+Decide confidently from the message when the evidence is clear. Return should_forward=false for roles clearly outside the target software/full-stack/backend/frontend/AI/LLM roles, or when a clearly stated experience requirement exceeds the ${USER_PREFERENCES.maxExperienceYears}-year cap. Return true for a matching role within the cap. If the role, seniority, or experience requirement is genuinely uncertain or ambiguous, return true rather than guessing. Do not extract, summarize, rewrite, or return any message fields.
 
 WhatsApp message text:
 ---
@@ -134,11 +216,18 @@ message: ${messageText}`;
     if (!res.ok) {
       const errText = await res.text();
       console.error("❌ שגיאה בשליחת הודעת טלגרם:", errText);
-    } else {
-      console.log(`✅ נשלחה התראה לטלגרם עבור ${groupName}.`);
+      return false;
     }
+    const result = await res.json();
+    if (result.ok !== true) {
+      console.error("❌ שגיאה בשליחת הודעת טלגרם:", JSON.stringify(result));
+      return false;
+    }
+    console.log(`✅ נשלחה התראה לטלגרם עבור ${groupName}.`);
+    return true;
   } catch (err) {
     console.error("❌ שגיאה בשליחת הודעת טלגרם:", err.message);
+    return false;
   }
 }
 
@@ -152,15 +241,24 @@ async function processBufferedMessages(bufferKey) {
   const messageText = parts.map((part) => part.text).filter(Boolean).join("\n");
   const imageBuffers = parts.flatMap((part) => part.images);
   try {
+    if (shouldRejectDeterministically(messageText)) return;
+    const links = extractNormalizedLinks(messageText);
+    const sentLinks = links.length ? await loadSentLinks() : new Set();
+    if (links.some((link) => sentLinks.has(link))) {
+      console.log("⏭️ הודעה עם קישור שכבר נשלח נדחתה.");
+      return;
+    }
+
     const shouldForward = await shouldForwardWithGemini(messageText, imageBuffers);
     if (shouldForward) {
-      await sendTelegramAlert(
+      const sent = await sendTelegramAlert(
         bundle.groupName,
         bundle.senderPhone,
         extractPhoneNumberFromText(messageText),
         bundle.date,
         messageText
       );
+      if (sent && links.length) await persistSentLinks(links);
     }
   } catch (err) {
     console.error("❌ שגיאה בסיווג או העברת הודעה:", err.message);
