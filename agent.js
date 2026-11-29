@@ -19,14 +19,19 @@ const DEBOUNCE_MS = 2500;
 const GEMINI_MODEL = process.env.GEMINI_MODEL || "gemini-flash-lite-latest";
 const SENT_LINKS_PATH = "./sent_links.json";
 
+function normalizeGroupJid(jid) {
+  return typeof jid === "string" ? jid.trim().toLowerCase() : "";
+}
+
 const ALLOWED_GROUPS = new Set(
   (process.env.ALLOWED_GROUP_JIDS || "")
     .split(",")
-    .map((s) => s.trim())
+    .map(normalizeGroupJid)
     .filter(Boolean)
 );
 
 const messageBuffers = new Map();
+const reportedUnallowedGroups = new Set();
 let messageSequence = 0;
 
 let activeSock = null;
@@ -243,15 +248,19 @@ async function processBufferedMessages(bufferKey) {
   const messageText = parts.map((part) => part.text).filter(Boolean).join("\n");
   const imageBuffers = parts.flatMap((part) => part.images);
   try {
-    if (shouldRejectDeterministically(messageText)) return;
+    if (shouldRejectDeterministically(messageText)) {
+      console.log(`⏭️ Forwarding decision: rejected by deterministic filter (group=${bundle.groupName}, chars=${messageText.length}).`);
+      return;
+    }
     const links = extractNormalizedLinks(messageText);
     const sentLinks = links.length ? await loadSentLinks() : new Set();
     if (links.some((link) => sentLinks.has(link))) {
-      console.log("⏭️ הודעה עם קישור שכבר נשלח נדחתה.");
+      console.log(`⏭️ Forwarding decision: duplicate link skipped (group=${bundle.groupName}).`);
       return;
     }
 
     const shouldForward = await shouldForwardWithGemini(messageText, imageBuffers);
+    console.log(`🧠 Forwarding decision: should_forward=${shouldForward} (group=${bundle.groupName}, chars=${messageText.length}, images=${imageBuffers.length}).`);
     if (shouldForward) {
       const sent = await sendTelegramAlert(
         bundle.groupName,
@@ -456,7 +465,8 @@ async function startWhatsAppAgent() {
       try {
         const groups = await sock.groupFetchAllParticipating();
         const watchedCount = Object.values(groups).filter(
-          (g) => ALLOWED_GROUPS.size === 0 || ALLOWED_GROUPS.has(g.id)
+          (g) => ALLOWED_GROUPS.size === 0 ||
+            ALLOWED_GROUPS.has(normalizeGroupJid(g.id))
         ).length;
         console.log(`🎧 מאזין ל-${watchedCount} קבוצות משרות בזמן אמת...`);
       } catch (err) {
@@ -465,11 +475,18 @@ async function startWhatsAppAgent() {
     }
   });
 
-  sock.ev.on("messages.upsert", async ({ messages }) => {
+  sock.ev.on("messages.upsert", async ({ messages, type }) => {
     for (const msg of messages) {
       const remoteJid = msg.key.remoteJid;
-      if (!remoteJid || !remoteJid.endsWith("@g.us")) continue;
-      if (ALLOWED_GROUPS.size > 0 && !ALLOWED_GROUPS.has(remoteJid)) continue;
+      const normalizedRemoteJid = normalizeGroupJid(remoteJid);
+      if (!normalizedRemoteJid.endsWith("@g.us")) continue;
+      if (ALLOWED_GROUPS.size > 0 && !ALLOWED_GROUPS.has(normalizedRemoteJid)) {
+        if (!reportedUnallowedGroups.has(normalizedRemoteJid)) {
+          reportedUnallowedGroups.add(normalizedRemoteJid);
+          console.log(`⏭️ Group message ignored: JID is not in ALLOWED_GROUP_JIDS (${normalizedRemoteJid}).`);
+        }
+        continue;
+      }
 
       const content = unwrapMessageContent(msg.message);
       const messageText =
@@ -481,6 +498,7 @@ async function startWhatsAppAgent() {
         "";
 
       const isImage = Boolean(content.imageMessage);
+      console.log(`📥 Incoming allowed-group message: group=${normalizedRemoteJid}, upsert=${type || "unknown"}, fromMe=${Boolean(msg.key.fromMe)}, content=${Object.keys(content).join(",") || "none"}, chars=${messageText.length}.`);
       const senderJid = msg.key.participant || msg.key.participantAlt || msg.participant || "";
       const sequence = messageSequence++;
       const bufferKey = `${remoteJid}_${senderJid || msg.key.id || `unknown_${sequence}`}`;
@@ -503,6 +521,7 @@ async function startWhatsAppAgent() {
       const part = { sequence, text: messageText, images: [] };
       bundle.parts.push(part);
       bundle.pending++;
+      console.log(`📦 Message buffered: group=${normalizedRemoteJid}, parts=${bundle.parts.length}, pending=${bundle.pending}.`);
       if (bundle.timer) clearTimeout(bundle.timer);
 
       if (bundle.parts.length === 1) {
