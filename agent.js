@@ -113,18 +113,20 @@ async function persistSentLinks(links) {
   await sentLinksWrite;
 }
 
-// --- Gemini request with retry for 503 / 429 ---
+// --- Gemini request with retry for transient failures ---
 async function callGeminiWithRetry(params, maxRetries = 4) {
   for (let attempt = 1; attempt <= maxRetries; attempt++) {
     try {
       return await ai.models.generateContent(params);
     } catch (err) {
       const serialized = `${err?.message || ""} ${JSON.stringify(err || {})}`;
+      const normalizedError = serialized.toLowerCase();
       const isRetryable =
         serialized.includes("503") ||
         serialized.includes("429") ||
         serialized.includes("UNAVAILABLE") ||
-        serialized.includes("RESOURCE_EXHAUSTED");
+        serialized.includes("RESOURCE_EXHAUSTED") ||
+        normalizedError.includes("fetch failed");
       if (!isRetryable || attempt === maxRetries) throw err;
       const delayMs = attempt * 3000;
       await new Promise((r) => setTimeout(r, delayMs));
@@ -451,11 +453,15 @@ async function startWhatsAppAgent() {
       }
     } else if (connection === "open") {
       isReconnecting = false;
-      const groups = await sock.groupFetchAllParticipating();
-      const watchedCount = Object.values(groups).filter(
-        (g) => ALLOWED_GROUPS.size === 0 || ALLOWED_GROUPS.has(g.id)
-      ).length;
-      console.log(`🎧 מאזין ל-${watchedCount} קבוצות משרות בזמן אמת...`);
+      try {
+        const groups = await sock.groupFetchAllParticipating();
+        const watchedCount = Object.values(groups).filter(
+          (g) => ALLOWED_GROUPS.size === 0 || ALLOWED_GROUPS.has(g.id)
+        ).length;
+        console.log(`🎧 מאזין ל-${watchedCount} קבוצות משרות בזמן אמת...`);
+      } catch (err) {
+        console.warn("⚠️ לא ניתן לקבל את רשימת הקבוצות בפתיחת החיבור:", err.message);
+      }
     }
   });
 
