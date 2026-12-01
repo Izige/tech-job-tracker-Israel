@@ -35,10 +35,12 @@ const reportedUnallowedGroups = new Set();
 let messageSequence = 0;
 
 let activeSock = null;
-let isReconnecting = false;
 let reconnectTimer = null;
+let reconnectAttempts = 0;
+let startPromise = null;
 let sentLinks = null;
 let sentLinksWrite = Promise.resolve();
+const socketListeners = new WeakMap();
 
 function normalizeMessageText(text) {
   return text
@@ -408,147 +410,187 @@ function unwrapMessageContent(message) {
   return content || {};
 }
 
-function scheduleReconnect(delayMs = 8000) {
-  if (isReconnecting) return;
-  isReconnecting = true;
-
-  if (reconnectTimer) clearTimeout(reconnectTimer);
+function scheduleReconnect(statusCode) {
+  if (reconnectTimer) return;
+  const baseDelay = statusCode === 408 ? 10000 : 5000;
+  const delayMs = Math.min(baseDelay * 2 ** reconnectAttempts, 60000);
+  reconnectAttempts++;
+  console.log(`🔁 WhatsApp reconnect scheduled in ${delayMs}ms (attempt ${reconnectAttempts}).`);
   reconnectTimer = setTimeout(() => {
-    isReconnecting = false;
-    startWhatsAppAgent();
+    reconnectTimer = null;
+    void startWhatsAppAgent();
   }, delayMs);
+}
+
+function detachSocketListeners(sock) {
+  const listeners = socketListeners.get(sock);
+  if (!listeners) return;
+  sock.ev.removeListener("connection.update", listeners.connectionUpdate);
+  sock.ev.removeListener("messages.upsert", listeners.messagesUpsert);
+  sock.ev.removeListener("creds.update", listeners.credsUpdate);
+  socketListeners.delete(sock);
 }
 
 // --- WhatsApp connection and message handling ---
 async function startWhatsAppAgent() {
-  if (activeSock) {
-    try {
-      activeSock.ev.removeAllListeners("connection.update");
-      activeSock.ev.removeAllListeners("messages.upsert");
-      activeSock.ev.removeAllListeners("creds.update");
-      activeSock.end(undefined);
-    } catch {}
-    activeSock = null;
-  }
-
-  const { state, saveCreds } = await useMultiFileAuthState("./wa_auth_session");
-
-  const sock = makeWASocket({
-    auth: state,
-    logger: pino({ level: "silent" }),
-    printQRInTerminal: false,
-    connectTimeoutMs: 60000,
-    keepAliveIntervalMs: 25000
-  });
-
-  activeSock = sock;
-  sock.ev.on("creds.update", saveCreds);
-
-  sock.ev.on("connection.update", async (update) => {
-    const { connection, lastDisconnect, qr } = update;
-
-    if (qr) {
-      console.log("\n📱 סרוק את קוד ה-QR הבא באמצעות וואטסאפ (מכשירים מקושרים):\n");
-      qrcode.generate(qr, { small: true });
+  if (startPromise) return startPromise;
+  startPromise = (async () => {
+    if (reconnectTimer) {
+      clearTimeout(reconnectTimer);
+      reconnectTimer = null;
     }
 
-    if (connection === "close") {
-      const statusCode = new Boom(lastDisconnect?.error)?.output?.statusCode;
-      const shouldReconnect = statusCode !== DisconnectReason.loggedOut;
-      console.log(`⚠️ החיבור לוואטסאפ נסגר (קוד ${statusCode}). מתחבר מחדש: ${shouldReconnect}`);
-      if (shouldReconnect) {
-        const delay = statusCode === 408 ? 10000 : 5000;
-        scheduleReconnect(delay);
-      }
-    } else if (connection === "open") {
-      isReconnecting = false;
+    if (activeSock) {
+      const previousSock = activeSock;
+      activeSock = null;
+      detachSocketListeners(previousSock);
       try {
-        const groups = await sock.groupFetchAllParticipating();
-        const watchedCount = Object.values(groups).filter(
-          (g) => ALLOWED_GROUPS.size === 0 ||
-            ALLOWED_GROUPS.has(normalizeGroupJid(g.id))
-        ).length;
-        console.log(`🎧 מאזין ל-${watchedCount} קבוצות משרות בזמן אמת...`);
+        previousSock.end(undefined);
       } catch (err) {
-        console.warn("⚠️ לא ניתן לקבל את רשימת הקבוצות בפתיחת החיבור:", err.message);
+        console.warn("⚠️ שגיאה בסגירת חיבור וואטסאפ קודם:", err.message);
       }
     }
-  });
 
-  sock.ev.on("messages.upsert", async ({ messages, type }) => {
-    for (const msg of messages) {
-      const remoteJid = msg.key.remoteJid;
-      const normalizedRemoteJid = normalizeGroupJid(remoteJid);
-      if (!normalizedRemoteJid.endsWith("@g.us")) continue;
-      if (ALLOWED_GROUPS.size > 0 && !ALLOWED_GROUPS.has(normalizedRemoteJid)) {
-        if (!reportedUnallowedGroups.has(normalizedRemoteJid)) {
-          reportedUnallowedGroups.add(normalizedRemoteJid);
-          console.log(`⏭️ Group message ignored: JID is not in ALLOWED_GROUP_JIDS (${normalizedRemoteJid}).`);
-        }
-        continue;
+    const { state, saveCreds } = await useMultiFileAuthState("./wa_auth_session");
+    const sock = makeWASocket({
+      auth: state,
+      logger: pino({ level: "silent" }),
+      printQRInTerminal: false,
+      connectTimeoutMs: 60000,
+      keepAliveIntervalMs: 25000
+    });
+
+    activeSock = sock;
+    const credsUpdate = () => {
+      Promise.resolve(saveCreds()).catch((err) => {
+        console.error("❌ שגיאה בשמירת פרטי WhatsApp:", err.message);
+      });
+    };
+
+    const connectionUpdate = async (update) => {
+      if (activeSock !== sock) return;
+      const { connection, lastDisconnect, qr } = update;
+
+      if (qr) {
+        console.log("\n📱 סרוק את קוד ה-QR הבא באמצעות וואטסאפ (מכשירים מקושרים):\n");
+        qrcode.generate(qr, { small: true });
       }
 
-      const content = unwrapMessageContent(msg.message);
-      const messageText =
-        content.conversation ||
-        content.extendedTextMessage?.text ||
-        content.imageMessage?.caption ||
-        content.videoMessage?.caption ||
-        content.documentMessage?.caption ||
-        "";
-
-      const isImage = Boolean(content.imageMessage);
-      console.log(`📥 Incoming allowed-group message: group=${normalizedRemoteJid}, upsert=${type || "unknown"}, fromMe=${Boolean(msg.key.fromMe)}, content=${Object.keys(content).join(",") || "none"}, chars=${messageText.length}.`);
-      const senderJid = msg.key.participant || msg.key.participantAlt || msg.participant || "";
-      const sequence = messageSequence++;
-      const bufferKey = `${remoteJid}_${senderJid || msg.key.id || `unknown_${sequence}`}`;
-      let bundle = messageBuffers.get(bufferKey);
-
-      if (!bundle) {
-        bundle = {
-          groupName: remoteJid,
-          senderPhone: extractSenderPhone(msg, sock.user),
-          date: formatMessageDate(msg.messageTimestamp),
-          parts: [],
-          pending: 0,
-          timer: null
-        };
-        messageBuffers.set(bufferKey, bundle);
-      }
-      if (bundle.senderPhone === "unknown") {
-        bundle.senderPhone = extractSenderPhone(msg, sock.user);
-      }
-      const part = { sequence, text: messageText, images: [] };
-      bundle.parts.push(part);
-      bundle.pending++;
-      console.log(`📦 Message buffered: group=${normalizedRemoteJid}, parts=${bundle.parts.length}, pending=${bundle.pending}.`);
-      if (bundle.timer) clearTimeout(bundle.timer);
-
-      if (bundle.parts.length === 1) {
+      if (connection === "close") {
+        const statusCode = new Boom(lastDisconnect?.error)?.output?.statusCode;
+        const shouldReconnect = statusCode !== DisconnectReason.loggedOut;
+        console.log(`⚠️ החיבור לוואטסאפ נסגר (קוד ${statusCode}). מתחבר מחדש: ${shouldReconnect}`);
+        activeSock = null;
+        detachSocketListeners(sock);
+        if (shouldReconnect) scheduleReconnect(statusCode);
+      } else if (connection === "open") {
+        reconnectAttempts = 0;
+        console.log("✅ WhatsApp connection opened; message listener is active.");
         try {
-          const meta = await sock.groupMetadata(remoteJid);
-          bundle.groupName = meta.subject || remoteJid;
+          const groups = await sock.groupFetchAllParticipating();
+          if (activeSock !== sock) return;
+          const watchedCount = Object.values(groups).filter(
+            (g) => ALLOWED_GROUPS.size === 0 ||
+              ALLOWED_GROUPS.has(normalizeGroupJid(g.id))
+          ).length;
+          console.log(`🎧 מאזין ל-${watchedCount} קבוצות משרות בזמן אמת...`);
         } catch (err) {
-          console.warn(`⚠️ לא ניתן לקבל את שם הקבוצה (${remoteJid}):`, err.message);
+          if (activeSock === sock) {
+            console.warn("⚠️ לא ניתן לקבל את רשימת הקבוצות בפתיחת החיבור:", err.message);
+          }
         }
       }
+    };
 
-      if (isImage) {
-        try {
-          const buffer = await downloadMediaMessage(msg, "buffer", {});
-          const mimeType = content.imageMessage.mimetype || "image/jpeg";
-          part.images.push({ buffer, mimeType });
-        } catch (err) {
-          console.warn("⚠️ לא ניתן להוריד תמונה מההודעה:", err.message);
+    const messagesUpsert = async ({ messages, type }) => {
+      if (activeSock !== sock) return;
+      for (const msg of messages) {
+        const remoteJid = msg.key.remoteJid;
+        const normalizedRemoteJid = normalizeGroupJid(remoteJid);
+        if (!normalizedRemoteJid.endsWith("@g.us")) continue;
+        if (ALLOWED_GROUPS.size > 0 && !ALLOWED_GROUPS.has(normalizedRemoteJid)) {
+          if (!reportedUnallowedGroups.has(normalizedRemoteJid)) {
+            reportedUnallowedGroups.add(normalizedRemoteJid);
+            console.log(`⏭️ Group message ignored: JID is not in ALLOWED_GROUP_JIDS (${normalizedRemoteJid}).`);
+          }
+          continue;
+        }
+
+        const content = unwrapMessageContent(msg.message);
+        const messageText =
+          content.conversation ||
+          content.extendedTextMessage?.text ||
+          content.imageMessage?.caption ||
+          content.videoMessage?.caption ||
+          content.documentMessage?.caption ||
+          "";
+
+        const isImage = Boolean(content.imageMessage);
+        console.log(`📥 Incoming allowed-group message: group=${normalizedRemoteJid}, upsert=${type || "unknown"}, fromMe=${Boolean(msg.key.fromMe)}, content=${Object.keys(content).join(",") || "none"}, chars=${messageText.length}.`);
+        const senderJid = msg.key.participant || msg.key.participantAlt || msg.participant || "";
+        const sequence = messageSequence++;
+        const bufferKey = `${remoteJid}_${senderJid || msg.key.id || `unknown_${sequence}`}`;
+        let bundle = messageBuffers.get(bufferKey);
+
+        if (!bundle) {
+          bundle = {
+            groupName: remoteJid,
+            senderPhone: extractSenderPhone(msg, sock.user),
+            date: formatMessageDate(msg.messageTimestamp),
+            parts: [],
+            pending: 0,
+            timer: null
+          };
+          messageBuffers.set(bufferKey, bundle);
+        }
+        if (bundle.senderPhone === "unknown") {
+          bundle.senderPhone = extractSenderPhone(msg, sock.user);
+        }
+        const part = { sequence, text: messageText, images: [] };
+        bundle.parts.push(part);
+        bundle.pending++;
+        console.log(`📦 Message buffered: group=${normalizedRemoteJid}, parts=${bundle.parts.length}, pending=${bundle.pending}.`);
+        if (bundle.timer) clearTimeout(bundle.timer);
+
+        if (bundle.parts.length === 1) {
+          try {
+            const meta = await sock.groupMetadata(remoteJid);
+            bundle.groupName = meta.subject || remoteJid;
+          } catch (err) {
+            console.warn(`⚠️ לא ניתן לקבל את שם הקבוצה (${remoteJid}):`, err.message);
+          }
+        }
+
+        if (isImage) {
+          try {
+            const buffer = await downloadMediaMessage(msg, "buffer", {});
+            const mimeType = content.imageMessage.mimetype || "image/jpeg";
+            part.images.push({ buffer, mimeType });
+          } catch (err) {
+            console.warn("⚠️ לא ניתן להוריד תמונה מההודעה:", err.message);
+          }
+        }
+
+        bundle.pending--;
+        if (bundle.pending === 0) {
+          bundle.timer = setTimeout(() => processBufferedMessages(bufferKey), DEBOUNCE_MS);
         }
       }
+    };
 
-      bundle.pending--;
-      if (bundle.pending === 0) {
-        bundle.timer = setTimeout(() => processBufferedMessages(bufferKey), DEBOUNCE_MS);
-      }
-    }
-  });
+    socketListeners.set(sock, { connectionUpdate, messagesUpsert, credsUpdate });
+    sock.ev.on("creds.update", credsUpdate);
+    sock.ev.on("connection.update", connectionUpdate);
+    sock.ev.on("messages.upsert", messagesUpsert);
+  })()
+    .catch((err) => {
+      console.error("❌ שגיאה בהפעלת חיבור וואטסאפ:", err.message);
+      scheduleReconnect();
+    })
+    .finally(() => {
+      startPromise = null;
+    });
+  return startPromise;
 }
 
 startWhatsAppAgent();
