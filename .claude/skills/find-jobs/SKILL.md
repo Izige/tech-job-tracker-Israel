@@ -13,6 +13,8 @@ personal details into tracked files, and never push from this workflow.
 - `job_agent.py` - the review queue CLI. State lives in `.job_agent/queue.json`.
 - `job_crawler.py --judge external` - local crawl with no Gemini key; `job_agent.py crawl` wraps it.
 - `candidate_profile.local.md` - the user's profile (git-ignored). Template: `candidate_profile.example.md`.
+- `master_companies_with_referrals.json` - optional private company list with the user's referral contacts
+  (git-ignored). Never copy contact names into tracked files.
 - `config.json` / `config.local.json` - the crawler's role and experience filters.
 
 ## Steps
@@ -35,7 +37,8 @@ personal details into tracked files, and never push from this workflow.
    `python3 job_agent.py mark <id> --status relevant|maybe|rejected|closed --score NN --note "one line why"`.
    Score honestly: must-haves 60%, nice-to-haves 20%, seniority/years 20%.
 6. **Report** to the user: a short table of `relevant` (and `maybe`) jobs, best first, with company, title,
-   score, the main gap, and the link. Ask which ones to tailor a CV for, unless the user already said
+   score, the main gap, the referral contact (`list` / `show` print it from the user's private,
+   git-ignored `master_companies_with_referrals.json`; "none" means apply directly), and the link. Ask which ones to tailor a CV for, unless the user already said
    "make CVs for the relevant ones".
 7. **Hand off.** For each job the user picks, if a CV-tailoring skill is available, invoke it with the
    job's full text (from `show`) plus the company, title and URL. Then

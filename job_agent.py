@@ -33,6 +33,13 @@ QUEUE_FILE = os.path.join(STATE_DIR, "queue.json")
 CLOUD_SEEN_FILE = os.path.join(STATE_DIR, "cloud_seen_jobs.json")
 CRAWL_OUT_FILE = os.path.join(STATE_DIR, "crawl_candidates.json")
 
+# Private referral map (git-ignored). Same lookup order as the crawler.
+REFERRAL_FILES = [
+    os.path.join(BASE_DIR, "master_companies_with_referrals.json"),
+    os.path.join(BASE_DIR, "master_companies.json"),
+]
+NO_REFERRAL_MARKERS = ("ללא רפרל", "הגשה ישירה")
+
 STATUSES = ["new", "relevant", "maybe", "rejected", "cv_ready", "applied", "closed"]
 OPEN_STATUSES = {"new", "relevant", "maybe"}
 
@@ -109,6 +116,38 @@ def upsert(queue, record, source):
         "reviewed_at": None,
     }
     return jid, True
+
+
+def _norm_company(name):
+    return "".join(ch for ch in str(name or "").lower() if ch.isalnum())
+
+
+_REFERRALS = None
+
+
+def referral_for(company):
+    """Look up the user's referral contact for a company from the private registry, at read time."""
+    global _REFERRALS
+    if _REFERRALS is None:
+        _REFERRALS = {}
+        for path in REFERRAL_FILES:
+            if os.path.exists(path):
+                for c in _load(path, []):
+                    contact = str(c.get("referral_contact", "")).strip()
+                    if contact and not any(m in contact for m in NO_REFERRAL_MARKERS):
+                        _REFERRALS[_norm_company(c.get("name"))] = {
+                            "contact": contact,
+                            "type": str(c.get("referral_type", "")).strip(),
+                        }
+                break
+    return _REFERRALS.get(_norm_company(company))
+
+
+def referral_text(company):
+    ref = referral_for(company)
+    if not ref:
+        return "none (apply directly)"
+    return f"{ref['contact']} ({ref['type']})" if ref["type"] else ref["contact"]
 
 
 # --- commands ---------------------------------------------------------------
@@ -231,14 +270,16 @@ def cmd_list(args):
         jobs = jobs[: args.limit]
     if args.json:
         print(json.dumps(
-            [{k: j[k] for k in ("id", "company", "title", "location", "status", "score", "url")} for j in jobs],
+            [{**{k: j[k] for k in ("id", "company", "title", "location", "status", "score", "url")},
+              "referral": referral_text(j["company"])} for j in jobs],
             ensure_ascii=False, indent=1,
         ))
         return
     for j in jobs:
         score = "" if j.get("score") is None else f" {j['score']}%"
         text = "T" if j.get("requirements_text") else "-"
-        print(f"{j['id']} [{j['status']}{score}] {text} {j['company']} | {j['title']} | {j.get('location','')} | {j['url']}")
+        ref = " | ref: " + referral_for(j["company"])["contact"] if referral_for(j["company"]) else ""
+        print(f"{j['id']} [{j['status']}{score}] {text} {j['company']} | {j['title']} | {j.get('location','')}{ref} | {j['url']}")
     print(f"-- {len(jobs)} job(s). T = job text cached (use `show <id> --fetch` to fetch it).")
 
 
@@ -270,6 +311,7 @@ def cmd_show(args):
             text = text[: args.max_chars]
         print(f"=== {job['id']} | {job['company']} | {job['title']}")
         print(f"url: {job['url']}\nlocation: {job.get('location','')}\nexperience: {job.get('experience','')}")
+        print(f"referral: {referral_text(job['company'])}")
         print(f"status: {job['status']}  score: {job.get('score')}  sources: {','.join(job.get('sources', []))}")
         if job.get("note"):
             print(f"note: {job['note']}")

@@ -63,6 +63,21 @@ class JobAgentQueueTests(unittest.TestCase):
         self.assertEqual((job["status"], job["score"], job["note"]), ("relevant", 80, "good fit"))
 
 
+class ReferralLookupTests(unittest.TestCase):
+    def test_referral_lookup_ignores_direct_apply_and_normalizes_names(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = os.path.join(tmp, "master.json")
+            with open(path, "w", encoding="utf-8") as f:
+                json.dump([
+                    {"name": "Monday.com", "referral_contact": "Dana", "referral_type": "personal"},
+                    {"name": "Acme", "referral_contact": "הגשה ישירה באתר (ללא רפרל)"},
+                ], f, ensure_ascii=False)
+            with patch.object(job_agent, "REFERRAL_FILES", [path]), patch.object(job_agent, "_REFERRALS", None):
+                self.assertEqual(job_agent.referral_text("monday com"), "Dana (personal)")
+                self.assertIsNone(job_agent.referral_for("Acme"))
+                self.assertEqual(job_agent.referral_text("Unknown"), "none (apply directly)")
+
+
 class ExternalJudgeCrawlTests(unittest.TestCase):
     def test_closed_posting_detection(self):
         self.assertTrue(job_crawler.is_closed_posting("משרות\nהמשרה כבר לא פתוחה\nחזרה לרשימת המשרות"))
