@@ -21,12 +21,15 @@ personal details into tracked files, and never push from this workflow.
 1. **Profile.** Read `candidate_profile.local.md`. If it is missing, build it from
    `candidate_profile.example.md` with the user (or from a CV skill's data files if one is installed),
    save it as `candidate_profile.local.md`, and confirm it with the user before judging anything.
-2. **Collect** (pick what the user asked for; default = sync):
+2. **Collect** (pick what the user asked for; default = sync, plus `import --all` if sources are remembered):
    - `python3 job_agent.py sync --days 14` - jobs the cloud crawler already approved (fast, no scraping).
    - `python3 job_agent.py crawl` - full local crawl, ~5-15 min; run it in the background.
      Use `--companies "wix,monday"` or `--limit 30` for a quick run. No Gemini key needed: you are the judge.
    - `python3 job_agent.py import <file> --source whatsapp` - JSON list or JSONL with
-     `company`, `title`, `url` and/or `text` per job.
+     `company`, `title`, `url` and/or `text` per job. The path is remembered:
+     later, `python3 job_agent.py import --all` re-reads every known source (safe to repeat).
+     Imported posts often have no company; infer it from the text and the link when reviewing,
+     and record it with `mark <id> --company <name> ...` so `show` finds the referral.
 3. **Triage cheaply.** `python3 job_agent.py list --status new`. Reject obvious misfits from the title
    alone (wrong field, senior, non-target location) in one `mark` call with several ids:
    `python3 job_agent.py mark <id> <id> --status rejected --note "senior title"`.

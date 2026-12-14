@@ -45,7 +45,9 @@ class JobAgentQueueTests(unittest.TestCase):
         with open(path, "w", encoding="utf-8") as f:
             f.write(json.dumps({"company": "X", "title": "Data Analyst", "text": "Looking for a junior"}) + "\n")
             f.write(json.dumps({"title": "no content"}) + "\n")
-        job_agent.cmd_import(SimpleNamespace(file=path, source="whatsapp"))
+        with patch.object(job_agent, "SOURCES_FILE", os.path.join(self.state_dir, "sources.json")):
+            job_agent.cmd_import(SimpleNamespace(file=path, source="whatsapp", all=False))
+            job_agent.cmd_import(SimpleNamespace(file=None, source="import", all=True))
         jobs = list(job_agent.load_queue()["jobs"].values())
         self.assertEqual(len(jobs), 1)
         self.assertEqual(jobs[0]["sources"], ["whatsapp"])

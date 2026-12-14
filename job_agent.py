@@ -32,6 +32,7 @@ STATE_DIR = os.path.join(BASE_DIR, ".job_agent")
 QUEUE_FILE = os.path.join(STATE_DIR, "queue.json")
 CLOUD_SEEN_FILE = os.path.join(STATE_DIR, "cloud_seen_jobs.json")
 CRAWL_OUT_FILE = os.path.join(STATE_DIR, "crawl_candidates.json")
+SOURCES_FILE = os.path.join(STATE_DIR, "import_sources.json")
 
 # Private referral map (git-ignored). Same lookup order as the crawler.
 REFERRAL_FILES = [
@@ -112,7 +113,7 @@ def upsert(queue, record, source):
         "sources": [source],
         "status": "new",
         "score": None,
-        "note": "",
+        "note": record.get("note", "") or "",
         "reviewed_at": None,
     }
     return jid, True
@@ -226,8 +227,31 @@ def _import_crawl_output(path):
 
 
 def cmd_import(args):
-    """Import jobs from another source. Accepts a JSON list, {"jobs": [...]}, or JSONL."""
-    with open(args.file, "r", encoding="utf-8") as f:
+    """Import jobs from another source. Accepts a JSON list, {"jobs": [...]}, or JSONL.
+
+    Every imported file is remembered, so `import --all` re-reads all of them later
+    (imports are idempotent: known jobs keep their review decision).
+    """
+    sources = _load(SOURCES_FILE, {})
+    if args.all:
+        if not sources:
+            sys.exit("No remembered sources yet. Import a file once with --source <label>.")
+        for label, path in sources.items():
+            if os.path.exists(path):
+                _import_file(path, label)
+            else:
+                print(f"!! {label}: {path} not found")
+        return
+    if not args.file:
+        sys.exit("Give a file to import, or --all.")
+    path = os.path.abspath(args.file)
+    sources[args.source] = path
+    _save(SOURCES_FILE, sources)
+    _import_file(path, args.source)
+
+
+def _import_file(path, source):
+    with open(path, "r", encoding="utf-8") as f:
         raw = f.read().strip()
     try:
         data = json.loads(raw)
@@ -239,10 +263,10 @@ def cmd_import(args):
     for item in items:
         if not (item.get("url") or item.get("text") or item.get("requirements_text")):
             continue
-        _, is_new = upsert(queue, item, args.source)
+        _, is_new = upsert(queue, item, source)
         added += is_new
     save_queue(queue)
-    print(f"Imported {len(items)} item(s) from {args.source}; {added} new in queue.")
+    print(f"Imported {len(items)} item(s) from {source}; {added} new in queue.")
 
 
 def _filtered(queue, args):
@@ -327,6 +351,8 @@ def cmd_mark(args):
             print(f"!! unknown id {jid}")
             continue
         job["status"] = args.status
+        if getattr(args, "company", None):
+            job["company"] = args.company
         if args.score is not None:
             job["score"] = args.score
         if args.note is not None:
@@ -361,8 +387,9 @@ def build_parser():
     s.set_defaults(func=cmd_crawl)
 
     s = sub.add_parser("import", help="import jobs from another source (JSON or JSONL)")
-    s.add_argument("file")
+    s.add_argument("file", nargs="?")
     s.add_argument("--source", default="import", help="label, e.g. whatsapp")
+    s.add_argument("--all", action="store_true", help="re-import every remembered source")
     s.set_defaults(func=cmd_import)
 
     s = sub.add_parser("list", help="list queued jobs")
@@ -386,6 +413,7 @@ def build_parser():
     s.add_argument("--status", required=True, choices=STATUSES)
     s.add_argument("--score", type=int)
     s.add_argument("--note")
+    s.add_argument("--company", help="set the company (e.g. for WhatsApp posts) so its referral is found")
     s.set_defaults(func=cmd_mark)
 
     s = sub.add_parser("stats", help="count jobs per status")
