@@ -21,6 +21,7 @@ Key Upgrades:
 
 import os
 import sys
+import argparse
 import re
 import json
 import time
@@ -148,6 +149,7 @@ def new_run_diagnostics(total_companies):
             "skipped_short_description": 0,
             "rejected_excessive_min_yoe": 0,
             "rejected_location_gate": 0,
+            "rejected_closed_posting": 0,
             "playwright_detail_fetch_cap_hits": 0,
         },
         "location_rejected_sample": [],
@@ -532,6 +534,20 @@ def is_excluded_role_title(title, cfg=None):
     return False
 
 
+CLOSED_POSTING_REGEX = re.compile(
+    r"no\s+longer\s+accepting\s+applications|this\s+(?:job|position|posting)\s+(?:is\s+)?no\s+longer\s+(?:available|open|active)|"
+    r"(?:job|position)\s+has\s+been\s+filled|the\s+job\s+you\s+are\s+looking\s+for\s+(?:is\s+no\s+longer|does\s+not\s+exist)|"
+    r"\bpage\s+not\s+found\b|\bjob\s+not\s+found\b|"
+    r"המשרה\s+(?:כבר\s+)?(?:לא|אינה)\s+(?:פתוחה|פעילה|רלוונטית)|המשרה\s+אוישה",
+    re.IGNORECASE,
+)
+
+
+def is_closed_posting(text):
+    """True when the fetched job page says the posting is closed or missing."""
+    return bool(CLOSED_POSTING_REGEX.search(str(text or "")))
+
+
 def has_excessive_min_yoe(text, max_allowed_yoe):
     """
     Checks if the job text explicitly requires a minimum number of years > max_allowed_yoe.
@@ -574,14 +590,15 @@ def call_gemini_with_retries(payload, timeout=45):
 
     url = (
         "https://generativelanguage.googleapis.com/v1beta/"
-        f"models/{MODEL_NAME}:generateContent?key={GEMINI_API_KEY}"
+        f"models/{MODEL_NAME}:generateContent"
     )
+    headers = {"x-goog-api-key": GEMINI_API_KEY, "Content-Type": "application/json"}
     max_attempts = 3
     rate_limit_count = 0
 
     for attempt in range(1, max_attempts + 1):
         try:
-            res = requests.post(url, json=payload, timeout=timeout)
+            res = requests.post(url, json=payload, headers=headers, timeout=timeout)
             if res.status_code == 200:
                 return res.json()
 
@@ -902,9 +919,10 @@ def try_ats_api_scrape(company_info, url):
             pass
 
     # 4. Lever API
-    if "jobs.lever.co" in host and path_parts:
+    if host in ("jobs.lever.co", "jobs.eu.lever.co") and path_parts:
         slug = path_parts[0]
-        api_url = f"https://api.lever.co/v0/postings/{slug}?mode=json"
+        api_host = "api.eu.lever.co" if host == "jobs.eu.lever.co" else "api.lever.co"
+        api_url = f"https://{api_host}/v0/postings/{slug}?mode=json"
         try:
             r = requests.get(api_url, timeout=10)
             if r.status_code == 200:
@@ -1670,17 +1688,95 @@ def export_to_excel(confirmed_jobs, unreached_companies, filepath):
 
 # --- Main Execution ---
 
-def main():
-    test_gemini_preflight()
+def parse_args(argv=None):
+    parser = argparse.ArgumentParser(
+        description="Crawl Israeli tech career pages and find entry-level jobs.",
+    )
+    parser.add_argument(
+        "--judge",
+        choices=["gemini", "external"],
+        default="gemini",
+        help=(
+            "gemini (default): verify candidates with Gemini and update seen_jobs.json. "
+            "external: skip Gemini entirely and write pre-filtered candidates with their full "
+            "job text to --candidates-out, for an external reviewer (e.g. an AI agent) to judge."
+        ),
+    )
+    parser.add_argument(
+        "--candidates-out",
+        default=os.path.join(BASE_DIR, ".job_agent", "crawl_candidates.json"),
+        help="Output file for --judge external.",
+    )
+    parser.add_argument(
+        "--companies",
+        default="",
+        help="Comma-separated, case-insensitive substrings; crawl only matching company names.",
+    )
+    parser.add_argument("--limit", type=int, default=0, help="Crawl at most N companies (0 = all).")
+    parser.add_argument(
+        "--seen-file",
+        default=SEEN_JOBS_FILE,
+        help="seen_jobs.json to de-duplicate against (default: ./seen_jobs.json).",
+    )
+    parser.add_argument("--no-excel", action="store_true", help="Do not write the daily Excel report.")
+    return parser.parse_args(argv)
+
+
+def select_companies(companies, name_filter="", limit=0):
+    needles = [n.strip().lower() for n in str(name_filter or "").split(",") if n.strip()]
+    if needles:
+        companies = [
+            c for c in companies
+            if any(n in str(c.get("name", "")).lower() for n in needles)
+        ]
+    if limit and limit > 0:
+        companies = companies[:limit]
+    return companies
+
+
+def build_external_candidate(job):
+    return {
+        "hash": compute_job_hash(job["company"], job["title"], job["url"]),
+        "company": job["company"],
+        "title": job["title"],
+        "url": job["url"],
+        "page_location": job.get("page_location", "Unspecified"),
+        "referral_contact": job.get("referral_contact", ""),
+        "referral_type": job.get("referral_type", ""),
+        "has_job_details": has_meaningful_job_details(job.get("requirements_text", "")),
+        "requirements_text": job.get("requirements_text", ""),
+        "discovered_at": datetime.now(timezone.utc).isoformat(),
+    }
+
+
+def main(argv=None):
+    args = parse_args(argv)
+    external_judge = args.judge == "external"
+    seen_jobs_file = args.seen_file
+    checkpoint_file = (
+        os.path.join(BASE_DIR, ".job_agent", "progress_checkpoint.json")
+        if external_judge else CHECKPOINT_FILE
+    )
+    write_excel = not args.no_excel and not external_judge
+
+    def maybe_export_excel(*export_args):
+        if write_excel:
+            export_to_excel(*export_args)
+
+    if external_judge:
+        os.makedirs(os.path.dirname(checkpoint_file), exist_ok=True)
+        print("[*] External-judge mode: Gemini is skipped; candidates go to " + args.candidates_out)
+    else:
+        test_gemini_preflight()
 
     print(f"[{datetime.now().strftime('%H:%M:%S')}] Loading companies registry: {os.path.basename(MASTER_FILE)}...")
 
-    companies = load_json(MASTER_FILE, [])
+    companies = select_companies(load_json(MASTER_FILE, []), args.companies, args.limit)
     companies_by_name = {c["name"]: c for c in companies}
-    seen_jobs = load_json(SEEN_JOBS_FILE, [])
+    seen_jobs = load_json(seen_jobs_file, [])
     seen_hashes = {compute_job_hash(j["company"], j["title"], j["url"]) for j in seen_jobs}
 
-    checkpoint = load_json(CHECKPOINT_FILE, {
+    checkpoint = load_json(checkpoint_file, {
         "scraped_companies": [],
         "confirmed_jobs": [],
         "failed_companies": [],
@@ -1803,7 +1899,7 @@ def main():
                         for name, result in company_results.items()
                         if result["success"]
                     }
-                    save_json(CHECKPOINT_FILE, checkpoint)
+                    save_json(checkpoint_file, checkpoint)
                     print(f"  -> Progress: {completed_count}/{len(remaining_companies)} companies scraped ({len(direct_candidates)} candidates found)...")
 
         recovered, failed_companies = scrape_spa_with_playwright(
@@ -1828,9 +1924,9 @@ def main():
                 for name, result in company_results.items()
                 if result["success"]
             }
-            save_json(CHECKPOINT_FILE, checkpoint)
+            save_json(checkpoint_file, checkpoint)
 
-        export_to_excel(confirmed_new_jobs, failed_companies, OUTPUT_EXCEL)
+        maybe_export_excel(confirmed_new_jobs, failed_companies, OUTPUT_EXCEL)
 
     diagnostics["companies"].update({
         "successful_scrapes": 0,
@@ -1906,6 +2002,11 @@ def main():
                     f"Explicit non-{TARGET_LOCATION} location: {job.get('page_location', 'Unspecified')}",
                 )
                 continue
+            if is_closed_posting(txt):
+                print(f"  [X] REJECTED (Posting closed / page not found): {job['company']} - {job['title']}")
+                diagnostics["filtering"]["rejected_closed_posting"] += 1
+                record_rejected_candidate(diagnostics, job, "closed_gate", "Posting closed or page not found")
+                continue
             excessive = has_excessive_min_yoe(txt, max_allowed_yoe)
             if excessive:
                 print(f"  [X] REJECTED (Min YOE > {max_allowed_yoe}: '{excessive[1]}'): {job['company']} - {job['title']}")
@@ -1930,6 +2031,23 @@ def main():
             ai_ready_candidates.append(job)
 
         print(f"[*] Candidates passing description & YOE pre-checks for AI review: {len(ai_ready_candidates)}")
+
+    if external_judge:
+        external = [build_external_candidate(job) for job in ai_ready_candidates] if unique_candidates else []
+        os.makedirs(os.path.dirname(os.path.abspath(args.candidates_out)), exist_ok=True)
+        save_json(args.candidates_out, {
+            "generated_at": datetime.now(timezone.utc).isoformat(),
+            "config": USER_CONFIG,
+            "companies_crawled": len(companies),
+            "failed_companies": failed_companies,
+            "candidates": external,
+        })
+        if os.path.exists(checkpoint_file):
+            os.remove(checkpoint_file)
+        print(f"\n[✓] {len(external)} candidate(s) written to {args.candidates_out}")
+        return {"candidates": external, "failed_companies": failed_companies}
+
+    if unique_candidates:
 
         # --- STAGE 3: Precision Batch AI Verification with 429 Circuit Breaker ---
         if ai_ready_candidates:
@@ -2011,8 +2129,8 @@ def main():
                 checkpoint["confirmed_jobs"] = confirmed_new_jobs
                 checkpoint["approved_audit_jobs"] = approved_audit_jobs
                 checkpoint["pending_candidates"] = []
-                save_json(CHECKPOINT_FILE, checkpoint)
-                export_to_excel(confirmed_new_jobs, failed_companies, OUTPUT_EXCEL)
+                save_json(checkpoint_file, checkpoint)
+                maybe_export_excel(confirmed_new_jobs, failed_companies, OUTPUT_EXCEL)
 
     # --- STAGE 4: Finalization ---
     diagnostics["ai"]["final_approved_count"] = len(confirmed_new_jobs)
@@ -2047,7 +2165,7 @@ def main():
 
     # Newly approved jobs are persisted only after the second judge has had a chance to demote them.
     add_confirmed_jobs_to_seen(confirmed_new_jobs, seen_jobs)
-    save_json(SEEN_JOBS_FILE, seen_jobs)
+    save_json(seen_jobs_file, seen_jobs)
     audit_history = load_json(AUDIT_REPORT_FILE, {})
     runs = audit_history.get("runs", []) if isinstance(audit_history, dict) else []
     if not isinstance(runs, list):
@@ -2055,10 +2173,10 @@ def main():
     runs.append(diagnostics)
     report = {"last_run": diagnostics, "runs": runs[-5:]}
     save_json(AUDIT_REPORT_FILE, report)
-    export_to_excel(confirmed_new_jobs, failed_companies, OUTPUT_EXCEL)
+    maybe_export_excel(confirmed_new_jobs, failed_companies, OUTPUT_EXCEL)
 
-    if os.path.exists(CHECKPOINT_FILE):
-        os.remove(CHECKPOINT_FILE)
+    if os.path.exists(checkpoint_file):
+        os.remove(checkpoint_file)
 
     print(f"\n" + "=" * 60)
     print(f"[✓] CRAWL COMPLETED SUCCESSFULLY!")
@@ -2071,5 +2189,7 @@ if __name__ == "__main__":
     try:
         main()
     except Exception as exc:
-        print(f"\n[!] Unexpected exit: {exc}")
+        print(f"\n[!] Unexpected exit: {type(exc).__name__}: {exc}")
+        # Non-zero exit so GitHub Actions marks the run as failed (and the backup trigger is not skipped).
+        sys.exit(1)
         print("Progress checkpoint and Excel are preserved.")

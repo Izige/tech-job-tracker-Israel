@@ -897,7 +897,8 @@
   {
     "name": "Mobileye",
     "career_url": "https://careers.mobileye.com/jobs",
-    "category": "Core Tech / R&D"
+    "category": "Core Tech / R&D",
+    "official_scrape_url": "https://jobs.eu.lever.co/mobileye"
   },
   {
     "name": "monday.com",

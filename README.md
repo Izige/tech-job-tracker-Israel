@@ -82,6 +82,25 @@ python job_crawler.py
 
 ---
 
+## עבודה עם סוכן AI (Claude Code ודומיו)
+
+ניתן לתת לסוכן AI לעבור על המשרות ולהחליט מה מתאים **לך אישית**, בלי מפתח Gemini:
+
+```bash
+python job_agent.py sync --days 14          # משרות שהסורק בענן כבר אישר (מענף data)
+python job_agent.py crawl --limit 30        # סריקה מקומית ללא Gemini: הסוכן הוא השופט
+python job_agent.py import jobs.jsonl --source whatsapp   # משרות ממקור אחר
+python job_agent.py list --status new
+python job_agent.py show <id> --fetch       # הטקסט המלא של המשרה
+python job_agent.py mark <id> --status relevant --score 80 --note "..."
+```
+
+* כל המידע האישי נשמר מקומית בלבד: תור הסקירה ב-`.job_agent/` והפרופיל שלך ב-`candidate_profile.local.md` (שניהם ב-`.gitignore`). התחל מהתבנית `candidate_profile.example.md`.
+* ב-Claude Code, ה-skill שבתיקייה `.claude/skills/find-jobs` מגדיר את התהליך המלא: איסוף, סינון, דירוג מול הפרופיל, והעברת המשרות הרלוונטיות ל-skill של התאמת קורות חיים (אם מותקן).
+* `job_crawler.py --judge external` מריץ את שלבי הסריקה והסינון הדטרמיניסטי בלבד וכותב את המועמדים עם הטקסט המלא לקובץ JSON. ברירת המחדל (`--judge gemini`) לא השתנתה.
+
+---
+
 ## מבנה הקבצים המרכזיים
 * `config.json` — קובץ הגדרות הדרישות (שנות ניסיון, תפקידים, מיקום).
 * `job_crawler.py` — מנוע הסריקה המקבילי והסינון מול Gemini AI.

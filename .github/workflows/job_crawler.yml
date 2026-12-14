@@ -58,6 +58,10 @@ jobs:
           pip install -r requirements.txt
           playwright install chromium
 
+      - name: Run Unit Tests
+        if: steps.gate.outputs.should_run == 'true'
+        run: python -m unittest discover -s tests
+
       - name: Restore Runtime Data from Data Branch
         if: steps.gate.outputs.should_run == 'true'
         run: |

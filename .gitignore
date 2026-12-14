@@ -11,3 +11,6 @@ new_jobs_*.xlsx
 __pycache__/
 *.pyc
 .DS_Store
+# Local agent review queue and personal profile (never commit)
+.job_agent/
+candidate_profile.local.md
