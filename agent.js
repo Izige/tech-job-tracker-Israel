@@ -1,4 +1,6 @@
 import makeWASocket, {
+  Browsers,
+  fetchLatestBaileysVersion,
   useMultiFileAuthState,
   DisconnectReason,
   downloadMediaMessage
@@ -8,8 +10,10 @@ import pino from "pino";
 import qrcode from "qrcode-terminal";
 import dotenv from "dotenv";
 import { GoogleGenAI, Type } from "@google/genai";
+import { createRateLimiter, retryDelayMs, isDailyQuotaError } from "./rate_limiter.js";
 import { readFile, writeFile } from "node:fs/promises";
 import { USER_PREFERENCES } from "./config.js";
+import { appendToInbox, buildInboxRecord, dedupeKeys, isDuplicate } from "./job_links.js";
 
 dotenv.config();
 
@@ -18,6 +22,7 @@ const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
 const DEBOUNCE_MS = 2500;
 const GEMINI_MODEL = process.env.GEMINI_MODEL || "gemini-flash-lite-latest";
 const SENT_LINKS_PATH = "./sent_links.json";
+const WA_BROWSER = Browsers.ubuntu("Chrome");
 
 function normalizeGroupJid(jid) {
   return typeof jid === "string" ? jid.trim().toLowerCase() : "";
@@ -38,9 +43,36 @@ let activeSock = null;
 let reconnectTimer = null;
 let reconnectAttempts = 0;
 let startPromise = null;
+let socketSequence = 0;
 let sentLinks = null;
 let sentLinksWrite = Promise.resolve();
 const socketListeners = new WeakMap();
+
+function waDiagnostic(event, details = {}) {
+  try {
+    console.log(`[WA-INGEST] ${JSON.stringify({
+      timestamp: new Date().toISOString(),
+      event,
+      ...details
+    })}`);
+  } catch (err) {
+    try {
+      console.warn(`[WA-INGEST] diagnostic logging failed: ${err?.message || "unknown error"}`);
+    } catch {}
+  }
+}
+
+function safeIdentifier(value) {
+  return typeof value === "string" ? value : value == null ? null : "[non-string]";
+}
+
+function getMessageContentTypes(message) {
+  try {
+    return Object.keys(unwrapMessageContent(message));
+  } catch {
+    return ["unavailable"];
+  }
+}
 
 function normalizeMessageText(text) {
   return text
@@ -71,30 +103,6 @@ function shouldRejectDeterministically(messageText) {
     hasAnyMarker(normalized, USER_PREFERENCES.nonTargetRoleMarkers);
 }
 
-function extractNormalizedLinks(messageText) {
-  const candidates = messageText.match(
-    /(?:https?:\/\/|www\.)[^\s<>"']+|\b(?:[a-z0-9-]+\.)+[a-z]{2,}(?:\/[^\s<>"']*)?/gi
-  ) || [];
-
-  return [...new Set(candidates.map((candidate) => {
-    const trimmed = candidate.replace(/[.,!?;:)}\]]+$/, "");
-    const withProtocol = /^https?:\/\//i.test(trimmed) ? trimmed : `https://${trimmed}`;
-    try {
-      const url = new URL(withProtocol);
-      const query = [...url.searchParams.entries()]
-        .filter(([key]) => !key.toLowerCase().startsWith("utm_"))
-        .sort(([keyA, valueA], [keyB, valueB]) =>
-          keyA.localeCompare(keyB) || valueA.localeCompare(valueB)
-        );
-      const pathname = url.pathname.replace(/\/+$/, "");
-      const search = new URLSearchParams(query).toString();
-      return `${url.origin}${pathname}${search ? `?${search}` : ""}`.toLowerCase();
-    } catch {
-      return null;
-    }
-  }).filter(Boolean))];
-}
-
 async function loadSentLinks() {
   if (sentLinks !== null) return sentLinks;
   try {
@@ -121,8 +129,14 @@ async function persistSentLinks(links) {
 }
 
 // --- Gemini request with retry for transient failures ---
+// Free tier allows 15 requests/minute; every attempt (retries too) waits for a slot.
+const GEMINI_RPM = Math.max(1, Number(process.env.GEMINI_RPM) || 14);
+const geminiLimiter = createRateLimiter({ limit: GEMINI_RPM, windowMs: 60_000 });
+const MAX_RETRY_WAIT_MS = 65_000;
+
 async function callGeminiWithRetry(params, maxRetries = 4) {
   for (let attempt = 1; attempt <= maxRetries; attempt++) {
+    await geminiLimiter.acquire();
     try {
       return await ai.models.generateContent(params);
     } catch (err) {
@@ -134,8 +148,10 @@ async function callGeminiWithRetry(params, maxRetries = 4) {
         serialized.includes("UNAVAILABLE") ||
         serialized.includes("RESOURCE_EXHAUSTED") ||
         normalizedError.includes("fetch failed");
-      if (!isRetryable || attempt === maxRetries) throw err;
-      const delayMs = attempt * 3000;
+      if (!isRetryable || attempt === maxRetries || isDailyQuotaError(serialized)) throw err;
+      const suggested = retryDelayMs(serialized);
+      const delayMs = suggested ? Math.min(suggested + 500, MAX_RETRY_WAIT_MS) : attempt * 3000;
+      console.warn(`⏳ Gemini retry ${attempt}/${maxRetries - 1} in ${Math.round(delayMs / 1000)}s.`);
       await new Promise((r) => setTimeout(r, delayMs));
     }
   }
@@ -254,14 +270,25 @@ async function processBufferedMessages(bufferKey) {
       console.log(`⏭️ Forwarding decision: rejected by deterministic filter (group=${bundle.groupName}, chars=${messageText.length}).`);
       return;
     }
-    const links = extractNormalizedLinks(messageText);
-    const sentLinks = links.length ? await loadSentLinks() : new Set();
-    if (links.some((link) => sentLinks.has(link))) {
-      console.log(`⏭️ Forwarding decision: duplicate link skipped (group=${bundle.groupName}).`);
+    const sentKeys = await loadSentLinks();
+    if (isDuplicate(messageText, sentKeys)) {
+      console.log(`⏭️ Forwarding decision: duplicate skipped (group=${bundle.groupName}).`);
       return;
     }
 
-    const shouldForward = await shouldForwardWithGemini(messageText, imageBuffers);
+    let shouldForward = null;
+    try {
+      shouldForward = await shouldForwardWithGemini(messageText, imageBuffers);
+    } finally {
+      // Keep every candidate locally (git-ignored) so an agent can review it later,
+      // including posts Gemini rejected or could not classify.
+      await appendToInbox(buildInboxRecord({
+        messageText,
+        groupName: bundle.groupName,
+        date: bundle.date,
+        forwarded: shouldForward
+      })).catch((err) => console.warn(`⚠️ Could not write job inbox: ${err.message}`));
+    }
     console.log(`🧠 Forwarding decision: should_forward=${shouldForward} (group=${bundle.groupName}, chars=${messageText.length}, images=${imageBuffers.length}).`);
     if (shouldForward) {
       const sent = await sendTelegramAlert(
@@ -271,7 +298,7 @@ async function processBufferedMessages(bufferKey) {
         bundle.date,
         messageText
       );
-      if (sent && links.length) await persistSentLinks(links);
+      if (sent) await persistSentLinks(dedupeKeys(messageText));
     }
   } catch (err) {
     console.error("❌ שגיאה בסיווג או העברת הודעה:", err.message);
@@ -412,22 +439,44 @@ function unwrapMessageContent(message) {
 
 function scheduleReconnect(statusCode) {
   if (reconnectTimer) return;
-  const baseDelay = statusCode === 408 ? 10000 : 5000;
-  const delayMs = Math.min(baseDelay * 2 ** reconnectAttempts, 60000);
+  const isConnectionFailure = statusCode === 405;
+  const baseDelay = isConnectionFailure ? 60000 : statusCode === 408 ? 10000 : 5000;
+  const maxDelay = isConnectionFailure ? 15 * 60 * 1000 : 60000;
+  const delayMs = Math.min(baseDelay * 2 ** reconnectAttempts, maxDelay);
   reconnectAttempts++;
   console.log(`🔁 WhatsApp reconnect scheduled in ${delayMs}ms (attempt ${reconnectAttempts}).`);
+  if (isConnectionFailure) {
+    console.warn("⚠️ WhatsApp returned 405 (Connection Failure); if it persists, the saved auth session may need to be re-linked.");
+  }
   reconnectTimer = setTimeout(() => {
     reconnectTimer = null;
     void startWhatsAppAgent();
   }, delayMs);
 }
 
+function removeSocketListener(emitter, event, listener) {
+  if (!emitter || typeof listener !== "function") return;
+  const remove = typeof emitter.off === "function"
+    ? emitter.off
+    : typeof emitter.removeListener === "function"
+      ? emitter.removeListener
+      : null;
+  if (!remove) return;
+  try {
+    remove.call(emitter, event, listener);
+  } catch (err) {
+    console.warn(`⚠️ לא ניתן להסיר מאזין ${event}:`, err?.message || err);
+  }
+}
+
 function detachSocketListeners(sock) {
   const listeners = socketListeners.get(sock);
   if (!listeners) return;
-  sock.ev.removeListener("connection.update", listeners.connectionUpdate);
-  sock.ev.removeListener("messages.upsert", listeners.messagesUpsert);
-  sock.ev.removeListener("creds.update", listeners.credsUpdate);
+  removeSocketListener(sock.ev, "connection.update", listeners.connectionUpdate);
+  removeSocketListener(sock.ev, "messages.upsert", listeners.messagesUpsert);
+  removeSocketListener(sock.ev, "creds.update", listeners.credsUpdate);
+  removeSocketListener(sock.ws, "CB:message", listeners.wireMessage);
+  removeSocketListener(sock.ws, "CB:ib,,offline", listeners.offlineSync);
   socketListeners.delete(sock);
 }
 
@@ -452,136 +501,323 @@ async function startWhatsAppAgent() {
     }
 
     const { state, saveCreds } = await useMultiFileAuthState("./wa_auth_session");
+    // 405 (Connection Failure) usually means the bundled WhatsApp Web version is stale.
+    // Fetch the current version; fall back to Baileys' built-in default if the lookup fails.
+    let waVersion;
+    try {
+      const latest = await fetchLatestBaileysVersion();
+      if (latest?.version) waVersion = latest.version;
+      console.log(`ℹ️ WhatsApp Web version: ${waVersion ? waVersion.join(".") : "default"} (isLatest: ${latest?.isLatest})`);
+    } catch (err) {
+      console.warn("⚠️ fetchLatestBaileysVersion failed, using Baileys default:", err?.message || err);
+    }
     const sock = makeWASocket({
       auth: state,
+      ...(waVersion ? { version: waVersion } : {}),
+      browser: WA_BROWSER,
       logger: pino({ level: "silent" }),
       printQRInTerminal: false,
       connectTimeoutMs: 60000,
       keepAliveIntervalMs: 25000
     });
 
+    const socketId = ++socketSequence;
     activeSock = sock;
+    let eventBufferWatchdog = null;
+    let wireFlushTimer = null;
+    let eventBufferingSince = null;
+    let lastBufferWarningAt = 0;
+    let sawPendingNotifications = false;
+    let eventBufferRecoveryAttempted = false;
+    waDiagnostic("socket-created", {
+      socketId,
+      active: true,
+      linkedDeviceLabel: WA_BROWSER.join("/")
+    });
     const credsUpdate = () => {
       Promise.resolve(saveCreds()).catch((err) => {
         console.error("❌ שגיאה בשמירת פרטי WhatsApp:", err.message);
       });
     };
+    const wireMessage = (node) => {
+      const attrs = node?.attrs || {};
+      waDiagnostic("wire.message", {
+        socketId,
+        from: safeIdentifier(attrs.from),
+        participant: safeIdentifier(attrs.participant),
+        category: safeIdentifier(attrs.category),
+        type: safeIdentifier(attrs.type),
+        stanzaId: safeIdentifier(attrs.id),
+        active: activeSock === sock
+      });
+      if (
+        eventBufferRecoveryAttempted &&
+        !sawPendingNotifications &&
+        !wireFlushTimer
+      ) {
+        wireFlushTimer = setTimeout(() => {
+          wireFlushTimer = null;
+          if (activeSock !== sock || sawPendingNotifications) return;
+          try {
+            if (sock.ev.isBuffering()) {
+              sock.ev.flush();
+              waDiagnostic("baileys-live-message-buffer-flush", {
+                socketId,
+                reason: "pending-notifications event still absent"
+              });
+            }
+          } catch (err) {
+            waDiagnostic("baileys-live-message-buffer-flush-error", {
+              socketId,
+              error: err?.message || "unknown error"
+            });
+          }
+        }, 250);
+      }
+    };
+    const offlineSync = (node) => {
+      waDiagnostic("wire.offline-sync", {
+        socketId,
+        count: safeIdentifier(node?.content?.[0]?.attrs?.count),
+        active: activeSock === sock
+      });
+    };
 
     const connectionUpdate = async (update) => {
-      if (activeSock !== sock) return;
-      const { connection, lastDisconnect, qr } = update;
+      const { connection, lastDisconnect, qr, receivedPendingNotifications } = update;
+      const active = activeSock === sock;
+      if (receivedPendingNotifications === true) {
+        sawPendingNotifications = true;
+      }
+      let eventBuffering = null;
+      try {
+        eventBuffering = typeof sock.ev.isBuffering === "function"
+          ? sock.ev.isBuffering()
+          : null;
+      } catch {}
+      let statusCode = null;
+      let disconnectReason = null;
+      if (connection === "close") {
+        try {
+          const error = lastDisconnect?.error;
+          statusCode = new Boom(error)?.output?.statusCode ?? null;
+          disconnectReason = error?.message || null;
+        } catch {
+          disconnectReason = "unavailable";
+        }
+      }
+      waDiagnostic("connection.update", {
+        socketId,
+        connection: connection || "unknown",
+        receivedPendingNotifications: receivedPendingNotifications ?? null,
+        eventBuffering,
+        active,
+        messageListenerAttached: socketListeners.has(sock),
+        statusCode,
+        disconnectReason
+      });
+      if (!active) return;
 
       if (qr) {
         console.log("\n📱 סרוק את קוד ה-QR הבא באמצעות וואטסאפ (מכשירים מקושרים):\n");
         qrcode.generate(qr, { small: true });
       }
-
       if (connection === "close") {
-        const statusCode = new Boom(lastDisconnect?.error)?.output?.statusCode;
         const shouldReconnect = statusCode !== DisconnectReason.loggedOut;
         console.log(`⚠️ החיבור לוואטסאפ נסגר (קוד ${statusCode}). מתחבר מחדש: ${shouldReconnect}`);
+        if (eventBufferWatchdog) clearInterval(eventBufferWatchdog);
+        if (wireFlushTimer) clearTimeout(wireFlushTimer);
+        eventBufferWatchdog = null;
+        wireFlushTimer = null;
         activeSock = null;
         detachSocketListeners(sock);
         if (shouldReconnect) scheduleReconnect(statusCode);
       } else if (connection === "open") {
         reconnectAttempts = 0;
         console.log("✅ WhatsApp connection opened; message listener is active.");
-        try {
-          const groups = await sock.groupFetchAllParticipating();
-          if (activeSock !== sock) return;
-          const watchedCount = Object.values(groups).filter(
-            (g) => ALLOWED_GROUPS.size === 0 ||
-              ALLOWED_GROUPS.has(normalizeGroupJid(g.id))
-          ).length;
-          console.log(`🎧 מאזין ל-${watchedCount} קבוצות משרות בזמן אמת...`);
-        } catch (err) {
-          if (activeSock === sock) {
-            console.warn("⚠️ לא ניתן לקבל את רשימת הקבוצות בפתיחת החיבור:", err.message);
-          }
+        if (!eventBufferWatchdog) {
+          eventBufferWatchdog = setInterval(() => {
+            if (activeSock !== sock) {
+              clearInterval(eventBufferWatchdog);
+              eventBufferWatchdog = null;
+              return;
+            }
+            let buffering;
+            try {
+              buffering = typeof sock.ev.isBuffering === "function"
+                ? sock.ev.isBuffering()
+                : null;
+            } catch {
+              buffering = null;
+            }
+            if (!buffering) {
+              eventBufferingSince = null;
+              return;
+            }
+            const now = Date.now();
+            eventBufferingSince ??= now;
+            if (
+              now - eventBufferingSince >= 20000 &&
+              !sawPendingNotifications &&
+              !eventBufferRecoveryAttempted
+            ) {
+              eventBufferRecoveryAttempted = true;
+              waDiagnostic("baileys-buffer-recovery-flush", {
+                socketId,
+                bufferingForMs: now - eventBufferingSince,
+                reason: "pending-notifications event not received"
+              });
+              try {
+                sock.ev.flush();
+              } catch (err) {
+                waDiagnostic("baileys-buffer-recovery-error", {
+                  socketId,
+                  error: err?.message || "unknown error"
+                });
+              }
+            }
+            if (now - eventBufferingSince >= 20000 && now - lastBufferWarningAt >= 30000) {
+              lastBufferWarningAt = now;
+              waDiagnostic("baileys-event-buffer-still-buffering", {
+                socketId,
+                bufferingForMs: now - eventBufferingSince,
+                connectionOpen: true,
+                messageListenerAttached: socketListeners.has(sock)
+              });
+            }
+          }, 5000);
         }
       }
     };
 
     const messagesUpsert = async ({ messages, type }) => {
-      if (activeSock !== sock) return;
-      for (const msg of messages) {
-        const remoteJid = msg.key.remoteJid;
-        const normalizedRemoteJid = normalizeGroupJid(remoteJid);
-        if (!normalizedRemoteJid.endsWith("@g.us")) continue;
-        if (ALLOWED_GROUPS.size > 0 && !ALLOWED_GROUPS.has(normalizedRemoteJid)) {
-          if (!reportedUnallowedGroups.has(normalizedRemoteJid)) {
-            reportedUnallowedGroups.add(normalizedRemoteJid);
-            console.log(`⏭️ Group message ignored: JID is not in ALLOWED_GROUP_JIDS (${normalizedRemoteJid}).`);
+      try {
+        const eventMessages = Array.isArray(messages) ? messages : [];
+        waDiagnostic("messages.upsert", {
+          socketId,
+          type: type || "unknown",
+          messageCount: eventMessages.length,
+          active: activeSock === sock,
+          messageListenerAttached: socketListeners.has(sock)
+        });
+        for (const msg of eventMessages) {
+          const key = msg?.key || {};
+          waDiagnostic("message.raw", {
+            socketId,
+            remoteJid: safeIdentifier(key.remoteJid),
+            remoteJidAlt: safeIdentifier(key.remoteJidAlt),
+            participant: safeIdentifier(key.participant),
+            participantAlt: safeIdentifier(key.participantAlt),
+            fromMe: typeof key.fromMe === "boolean" ? key.fromMe : null,
+            id: safeIdentifier(key.id),
+            contentTypes: getMessageContentTypes(msg?.message),
+            active: activeSock === sock
+          });
+        }
+        if (activeSock !== sock) {
+          waDiagnostic("messages.upsert.ignored-stale-socket", { socketId });
+          return;
+        }
+
+        for (const msg of eventMessages) {
+          const remoteJid = msg.key.remoteJid;
+          const normalizedRemoteJid = normalizeGroupJid(remoteJid);
+          if (!normalizedRemoteJid.endsWith("@g.us")) continue;
+          if (ALLOWED_GROUPS.size > 0 && !ALLOWED_GROUPS.has(normalizedRemoteJid)) {
+            if (!reportedUnallowedGroups.has(normalizedRemoteJid)) {
+              reportedUnallowedGroups.add(normalizedRemoteJid);
+              console.log(`⏭️ Group message ignored: JID is not in ALLOWED_GROUP_JIDS (${normalizedRemoteJid}).`);
+            }
+            continue;
           }
-          continue;
-        }
 
-        const content = unwrapMessageContent(msg.message);
-        const messageText =
-          content.conversation ||
-          content.extendedTextMessage?.text ||
-          content.imageMessage?.caption ||
-          content.videoMessage?.caption ||
-          content.documentMessage?.caption ||
-          "";
+          const content = unwrapMessageContent(msg.message);
+          const messageText =
+            content.conversation ||
+            content.extendedTextMessage?.text ||
+            content.imageMessage?.caption ||
+            content.videoMessage?.caption ||
+            content.documentMessage?.caption ||
+            "";
 
-        const isImage = Boolean(content.imageMessage);
-        console.log(`📥 Incoming allowed-group message: group=${normalizedRemoteJid}, upsert=${type || "unknown"}, fromMe=${Boolean(msg.key.fromMe)}, content=${Object.keys(content).join(",") || "none"}, chars=${messageText.length}.`);
-        const senderJid = msg.key.participant || msg.key.participantAlt || msg.participant || "";
-        const sequence = messageSequence++;
-        const bufferKey = `${remoteJid}_${senderJid || msg.key.id || `unknown_${sequence}`}`;
-        let bundle = messageBuffers.get(bufferKey);
+          const isImage = Boolean(content.imageMessage);
+          console.log(`📥 Incoming allowed-group message: group=${normalizedRemoteJid}, upsert=${type || "unknown"}, fromMe=${Boolean(msg.key.fromMe)}, content=${Object.keys(content).join(",") || "none"}, chars=${messageText.length}.`);
+          const senderJid = msg.key.participant || msg.key.participantAlt || msg.participant || "";
+          const sequence = messageSequence++;
+          const bufferKey = `${remoteJid}_${senderJid || msg.key.id || `unknown_${sequence}`}`;
+          let bundle = messageBuffers.get(bufferKey);
 
-        if (!bundle) {
-          bundle = {
-            groupName: remoteJid,
-            senderPhone: extractSenderPhone(msg, sock.user),
-            date: formatMessageDate(msg.messageTimestamp),
-            parts: [],
-            pending: 0,
-            timer: null
-          };
-          messageBuffers.set(bufferKey, bundle);
-        }
-        if (bundle.senderPhone === "unknown") {
-          bundle.senderPhone = extractSenderPhone(msg, sock.user);
-        }
-        const part = { sequence, text: messageText, images: [] };
-        bundle.parts.push(part);
-        bundle.pending++;
-        console.log(`📦 Message buffered: group=${normalizedRemoteJid}, parts=${bundle.parts.length}, pending=${bundle.pending}.`);
-        if (bundle.timer) clearTimeout(bundle.timer);
+          if (!bundle) {
+            bundle = {
+              groupName: remoteJid,
+              senderPhone: extractSenderPhone(msg, sock.user),
+              date: formatMessageDate(msg.messageTimestamp),
+              parts: [],
+              pending: 0,
+              timer: null
+            };
+            messageBuffers.set(bufferKey, bundle);
+          }
+          if (bundle.senderPhone === "unknown") {
+            bundle.senderPhone = extractSenderPhone(msg, sock.user);
+          }
+          const part = { sequence, text: messageText, images: [] };
+          bundle.parts.push(part);
+          bundle.pending++;
+          console.log(`📦 Message buffered: group=${normalizedRemoteJid}, parts=${bundle.parts.length}, pending=${bundle.pending}.`);
+          if (bundle.timer) clearTimeout(bundle.timer);
 
-        if (bundle.parts.length === 1) {
-          try {
-            const meta = await sock.groupMetadata(remoteJid);
-            bundle.groupName = meta.subject || remoteJid;
-          } catch (err) {
-            console.warn(`⚠️ לא ניתן לקבל את שם הקבוצה (${remoteJid}):`, err.message);
+          if (bundle.parts.length === 1) {
+            try {
+              const meta = await sock.groupMetadata(remoteJid);
+              bundle.groupName = meta.subject || remoteJid;
+            } catch (err) {
+              console.warn(`⚠️ לא ניתן לקבל את שם הקבוצה (${remoteJid}):`, err.message);
+            }
+          }
+
+          if (isImage) {
+            try {
+              const buffer = await downloadMediaMessage(msg, "buffer", {});
+              const mimeType = content.imageMessage.mimetype || "image/jpeg";
+              part.images.push({ buffer, mimeType });
+            } catch (err) {
+              console.warn("⚠️ לא ניתן להוריד תמונה מההודעה:", err.message);
+            }
+          }
+
+          bundle.pending--;
+          if (bundle.pending === 0) {
+            bundle.timer = setTimeout(() => processBufferedMessages(bufferKey), DEBOUNCE_MS);
           }
         }
-
-        if (isImage) {
-          try {
-            const buffer = await downloadMediaMessage(msg, "buffer", {});
-            const mimeType = content.imageMessage.mimetype || "image/jpeg";
-            part.images.push({ buffer, mimeType });
-          } catch (err) {
-            console.warn("⚠️ לא ניתן להוריד תמונה מההודעה:", err.message);
-          }
-        }
-
-        bundle.pending--;
-        if (bundle.pending === 0) {
-          bundle.timer = setTimeout(() => processBufferedMessages(bufferKey), DEBOUNCE_MS);
-        }
+      } catch (err) {
+        waDiagnostic("messages.upsert.handler-error", {
+          socketId,
+          error: err?.message || "unknown error"
+        });
+        console.error("❌ שגיאה בטיפול באירוע WhatsApp messages.upsert:", err?.message || err);
       }
     };
 
-    socketListeners.set(sock, { connectionUpdate, messagesUpsert, credsUpdate });
+    socketListeners.set(sock, {
+      connectionUpdate,
+      messagesUpsert,
+      credsUpdate,
+      wireMessage,
+      offlineSync
+    });
     sock.ev.on("creds.update", credsUpdate);
     sock.ev.on("connection.update", connectionUpdate);
     sock.ev.on("messages.upsert", messagesUpsert);
+    sock.ws.on("CB:message", wireMessage);
+    sock.ws.on("CB:ib,,offline", offlineSync);
+    waDiagnostic("socket-listeners-attached", {
+      socketId,
+      events: ["creds.update", "connection.update", "messages.upsert", "CB:message", "CB:ib,,offline"],
+      messageListenerAttached: socketListeners.has(sock),
+      active: activeSock === sock
+    });
   })()
     .catch((err) => {
       console.error("❌ שגיאה בהפעלת חיבור וואטסאפ:", err.message);
