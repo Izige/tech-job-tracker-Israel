@@ -13,7 +13,7 @@ import { GoogleGenAI, Type } from "@google/genai";
 import { createRateLimiter, retryDelayMs, isDailyQuotaError } from "./rate_limiter.js";
 import { readFile, writeFile } from "node:fs/promises";
 import { USER_PREFERENCES } from "./config.js";
-import { appendToInbox, buildInboxRecord, dedupeKeys, isDuplicate } from "./job_links.js";
+import { appendToInbox, buildInboxRecords, dedupeKeys, isDuplicate } from "./job_links.js";
 
 dotenv.config();
 
@@ -282,12 +282,15 @@ async function processBufferedMessages(bufferKey) {
     } finally {
       // Keep every candidate locally (git-ignored) so an agent can review it later,
       // including posts Gemini rejected or could not classify.
-      await appendToInbox(buildInboxRecord({
+      const records = buildInboxRecords({
         messageText,
         groupName: bundle.groupName,
         date: bundle.date,
         forwarded: shouldForward
-      })).catch((err) => console.warn(`⚠️ Could not write job inbox: ${err.message}`));
+      });
+      for (const record of records) {
+        await appendToInbox(record).catch((err) => console.warn(`⚠️ Could not write job inbox: ${err.message}`));
+      }
     }
     console.log(`🧠 Forwarding decision: should_forward=${shouldForward} (group=${bundle.groupName}, chars=${messageText.length}, images=${imageBuffers.length}).`);
     if (shouldForward) {

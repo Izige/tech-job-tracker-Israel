@@ -58,3 +58,32 @@ test("inbox record has a stable id across groups and a readable title", () => {
   assert.equal(a.url, "https://www.comeet.com/jobs/acme/1/dev");
   assert.equal(b.note, "Gemini: not forwarded");
 });
+
+test("a message listing several jobs becomes one record per job", async () => {
+  const { buildInboxRecords } = await import("../job_links.js");
+  const text = [
+    "*AI Engineer*", "Level: Junior", "תל אביב", "פרטים מלאים:",
+    "https://hiremetech.com/job/111?utm_source=wa",
+    "משרה פתוחה",
+    "*Algorithm Student*", "Level: Student",
+    "https://hiremetech.com/job/222?utm_source=wa",
+    "iOS: https://apps.apple.com/il/app/hireme-lite/id1",
+    "*Software Storage Developer*",
+    "https://nvidia.wd5.myworkdayjobs.com/job/Storage_JR1",
+    "(1+ ניסיון, רעננה)"
+  ].join("\n");
+  const recs = buildInboxRecords({ messageText: text, groupName: "G", date: "d", forwarded: false });
+  assert.deepEqual(recs.map((r) => r.title), ["AI Engineer", "Algorithm Student", "Software Storage Developer"]);
+  assert.ok(recs[2].text.includes("1+ ניסיון"));
+  assert.equal(new Set(recs.map((r) => r.hash)).size, 3);
+});
+
+test("group promo links are not job links", async () => {
+  const { isBoilerplateLink } = await import("../job_links.js");
+  for (const l of ["https://hiremetech.com/meetups/groups?utm_source=x", "https://hiremetech.com/communities?utm_source=x",
+    "https://secrethunter.io/referers", "https://referally.link/jobs", "https://referally.link/top1-cv"]) {
+    assert.ok(isBoilerplateLink(l), l);
+  }
+  assert.ok(!isBoilerplateLink("https://hiremetech.com/job/156198551"));
+  assert.ok(!isBoilerplateLink("https://www.comeet.com/jobs/dealhub/86.005/it-junior/69.675"));
+});

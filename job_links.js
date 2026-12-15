@@ -19,7 +19,9 @@ const BOILERPLATE_LINK_PATTERNS = [
   /^https:\/\/[^/]+\/?(\?.*)?$/, // a site's home page
   /\/(register|signup|sign-up|login|upgrade|pricing|download)(\/|$|\?)/,
   /^https:\/\/(chat\.whatsapp\.com|wa\.me|t\.me)\//,
-  /setmore\.com\//
+  /setmore\.com\//,
+  // group-promo pages (communities, referrer lists, CV services, generic job boards)
+  /^https:\/\/[^/]+\/(meetups(\/groups)?|communities|referers|top1-cv|jobs)\/?(\?.*|#.*)?$/
 ];
 
 export function extractNormalizedLinks(messageText) {
@@ -85,27 +87,28 @@ export function isDuplicate(messageText, sentKeys) {
   return keys.every((key) => sentKeys.has(key));
 }
 
-function guessTitle(messageText) {
-  const firstLine = String(messageText || "")
-    .split("\n")
-    .map((line) => line.replace(/[*_~`#>]+/g, "").replace(/\p{Extended_Pictographic}/gu, "").trim())
-    .find((line) => line.length >= 3) || "WhatsApp job post";
-  return firstLine.slice(0, 120);
+function cleanLine(line) {
+  return line.replace(/[*_~`#>\u200e\u200f]+/g, "").replace(/\p{Extended_Pictographic}/gu, "").trim();
 }
 
-/** One JSONL record per message, in the format `job_agent.py import` reads. */
-export function buildInboxRecord({ messageText, groupName, date, forwarded }) {
-  const jobLinks = jobLinksOf(extractNormalizedLinks(messageText));
-  const url = jobLinks[0] || "";
-  const idSource = url || textFingerprint(messageText);
+function guessTitle(text) {
+  const lines = String(text || "").split("\n");
+  // Group posts usually put each job title in *bold*; prefer that over the first line.
+  const bold = lines.find((line) => /^[\s\u200e\u200f]*\*(?!\s*>>)[^*]{3,}\*/.test(line) && !/https?:\/\//.test(line));
+  const pick = bold || lines.find((line) => cleanLine(line).length >= 3 && !/^https?:\/\//.test(cleanLine(line)));
+  return (pick ? cleanLine(pick) : "WhatsApp job post").slice(0, 120) || "WhatsApp job post";
+}
+
+function recordFor({ text, url, links, groupName, date, forwarded }) {
+  const idSource = url || textFingerprint(text);
   return {
     hash: createHash("sha256").update(`wa::${idSource}`).digest("hex").slice(0, 16),
     source: "whatsapp",
     company: "",
-    title: guessTitle(messageText),
+    title: guessTitle(text),
     url,
-    links: jobLinks,
-    text: messageText,
+    links,
+    text,
     group: groupName || "",
     discovered_at: new Date().toISOString(),
     message_date: date || "",
@@ -114,6 +117,45 @@ export function buildInboxRecord({ messageText, groupName, date, forwarded }) {
       ? "Gemini: not forwarded"
       : forwarded === null ? "Gemini error: not classified" : ""
   };
+}
+
+/**
+ * Splits a buffered message that lists several jobs into one text segment per job link:
+ * the lines since the previous job link, up to and including this link's line, plus a
+ * directly following "(...)" details line.
+ */
+export function splitJobPosts(messageText) {
+  const lines = String(messageText || "").split("\n");
+  const posts = [];
+  const seen = new Set();
+  let start = 0;
+  for (let i = 0; i < lines.length; i++) {
+    const links = jobLinksOf(extractNormalizedLinks(lines[i])).filter((l) => !seen.has(l));
+    if (!links.length) continue;
+    let end = i;
+    if (i + 1 < lines.length && /^[\s\u200e]*\(/.test(lines[i + 1])) end = i + 1;
+    links.forEach((l) => seen.add(l));
+    posts.push({ url: links[0], links, text: lines.slice(start, end + 1).join("\n").trim() });
+    start = end + 1;
+    i = end;
+  }
+  return posts;
+}
+
+/** JSONL records in the format `job_agent.py import` reads: one per job link in the message. */
+export function buildInboxRecords({ messageText, groupName, date, forwarded }) {
+  const posts = splitJobPosts(messageText);
+  if (posts.length <= 1) {
+    const jobLinks = jobLinksOf(extractNormalizedLinks(messageText));
+    return [recordFor({ text: messageText, url: jobLinks[0] || "", links: jobLinks, groupName, date, forwarded })];
+  }
+  return posts.map((post) => recordFor({ ...post, groupName, date, forwarded }));
+}
+
+/** Kept for callers that want a single record for the whole message. */
+export function buildInboxRecord(args) {
+  const jobLinks = jobLinksOf(extractNormalizedLinks(args.messageText));
+  return recordFor({ text: args.messageText, url: jobLinks[0] || "", links: jobLinks, ...args });
 }
 
 export async function appendToInbox(record, path = JOB_INBOX_PATH) {
