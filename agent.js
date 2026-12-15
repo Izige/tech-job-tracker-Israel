@@ -265,6 +265,11 @@ async function processBufferedMessages(bufferKey) {
   const parts = bundle.parts.sort((a, b) => a.sequence - b.sequence);
   const messageText = parts.map((part) => part.text).filter(Boolean).join("\n");
   const imageBuffers = parts.flatMap((part) => part.images);
+  if (!messageText.trim() && imageBuffers.length === 0) {
+    // Undecryptable placeholders, reactions and protocol messages: nothing to classify.
+    console.log(`⏭️ Forwarding decision: empty message skipped (group=${bundle.groupName}).`);
+    return;
+  }
   try {
     if (shouldRejectDeterministically(messageText)) {
       console.log(`⏭️ Forwarding decision: rejected by deterministic filter (group=${bundle.groupName}, chars=${messageText.length}).`);
@@ -714,6 +719,8 @@ async function startWhatsAppAgent() {
             fromMe: typeof key.fromMe === "boolean" ? key.fromMe : null,
             id: safeIdentifier(key.id),
             contentTypes: getMessageContentTypes(msg?.message),
+            stubType: msg?.messageStubType ?? null,
+            stubParams: Array.isArray(msg?.messageStubParameters) ? msg.messageStubParameters.slice(0, 2) : null,
             active: activeSock === sock
           });
         }
