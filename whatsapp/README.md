@@ -32,14 +32,7 @@ npm start
 <details>
 <summary><b>הגדרות נוספות (לא חובה)</b></summary>
 
-כל ההגדרות נמצאות בקובץ `.env` ש-`setup` יוצר:
-
-| הגדרה | מה היא עושה |
-|---|---|
-| `GEMINI_API_KEY` | נשמר על ידי `npm run setup`. כדי להחליף מפתח, עורכים את השורה הזו ב-`.env`. |
-| `ALERT_MODE` | לאן נשלחות ההתראות: `whatsapp` (ברירת מחדל) או `telegram`. |
-| `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID` | רק אם בחרת טלגרם: יוצרים בוט אצל [@BotFather](https://t.me/BotFather), ואת ה-chat ID מקבלים מ-[@userinfobot](https://t.me/userinfobot). |
-
+* **מפתח Gemini:** נשמר בקובץ `.env` על ידי `npm run setup`. כדי להחליף מפתח, עורכים את השורה `GEMINI_API_KEY` בקובץ.
 * **החלפת קבוצות:** מריצים שוב `npm run setup` (אם הסוכן רץ ב-pm2, עוצרים אותו קודם).
 * **תפקידים ורמת ניסיון:** בקובץ `config.js`.
 

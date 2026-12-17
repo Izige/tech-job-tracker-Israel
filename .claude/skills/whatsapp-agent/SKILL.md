@@ -20,7 +20,7 @@ Code in `whatsapp/`. Personal files there are git-ignored: `.env`, `wa_auth_sess
 
 ## How it decides
 - `GEMINI_API_KEY` is needed for live alerts: Gemini reads each post (and job images) against `config.js`.
-- Alerts go to the user's own WhatsApp chat. `ALERT_MODE` in `.env`: `whatsapp` | `telegram` | `none`.
+- Alerts go to the user's own WhatsApp chat ("message yourself"), with the poster's number when known.
 - With no key there are no alerts; job-like posts are only saved for review. Recommend adding a key.
 - Every post is also written to `whatsapp/jobs_inbox.jsonl`; `python job_agent.py import --all` picks it up
   (the find-jobs skill does this).

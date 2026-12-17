@@ -2,7 +2,7 @@
   "name": "whatsapp-job-agent",
   "version": "1.0.0",
   "type": "module",
-  "description": "Real-time WhatsApp Job Scanner with Cross-Source Deduplication and Telegram Alerts",
+  "description": "Listens to WhatsApp job groups and alerts you about matching jobs",
   "main": "agent.js",
   "scripts": {
     "setup": "node setup.js",

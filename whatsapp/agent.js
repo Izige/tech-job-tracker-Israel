@@ -14,7 +14,7 @@ import { GoogleGenAI, Type } from "@google/genai";
 import { createRateLimiter, retryDelayMs, isDailyQuotaError } from "./rate_limiter.js";
 import { readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
-import { AUTH_DIR, BASE_DIR, loadAllowedGroups, normalizeGroupJid, resolveAlertMode } from "./settings.js";
+import { AUTH_DIR, BASE_DIR, loadAllowedGroups, normalizeGroupJid } from "./settings.js";
 import { USER_PREFERENCES } from "./config.js";
 import { appendToInbox, buildInboxRecords, dedupeKeys, isDuplicate, looksLikeJobPost } from "./job_links.js";
 
@@ -24,7 +24,6 @@ dotenv.config({ path: join(BASE_DIR, ".env") });
 // Gemini decides which posts deserve a live alert. Without a key there are no alerts:
 // job-like posts are only saved to jobs_inbox.jsonl for Claude Code to review.
 const ai = process.env.GEMINI_API_KEY ? new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY }) : null;
-const ALERT_MODE = ai ? resolveAlertMode() : "none";
 const DEBOUNCE_MS = 2500;
 const GEMINI_MODEL = process.env.GEMINI_MODEL || "gemini-flash-lite-latest";
 const SENT_LINKS_PATH = join(BASE_DIR, "sent_links.json");
@@ -33,7 +32,7 @@ const WA_BROWSER = Browsers.ubuntu("Chrome");
 const ALLOWED_GROUPS = loadAllowedGroups();
 console.log(
   `ℹ️ Groups: ${ALLOWED_GROUPS.size || "all (run npm run setup to choose)"} | ` +
-  `Alerts: ${ALERT_MODE} | Filter: ${ai ? "Gemini" : "none"}`
+  `Alerts: ${ai ? "WhatsApp (to yourself)" : "off"} | Filter: ${ai ? "Gemini" : "none"}`
 );
 if (!ai) console.warn("⚠️ No GEMINI_API_KEY: live alerts are off; posts are only saved for Claude Code. Add a key: npm run setup");
 
@@ -215,75 +214,21 @@ ${messageText}
   return result.should_forward;
 }
 
-async function sendTelegramAlert(groupName, senderPhone, messagePhone, date, messageText) {
-  const token = process.env.TELEGRAM_BOT_TOKEN;
-  const chatId = process.env.TELEGRAM_CHAT_ID;
-  if (!token || !chatId) {
-    console.warn("⚠️ חסרים פרטי TELEGRAM_BOT_TOKEN או TELEGRAM_CHAT_ID ב-.env");
-    return;
-  }
-
-  const message = `group name: ${groupName}
-sender phone number: ${senderPhone}
-phone number in message: ${messagePhone}
-date: ${date}
-message: ${messageText}`;
-
-  const url = `https://api.telegram.org/bot${token}/sendMessage`;
-  try {
-    const res = await fetch(url, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        chat_id: chatId,
-        text: message
-      })
-    });
-
-    if (!res.ok) {
-      const errText = await res.text();
-      console.error("❌ שגיאה בשליחת הודעת טלגרם:", errText);
-      return false;
-    }
-    const result = await res.json();
-    if (result.ok !== true) {
-      console.error("❌ שגיאה בשליחת הודעת טלגרם:", JSON.stringify(result));
-      return false;
-    }
-    console.log(`✅ נשלחה התראה לטלגרם עבור ${groupName}.`);
-    return true;
-  } catch (err) {
-    console.error("❌ שגיאה בשליחת הודעת טלגרם:", err.message);
-    return false;
-  }
-}
-
-async function sendWhatsAppSelfAlert(groupName, messageText) {
+async function sendWhatsAppSelfAlert(groupName, senderPhone, messageText) {
   const sock = activeSock;
   if (!sock?.user?.id) {
     console.warn("⚠️ WhatsApp is not connected; alert skipped.");
     return false;
   }
   try {
-    await sock.sendMessage(jidNormalizedUser(sock.user.id), { text: `💼 ${groupName}\n\n${messageText}` });
+    const poster = senderPhone && senderPhone !== "unknown" ? `\n👤 פורסם על ידי: ${senderPhone}` : "";
+    await sock.sendMessage(jidNormalizedUser(sock.user.id), { text: `💼 ${groupName}${poster}\n\n${messageText}` });
     console.log(`✅ נשלחה התראה לצ'אט של עצמך עבור ${groupName}.`);
     return true;
   } catch (err) {
     console.error("❌ שגיאה בשליחת התראה בוואטסאפ:", err.message);
     return false;
   }
-}
-
-async function sendAlert(bundle, messageText) {
-  if (ALERT_MODE === "none") return false;
-  if (ALERT_MODE === "whatsapp") return sendWhatsAppSelfAlert(bundle.groupName, messageText);
-  return sendTelegramAlert(
-    bundle.groupName,
-    bundle.senderPhone,
-    extractPhoneNumberFromText(messageText),
-    bundle.date,
-    messageText
-  );
 }
 
 // --- Process messages batched by group and sender ---
@@ -333,7 +278,7 @@ async function processBufferedMessages(bufferKey) {
     }
     console.log(`🧠 Forwarding decision: should_forward=${shouldForward} (group=${bundle.groupName}, chars=${messageText.length}, images=${imageBuffers.length}).`);
     if (shouldForward) {
-      const sent = await sendAlert(bundle, messageText);
+      const sent = await sendWhatsAppSelfAlert(bundle.groupName, bundle.senderPhone, messageText);
       if (sent) await persistSentLinks(dedupeKeys(messageText));
     }
   } catch (err) {
@@ -398,22 +343,6 @@ function extractSenderPhone(msg, user) {
     if (phone) return phone;
   }
   return "unknown";
-}
-
-function extractPhoneNumberFromText(text) {
-  const candidates = text.match(/(?<!\d)\+?\d(?:[\d\s().-]{5,}\d)(?!\d)/g) || [];
-  for (const candidate of candidates) {
-    const digits = candidate.replace(/\D/g, "");
-    const isInternational = candidate.trim().startsWith("+") &&
-      digits.length >= 8 && digits.length <= 15;
-    const isIsraeliMobile = /^05\d{8}$/.test(digits);
-    const isIsraeliLandline = /^0(?:2|3|4|8|9)\d{7}$/.test(digits) ||
-      /^07\d{8}$/.test(digits);
-    if (isInternational || isIsraeliMobile || isIsraeliLandline) {
-      return candidate.trim();
-    }
-  }
-  return "empty";
 }
 
 function formatMessageDate(timestamp) {

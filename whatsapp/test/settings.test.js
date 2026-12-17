@@ -7,17 +7,9 @@ import {
   loadAllowedGroups,
   looksLikeJobGroup,
   parseSelection,
-  resolveAlertMode,
   saveGroups
 } from "../settings.js";
 import { looksLikeJobPost } from "../job_links.js";
-
-test("alerts default to WhatsApp, Telegram when configured, explicit mode wins", () => {
-  assert.equal(resolveAlertMode({}), "whatsapp");
-  assert.equal(resolveAlertMode({ TELEGRAM_BOT_TOKEN: "t", TELEGRAM_CHAT_ID: "1" }), "telegram");
-  assert.equal(resolveAlertMode({ TELEGRAM_BOT_TOKEN: "t", TELEGRAM_CHAT_ID: "1", ALERT_MODE: "none" }), "none");
-  assert.equal(resolveAlertMode({ ALERT_MODE: "bogus" }), "whatsapp");
-});
 
 test("group selection: Enter keeps defaults, numbers, ranges and all", () => {
   assert.deepEqual(parseSelection("", 5, [0, 2]), [0, 2]);
@@ -51,8 +43,8 @@ test("keyword job check without Gemini", () => {
 
 test("the Gemini key is written into .env, replacing the empty line", async () => {
   const { setEnvValue } = await import("../settings.js");
-  const template = "# comment\nGEMINI_API_KEY=\nALERT_MODE=\n";
-  assert.equal(setEnvValue(template, "GEMINI_API_KEY", "abc"), "# comment\nGEMINI_API_KEY=abc\nALERT_MODE=\n");
+  const template = "# comment\nGEMINI_API_KEY=\nOTHER=\n";
+  assert.equal(setEnvValue(template, "GEMINI_API_KEY", "abc"), "# comment\nGEMINI_API_KEY=abc\nOTHER=\n");
   assert.equal(setEnvValue("A=1", "GEMINI_API_KEY", "abc"), "A=1\nGEMINI_API_KEY=abc\n");
   assert.equal(setEnvValue("", "GEMINI_API_KEY", "abc"), "GEMINI_API_KEY=abc\n");
 });

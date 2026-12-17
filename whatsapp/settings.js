@@ -8,8 +8,6 @@ export const BASE_DIR = dirname(fileURLToPath(import.meta.url));
 export const AUTH_DIR = join(BASE_DIR, "wa_auth_session");
 export const GROUPS_PATH = join(BASE_DIR, "groups.local.json");
 
-export const ALERT_MODES = ["whatsapp", "telegram", "none"];
-
 // Group names that usually mean "job postings"; `npm run setup` pre-selects them.
 const JOB_GROUP_WORDS = [
   "משרות", "משרה", "דרושים", "דרושות", "גיוס", "השמה", "קריירה", "עבודה", "ג'וניור", "גוניור",
@@ -23,14 +21,6 @@ export function normalizeGroupJid(jid) {
 export function looksLikeJobGroup(name) {
   const lower = String(name || "").toLowerCase();
   return JOB_GROUP_WORDS.some((word) => lower.includes(word));
-}
-
-/** Alerts go to the user's own WhatsApp chat unless Telegram is configured or ALERT_MODE says otherwise. */
-export function resolveAlertMode(env = process.env) {
-  const explicit = String(env.ALERT_MODE || "").trim().toLowerCase();
-  if (ALERT_MODES.includes(explicit)) return explicit;
-  if (env.TELEGRAM_BOT_TOKEN && env.TELEGRAM_CHAT_ID) return "telegram";
-  return "whatsapp";
 }
 
 export function readSavedGroups(path = GROUPS_PATH) {
