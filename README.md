@@ -1,12 +1,23 @@
-# Israeli Tech Junior Job Tracker
+# Israeli Tech Job Tracker
 
-מנוע סריקה וסינון אוטונומי המנטר מעל **325 חברות הייטק וסטארטאפים בישראל**, ומאתר משרות פיתוח תוכנה, AI/ML, דאטה ו-Junior MLOps המיועדות ל-**0–2 שנות ניסיון** (כולל משרות סטודנט, בוגרים טריים וג'וניור — עם אפשרות התאמה אישית מלאה דרך `config.json`). משרה תאושר רק כאשר פרטי המשרה עצמם מציינים מיקום בישראל; המערכת אינה מסיקה מיקום משם החברה או מהיעדר ציון של מיקום זר.
+עוזר אישי לחיפוש עבודה בהייטק בישראל: סורק יותר מ-325 עמודי קריירה, מאזין לקבוצות המשרות שלך בוואטסאפ, ועם Claude Code גם מסנן את המשרות לפי הפרופיל שלך ומעביר את המתאימות להכנת קורות חיים (אם מותקן אצלך skill לקורות חיים).
 
-הפרויקט רץ באופן עצמאי בענן באמצעות **GitHub Actions** (4 פעמים ביום), מסנן רעשים (פוסל משרות מחוץ לישראל, דפי קטגוריות/חיפוש, תפקידי מכירות/תפעול ו-QA ידני), מציג את כל המשרות ב**לוח אינטרנטי אינטראקטיבי** (`index.html` ב-GitHub Pages) ומייצר גם קובץ אקסל יומי להורדה.
+## להתחיל
+
+**עם [Claude Code](https://claude.com/claude-code) (הכי פשוט):**
+```bash
+git clone https://github.com/amitshtark/tech-job-tracker-Israel.git
+```
+פותחים את התיקייה ב-Claude Code וכותבים **"תמצא לי משרות"**. Claude שואל כמה שאלות קצרות על מה שאתה מחפש, ומשם הוא עושה את העבודה. כדי להוסיף התראות מוואטסאפ, כותבים **"תתקין לי את סוכן הוואטסאפ"**.
+
+**רק התראות מוואטסאפ, בלי Claude:** שלוש פקודות, ב-[whatsapp/README.md](whatsapp/README.md).
+
+**לוח משרות משלך באינטרנט, שמתעדכן 4 פעמים ביום:** עושים Fork ופועלים לפי "לוח משרות משלך" למטה.
 
 ---
 
-## הפעלה מהירה למי שעושה Fork
+<details>
+<summary><b>לוח משרות משלך (Fork + GitHub Actions)</b></summary>
 
 אם עשית **Fork** למאגר הזה וברצונך שהסריקה והאתר יעבדו אוטומטית בחשבון ה-GitHub שלך, בצע את 4 השלבים הבאים:
 
@@ -41,9 +52,10 @@
 3. בתוך כדקה לוח המשרות יעלה לאוויר בכתובת:  
    `https://<your-username>.github.io/tech-job-tracker-Israel/`
 
----
+</details>
 
-## שימוש בלוח המשרות, ברפרלים פרטיים ובדוחות
+<details>
+<summary><b>שימוש בלוח, ברפרלים פרטיים ובדוחות</b></summary>
 
 * **לוח המשרות באתר (`index.html`):** ב-GitHub Pages טוען את `seen_jobs.json` מענף `data` (ובמקרה הצורך משתמש בקובץ המקומי), מאפשר חיפוש וסינון לפי תחום או סוג רפרל, ומאפשר לסמן משרות כ**"הגשתי"**, לשמור להמשך או להסיר משרות לא מתאימות (הסימונים נשמרים מקומית בדפדפן ב-`localStorage`).
 * **טעינת רפרלים אישיים (פרטי בדפדפן בלבד):** ניתן ללחוץ באתר על כפתור **"רפרלים אישיים"** ולטעון פעם אחת קובץ JSON מקומי מהמחשב בפורמט:
@@ -59,30 +71,10 @@
   המיפוי נשמר אך ורק ב-`localStorage` בדפדפן שלך ואינו עולה ל-GitHub, כך שתוכל לראות את שמות אנשי הקשר שלך על כל משרה מבלי לחשוף מידע פרטי במאגר ציבורי.
 * **קובץ אקסל יומי:** בסיום כל ריצה ב-**Actions**, ניתן להיכנס לריצה האחרונה ולהוריד מתחתית העמוד (תחת **Artifacts**) את הקובץ `daily-jobs-excel`.
 
----
+</details>
 
-## הרצה מקומית (על המחשב שלך)
-
-1. שכפול המאגר והתקנת התלויות:
-```bash
-git clone https://github.com/<your-username>/tech-job-tracker-Israel.git
-cd tech-job-tracker-Israel
-pip install -r requirements.txt
-```
-
-2. יצירת קובץ `.env` על בסיס `.env.example` עם מפתח ה-Gemini שלך:
-```env
-GEMINI_API_KEY="your-free-gemini-api-key"
-```
-
-3. התאמת `config.json` (במידת הצורך) והפעלת הסורק:
-```bash
-python job_crawler.py
-```
-
----
-
-## עבודה עם סוכן AI (Claude Code ודומיו)
+<details>
+<summary><b>עבודה עם סוכן AI: הפקודות</b></summary>
 
 ניתן לתת לסוכן AI לעבור על המשרות ולהחליט מה מתאים **לך אישית**, בלי מפתח Gemini:
 
@@ -98,10 +90,36 @@ python job_agent.py mark <id> --status relevant --score 80 --note "..."
 * כל המידע האישי נשמר מקומית בלבד: תור הסקירה ב-`.job_agent/` והפרופיל שלך ב-`candidate_profile.local.md` (שניהם ב-`.gitignore`). התחל מהתבנית `candidate_profile.example.md`.
 * ב-Claude Code, ה-skill שבתיקייה `.claude/skills/find-jobs` מגדיר את התהליך המלא: איסוף, סינון, דירוג מול הפרופיל, והעברת המשרות הרלוונטיות ל-skill של התאמת קורות חיים (אם מותקן).
 * `job_crawler.py --judge external` מריץ את שלבי הסריקה והסינון הדטרמיניסטי בלבד וכותב את המועמדים עם הטקסט המלא לקובץ JSON. ברירת המחדל (`--judge gemini`) לא השתנתה.
+* **סקירה אוטומטית:** ב-Claude Code אפשר להגדיר משימה מתוזמנת (למשל 4 פעמים ביום) עם ההוראה "תמצא לי משרות חדשות; אם אין, תענה רק 'אין משרות חדשות'". ריצה בלי משרות חדשות עולה מעט מאוד.
 
----
+</details>
 
-## מבנה הקבצים המרכזיים
+<details>
+<summary><b>הרצת הסורק על המחשב שלך</b></summary>
+
+1. שכפול המאגר והתקנת התלויות:
+```bash
+git clone https://github.com/<your-username>/tech-job-tracker-Israel.git
+cd tech-job-tracker-Israel
+pip install -r requirements.txt
+playwright install chromium
+```
+
+2. יצירת קובץ `.env` על בסיס `.env.example` עם מפתח ה-Gemini שלך:
+```env
+GEMINI_API_KEY="your-free-gemini-api-key"
+```
+
+3. התאמת `config.json` (במידת הצורך) והפעלת הסורק:
+```bash
+python job_crawler.py
+```
+
+</details>
+
+<details>
+<summary><b>מבנה הקבצים</b></summary>
+
 * `config.json` — קובץ הגדרות הדרישות (שנות ניסיון, תפקידים, מיקום).
 * `job_crawler.py` — מנוע הסריקה המקבילי והסינון מול Gemini AI.
 * `index.html` — ממשק הווב האינטראקטיבי למעקב אחר משרות וטעינת רפרלים מקומית.
@@ -109,3 +127,7 @@ python job_agent.py mark <id> --status relevant --score 80 --note "..."
 * `companies_registry_public.json` — רשימת החברות והקישורים לעמודי הקריירה.
 * `.env.example` — קובץ תבנית למשתני הסביבה להרצה מקומית.
 * `.github/workflows/job_crawler.yml` — הגדרת התזמון האוטומטי ב-GitHub Actions (4 פעמים ביום).
+* `whatsapp/` — סוכן הוואטסאפ (ראו [whatsapp/README.md](whatsapp/README.md)).
+* `job_agent.py` — תור הסקירה האישי שסוכן ה-AI עובד מולו.
+
+</details>

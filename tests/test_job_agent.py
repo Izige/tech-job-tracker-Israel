@@ -17,6 +17,7 @@ class JobAgentQueueTests(unittest.TestCase):
             patch.object(job_agent, "STATE_DIR", self.state_dir),
             patch.object(job_agent, "QUEUE_FILE", os.path.join(self.state_dir, "queue.json")),
             patch.object(job_agent, "CLOUD_SEEN_FILE", os.path.join(self.state_dir, "cloud.json")),
+            patch.object(job_agent, "BUILTIN_SOURCES", {"whatsapp": os.path.join(self.state_dir, "inbox.jsonl")}),
         ]
         for p in self.patches:
             p.start()
@@ -52,6 +53,14 @@ class JobAgentQueueTests(unittest.TestCase):
         self.assertEqual(len(jobs), 1)
         self.assertEqual(jobs[0]["sources"], ["whatsapp"])
         self.assertEqual(jobs[0]["requirements_text"], "Looking for a junior")
+
+    def test_import_all_finds_the_whatsapp_inbox_without_setup(self):
+        with open(os.path.join(self.state_dir, "inbox.jsonl"), "w", encoding="utf-8") as f:
+            f.write(json.dumps({"title": "Junior Dev", "text": "Hiring a junior"}) + "\n")
+        with patch.object(job_agent, "SOURCES_FILE", os.path.join(self.state_dir, "sources.json")):
+            job_agent.cmd_import(SimpleNamespace(file=None, source="import", all=True))
+        jobs = list(job_agent.load_queue()["jobs"].values())
+        self.assertEqual([j["sources"] for j in jobs], [["whatsapp"]])
 
     def test_sync_from_file_and_mark(self):
         seen = os.path.join(self.state_dir, "seen.json")

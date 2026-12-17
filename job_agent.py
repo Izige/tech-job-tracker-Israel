@@ -33,6 +33,7 @@ QUEUE_FILE = os.path.join(STATE_DIR, "queue.json")
 CLOUD_SEEN_FILE = os.path.join(STATE_DIR, "cloud_seen_jobs.json")
 CRAWL_OUT_FILE = os.path.join(STATE_DIR, "crawl_candidates.json")
 SOURCES_FILE = os.path.join(STATE_DIR, "import_sources.json")
+BUILTIN_SOURCES = {"whatsapp": os.path.join(BASE_DIR, "whatsapp", "jobs_inbox.jsonl")}
 
 # Private referral map (git-ignored). Same lookup order as the crawler.
 REFERRAL_FILES = [
@@ -234,6 +235,10 @@ def cmd_import(args):
     """
     sources = _load(SOURCES_FILE, {})
     if args.all:
+        # The WhatsApp agent in this repo writes here; pick it up without any setup.
+        for label, path in BUILTIN_SOURCES.items():
+            if label not in sources and os.path.exists(path):
+                sources[label] = path
         if not sources:
             sys.exit("No remembered sources yet. Import a file once with --source <label>.")
         for label, path in sources.items():

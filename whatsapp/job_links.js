@@ -2,8 +2,12 @@
 // Kept free of WhatsApp/Gemini side effects so it can be unit tested (`npm test`).
 import { createHash } from "node:crypto";
 import { appendFile } from "node:fs/promises";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
 
-export const JOB_INBOX_PATH = process.env.JOB_INBOX_PATH || "./jobs_inbox.jsonl";
+// Next to the code (not the shell's folder), where `job_agent.py import --all` looks for it.
+export const JOB_INBOX_PATH = process.env.JOB_INBOX_PATH ||
+  join(dirname(fileURLToPath(import.meta.url)), "jobs_inbox.jsonl");
 
 // Bare domains written without http(s):// or www. are only treated as links when the
 // TLD is a real, common one. This stops text such as "Node.js" or "B.Sc" from
@@ -60,6 +64,15 @@ export function isBoilerplateLink(link) {
 /** Links that can identify a specific job posting. */
 export function jobLinksOf(links) {
   return links.filter((link) => !isBoilerplateLink(link));
+}
+
+// Words that mark a hiring post, used when no Gemini key is set.
+const JOB_POST_WORDS = /(דרוש|דרושה|דרושים|דרושות|משרה|משרות|מגייס|מגייסת|גיוס|הגשת מועמדות|קורות חיים|\bhiring\b|\bwe'?re looking for\b|\bjob\b|\bjobs\b|\bposition\b|\bopening\b|\bapply\b|\bcv\b|\bjunior\b|\bdeveloper\b|\bengineer\b|מפתח|מפתחת|מהנדס|מהנדסת)/i;
+
+/** Cheap "is this a job post?" check: a job link, or hiring words. */
+export function looksLikeJobPost(messageText) {
+  const text = String(messageText || "");
+  return jobLinksOf(extractNormalizedLinks(text)).length > 0 || JOB_POST_WORDS.test(text);
 }
 
 /** Fingerprint for messages with no job link, so re-posted text is still de-duplicated. */

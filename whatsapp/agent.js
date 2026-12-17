@@ -3,7 +3,8 @@ import makeWASocket, {
   fetchLatestBaileysVersion,
   useMultiFileAuthState,
   DisconnectReason,
-  downloadMediaMessage
+  downloadMediaMessage,
+  jidNormalizedUser
 } from "@whiskeysockets/baileys";
 import { Boom } from "@hapi/boom";
 import pino from "pino";
@@ -12,27 +13,27 @@ import dotenv from "dotenv";
 import { GoogleGenAI, Type } from "@google/genai";
 import { createRateLimiter, retryDelayMs, isDailyQuotaError } from "./rate_limiter.js";
 import { readFile, writeFile } from "node:fs/promises";
+import { join } from "node:path";
+import { AUTH_DIR, BASE_DIR, loadAllowedGroups, normalizeGroupJid, resolveAlertMode } from "./settings.js";
 import { USER_PREFERENCES } from "./config.js";
-import { appendToInbox, buildInboxRecords, dedupeKeys, isDuplicate } from "./job_links.js";
+import { appendToInbox, buildInboxRecords, dedupeKeys, isDuplicate, looksLikeJobPost } from "./job_links.js";
 
-dotenv.config();
+dotenv.config({ path: join(BASE_DIR, ".env") });
 
 // --- אתחול והגדרות קבועות ---
-const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
+// Gemini is optional: without a key, a simple keyword check decides what to alert on,
+// and every post still lands in jobs_inbox.jsonl for an agent to review.
+const ai = process.env.GEMINI_API_KEY ? new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY }) : null;
+const ALERT_MODE = resolveAlertMode();
 const DEBOUNCE_MS = 2500;
 const GEMINI_MODEL = process.env.GEMINI_MODEL || "gemini-flash-lite-latest";
-const SENT_LINKS_PATH = "./sent_links.json";
+const SENT_LINKS_PATH = join(BASE_DIR, "sent_links.json");
 const WA_BROWSER = Browsers.ubuntu("Chrome");
 
-function normalizeGroupJid(jid) {
-  return typeof jid === "string" ? jid.trim().toLowerCase() : "";
-}
-
-const ALLOWED_GROUPS = new Set(
-  (process.env.ALLOWED_GROUP_JIDS || "")
-    .split(",")
-    .map(normalizeGroupJid)
-    .filter(Boolean)
+const ALLOWED_GROUPS = loadAllowedGroups();
+console.log(
+  `ℹ️ Groups: ${ALLOWED_GROUPS.size || "all (run npm run setup to choose)"} | ` +
+  `Alerts: ${ALERT_MODE} | Filter: ${ai ? "Gemini" : "keywords (no GEMINI_API_KEY)"}`
 );
 
 const messageBuffers = new Map();
@@ -256,6 +257,39 @@ message: ${messageText}`;
   }
 }
 
+async function sendWhatsAppSelfAlert(groupName, messageText) {
+  const sock = activeSock;
+  if (!sock?.user?.id) {
+    console.warn("⚠️ WhatsApp is not connected; alert skipped.");
+    return false;
+  }
+  try {
+    await sock.sendMessage(jidNormalizedUser(sock.user.id), { text: `💼 ${groupName}\n\n${messageText}` });
+    console.log(`✅ נשלחה התראה לצ'אט של עצמך עבור ${groupName}.`);
+    return true;
+  } catch (err) {
+    console.error("❌ שגיאה בשליחת התראה בוואטסאפ:", err.message);
+    return false;
+  }
+}
+
+async function sendAlert(bundle, messageText) {
+  if (ALERT_MODE === "none") return false;
+  if (ALERT_MODE === "whatsapp") return sendWhatsAppSelfAlert(bundle.groupName, messageText);
+  return sendTelegramAlert(
+    bundle.groupName,
+    bundle.senderPhone,
+    extractPhoneNumberFromText(messageText),
+    bundle.date,
+    messageText
+  );
+}
+
+async function decideForward(messageText, imageBuffers) {
+  if (ai) return shouldForwardWithGemini(messageText, imageBuffers);
+  return looksLikeJobPost(messageText);
+}
+
 // --- Process messages batched by group and sender ---
 async function processBufferedMessages(bufferKey) {
   const bundle = messageBuffers.get(bufferKey);
@@ -283,7 +317,7 @@ async function processBufferedMessages(bufferKey) {
 
     let shouldForward = null;
     try {
-      shouldForward = await shouldForwardWithGemini(messageText, imageBuffers);
+      shouldForward = await decideForward(messageText, imageBuffers);
     } finally {
       // Keep every candidate locally (git-ignored) so an agent can review it later,
       // including posts Gemini rejected or could not classify.
@@ -299,13 +333,7 @@ async function processBufferedMessages(bufferKey) {
     }
     console.log(`🧠 Forwarding decision: should_forward=${shouldForward} (group=${bundle.groupName}, chars=${messageText.length}, images=${imageBuffers.length}).`);
     if (shouldForward) {
-      const sent = await sendTelegramAlert(
-        bundle.groupName,
-        bundle.senderPhone,
-        extractPhoneNumberFromText(messageText),
-        bundle.date,
-        messageText
-      );
+      const sent = await sendAlert(bundle, messageText);
       if (sent) await persistSentLinks(dedupeKeys(messageText));
     }
   } catch (err) {
@@ -508,7 +536,7 @@ async function startWhatsAppAgent() {
       }
     }
 
-    const { state, saveCreds } = await useMultiFileAuthState("./wa_auth_session");
+    const { state, saveCreds } = await useMultiFileAuthState(AUTH_DIR);
     // 405 (Connection Failure) usually means the bundled WhatsApp Web version is stale.
     // Fetch the current version; fall back to Baileys' built-in default if the lookup fails.
     let waVersion;
@@ -627,7 +655,7 @@ async function startWhatsAppAgent() {
       if (!active) return;
 
       if (qr) {
-        console.log("\n📱 סרוק את קוד ה-QR הבא באמצעות וואטסאפ (מכשירים מקושרים):\n");
+        console.log("\n📱 עדיף להריץ קודם npm run setup. לחלופין סרוק כאן (הגדרות ← מכשירים מקושרים):\n");
         qrcode.generate(qr, { small: true });
       }
       if (connection === "close") {
@@ -736,7 +764,7 @@ async function startWhatsAppAgent() {
           if (ALLOWED_GROUPS.size > 0 && !ALLOWED_GROUPS.has(normalizedRemoteJid)) {
             if (!reportedUnallowedGroups.has(normalizedRemoteJid)) {
               reportedUnallowedGroups.add(normalizedRemoteJid);
-              console.log(`⏭️ Group message ignored: JID is not in ALLOWED_GROUP_JIDS (${normalizedRemoteJid}).`);
+              console.log(`⏭️ Group message ignored: not one of the chosen groups (${normalizedRemoteJid}).`);
             }
             continue;
           }
