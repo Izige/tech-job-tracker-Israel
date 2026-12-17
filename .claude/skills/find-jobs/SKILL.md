@@ -21,7 +21,8 @@ personal details into tracked files, and never push from this workflow.
 1. **Profile.** Read `candidate_profile.local.md`. If it is missing, build it from
    `candidate_profile.example.md` with the user (or from a CV skill's data files if one is installed),
    save it as `candidate_profile.local.md`, and confirm it with the user before judging anything.
-2. **Collect** (pick what the user asked for; default = sync, plus `import --all` if sources are remembered):
+2. **Collect** (pick what the user asked for; default = `sync` plus `import --all`, which also picks up
+   `whatsapp/jobs_inbox.jsonl` when the WhatsApp agent is installed):
    - `python3 job_agent.py sync --days 14` - jobs the cloud crawler already approved (fast, no scraping).
    - `python3 job_agent.py crawl` - full local crawl, ~5-15 min; run it in the background.
      Use `--companies "wix,monday"` or `--limit 30` for a quick run. No Gemini key needed: you are the judge.
@@ -54,3 +55,5 @@ personal details into tracked files, and never push from this workflow.
 - Never apply, send messages, or fill application forms on the user's behalf.
 - Keep token use low: titles first, full text only for survivors, `--max-chars 2500` is usually enough.
 - Jobs from the cloud were approved by Gemini; still check them against the personal profile.
+- WhatsApp posts arrive whether or not Gemini approved them (note "Gemini: not forwarded"). Gemini only
+  decides the live alert: judge every post yourself, and never reject one because of that note.
