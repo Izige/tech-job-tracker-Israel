@@ -28,6 +28,8 @@ personal details into tracked files, and never push from this workflow.
    - `python3 job_agent.py import <file> --source whatsapp` - JSON list or JSONL with
      `company`, `title`, `url` and/or `text` per job. The path is remembered:
      later, `python3 job_agent.py import --all` re-reads every known source (safe to repeat).
+     `python3 job_agent.py enrich` - fill HireMe (hiremetech.com) teasers from the site's JSON: full text,
+     the employer guessed from the text, experience, and dead postings marked `closed`. No browser needed.
      Imported posts often have no company; infer it from the text and the link when reviewing,
      and record it with `mark <id> --company <name> ...` so `show` finds the referral.
 3. **Triage cheaply.** `python3 job_agent.py list --status new`. Reject obvious misfits from the title

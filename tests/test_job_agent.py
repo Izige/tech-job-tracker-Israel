@@ -3,6 +3,7 @@ import os
 import tempfile
 import unittest
 from types import SimpleNamespace
+import unittest.mock
 from unittest.mock import patch
 
 import job_agent
@@ -140,6 +141,44 @@ class ExternalJudgeCrawlTests(unittest.TestCase):
                 written = json.load(f)
             self.assertEqual(written["candidates"][0]["title"], "Junior Software Engineer")
             self.assertTrue(written["candidates"][0]["has_job_details"])
+
+
+class HireMeEnrichTests(unittest.TestCase):
+    def test_guess_company_patterns(self):
+        g = job_agent.guess_company
+        self.assertEqual(g("Full Stack & AI Developer | YESOD  About YESOD YESOD is an early-stage startup"), "YESOD")
+        self.assertEqual(g("Great team.\nAbout Acme Labs\nWe build things"), "Acme Labs")
+        self.assertEqual(g("inManage, a software development company, is hiring"), "inManage")
+        self.assertEqual(g("", "Position_Intro: Earnix is the first AI company"), "Earnix")
+
+    def test_guess_company_ignores_generic_text(self):
+        g = job_agent.guess_company
+        self.assertEqual(g("About the role\nBringing a proactive mindset is a must."), "")
+        self.assertEqual(g("About Us\nA leading technology company is looking for a developer."), "")
+
+    def test_enrich_fills_teaser_and_closes_dead_posting(self):
+        payload = {"job": {
+            "company_name": "", "company": {"name": ""},
+            "description": "Acme, a robotics company, is hiring.", "requirements": "Python", "benefits": None,
+            "location": {"basic": {"display_name": "Haifa, Israel"}, "work_model": {"display_tag": "Hybrid"}},
+            "experience": {"min_years": None, "max_years": 2}, "posted_date": "2026-12-16",
+            "closure_reason": "closed", "job_status": "published",
+        }}
+        job = {"id": "x", "company": "Unknown", "url": "https://hiremetech.com/job/123?utm=1",
+               "requirements_text": "teaser", "status": "new"}
+        resp = unittest.mock.MagicMock()
+        resp.__enter__.return_value = resp
+        with patch.object(job_agent.urllib.request, "urlopen", return_value=resp), \
+                patch.object(job_agent.json, "load", return_value=payload):
+            job_agent.enrich_job(job)
+        self.assertEqual(job["company"], "Acme")
+        self.assertIn("Python", job["requirements_text"])
+        self.assertEqual(job["location"], "Haifa, Israel, Hybrid")
+        self.assertEqual(job["experience"], "0-2 years")
+        self.assertEqual(job["status"], "closed")
+
+    def test_non_hireme_url_is_skipped(self):
+        self.assertIsNone(job_agent.fetch_hireme("https://jobs.lever.co/acme/1"))
 
 
 if __name__ == "__main__":
