@@ -18,6 +18,8 @@ personal details into tracked files, and never push from this workflow.
 - `config.json` / `config.local.json` - the crawler's role and experience filters.
 
 ## Steps
+0. **Set up first.** If the tracker is not set up yet (`sync` finds no data branch on `origin`), use the
+   tracker-setup skill, then come back here.
 1. **Profile.** Read `candidate_profile.local.md`. If it is missing, build it from
    `candidate_profile.example.md` with the user (or from a CV skill's data files if one is installed),
    save it as `candidate_profile.local.md`, and confirm it with the user before judging anything.

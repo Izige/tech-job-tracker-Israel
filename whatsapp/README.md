@@ -8,8 +8,10 @@
 * [Node.js](https://nodejs.org/) 20 ומעלה.
 * מפתח Gemini חינמי, כדי ש-AI יקרא כל משרה ויחליט אם היא מתאימה לך: נכנסים ל-[Google AI Studio](https://aistudio.google.com/apikey), לוחצים **Create API key** ומעתיקים.
 
+מתוך עותק מקומי של ה-Fork שלכם (`git clone https://github.com/<שם-המשתמש-שלכם>/tech-job-tracker-Israel.git`):
+
 ```bash
-cd whatsapp
+cd tech-job-tracker-Israel/whatsapp
 npm install
 npm run setup
 ```
