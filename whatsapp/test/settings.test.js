@@ -48,3 +48,18 @@ test("keyword job check without Gemini", () => {
   assert.ok(looksLikeJobPost("https://www.comeet.com/jobs/acme/1.2/dev"));
   assert.ok(!looksLikeJobPost("בוקר טוב לכולם, מישהו הולך למיטאפ מחר?"));
 });
+
+test("the Gemini key is written into .env, replacing the empty line", async () => {
+  const { setEnvValue } = await import("../settings.js");
+  const template = "# comment\nGEMINI_API_KEY=\nALERT_MODE=\n";
+  assert.equal(setEnvValue(template, "GEMINI_API_KEY", "abc"), "# comment\nGEMINI_API_KEY=abc\nALERT_MODE=\n");
+  assert.equal(setEnvValue("A=1", "GEMINI_API_KEY", "abc"), "A=1\nGEMINI_API_KEY=abc\n");
+  assert.equal(setEnvValue("", "GEMINI_API_KEY", "abc"), "GEMINI_API_KEY=abc\n");
+});
+
+test("key check: accepted, rejected, offline", async () => {
+  const { checkGeminiKey } = await import("../settings.js");
+  assert.equal(await checkGeminiKey("k", async () => ({ ok: true })), true);
+  assert.equal(await checkGeminiKey("k", async () => ({ ok: false })), false);
+  assert.equal(await checkGeminiKey("k", async () => { throw new Error("offline"); }), null);
+});

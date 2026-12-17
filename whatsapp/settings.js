@@ -75,3 +75,23 @@ export function parseSelection(answer, total, defaults = []) {
   }
   return [...picked].sort((a, b) => a - b);
 }
+
+/** Set KEY=value in .env text: replaces an existing line (commented or empty) or appends one. */
+export function setEnvValue(text, key, value) {
+  const line = `${key}=${value}`;
+  const pattern = new RegExp(`^\\s*#?\\s*${key}\\s*=.*$`, "m");
+  if (pattern.test(text)) return text.replace(pattern, line);
+  return `${text}${text && !text.endsWith("\n") ? "\n" : ""}${line}\n`;
+}
+
+/** Ask Google whether the key works (lists models; costs no quota). */
+export async function checkGeminiKey(key, fetchImpl = fetch) {
+  try {
+    const res = await fetchImpl("https://generativelanguage.googleapis.com/v1beta/models?pageSize=1", {
+      headers: { "x-goog-api-key": key }
+    });
+    return res.ok;
+  } catch {
+    return null; // offline: can't tell
+  }
+}

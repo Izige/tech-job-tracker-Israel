@@ -1,4 +1,4 @@
-// `npm run setup`: link WhatsApp (QR) and pick which groups to listen to. Safe to re-run.
+// `npm run setup`: save the Gemini key to .env, link WhatsApp (QR) and pick groups. Safe to re-run.
 import makeWASocket, {
   Browsers,
   DisconnectReason,
@@ -8,27 +8,62 @@ import makeWASocket, {
 import { Boom } from "@hapi/boom";
 import pino from "pino";
 import qrcode from "qrcode-terminal";
-import { copyFileSync, existsSync } from "node:fs";
+import { copyFileSync, existsSync, readFileSync, writeFileSync } from "node:fs";
+import dotenv from "dotenv";
 import { join } from "node:path";
 import { createInterface } from "node:readline/promises";
 import {
   AUTH_DIR,
   BASE_DIR,
+  checkGeminiKey,
   GROUPS_PATH,
   looksLikeJobGroup,
   normalizeGroupJid,
   parseSelection,
   readSavedGroups,
-  saveGroups
+  saveGroups,
+  setEnvValue
 } from "./settings.js";
 
 const envPath = join(BASE_DIR, ".env");
-if (!existsSync(envPath)) {
-  copyFileSync(join(BASE_DIR, ".env.example"), envPath);
-  console.log("📝 נוצר קובץ .env (אין חובה למלא בו כלום).");
-}
+if (!existsSync(envPath)) copyFileSync(join(BASE_DIR, ".env.example"), envPath);
 
 console.log("ℹ️ אם הסוכן כבר רץ ברקע (pm2), עצור אותו קודם: pm2 stop wa-jobs\n");
+
+// Step 1: the Gemini key. Whatever is pasted here is written into .env by this script.
+async function askGeminiKey() {
+  const env = dotenv.parse(readFileSync(envPath, "utf8"));
+  if (env.GEMINI_API_KEY) {
+    console.log("✅ שלב 1/2: מפתח Gemini כבר שמור ב-.env.\n");
+    return;
+  }
+  console.log(`🔑 שלב 1/2: מפתח Gemini (חינמי, לוקח דקה)
+   Gemini קורא כל משרה ומחליט אם היא מתאימה לך. בלעדיו לא יישלחו התראות.
+   1. היכנס ל- https://aistudio.google.com/apikey (עם חשבון Google)
+   2. לחץ Create API key והעתק את המפתח
+   3. הדבק אותו כאן ולחץ Enter. הוא יישמר אצלך בקובץ .env בלבד.
+`);
+  const rl = createInterface({ input: process.stdin, output: process.stdout });
+  try {
+    while (true) {
+      const key = (await rl.question("מפתח Gemini: ")).trim().replace(/^["']|["']$/g, "");
+      if (!key) {
+        console.log("⚠️ בלי מפתח לא יישלחו התראות. אפשר להוסיף אותו בכל שלב: npm run setup\n");
+        return;
+      }
+      const ok = await checkGeminiKey(key);
+      if (ok === false) {
+        console.log("❌ Google לא קיבל את המפתח. בדוק שהעתקת את כולו ונסה שוב (או Enter לדלג).");
+        continue;
+      }
+      writeFileSync(envPath, setEnvValue(readFileSync(envPath, "utf8"), "GEMINI_API_KEY", key));
+      console.log(ok ? "✅ המפתח תקין ונשמר ב-.env.\n" : "✅ המפתח נשמר ב-.env (לא הצלחתי לבדוק אותו כרגע, אין חיבור).\n");
+      return;
+    }
+  } finally {
+    rl.close();
+  }
+}
 
 async function pickGroups(sock) {
   const all = Object.values(await sock.groupFetchAllParticipating())
@@ -86,7 +121,7 @@ async function connect(attempt = 1) {
   sock.ev.on("creds.update", saveCreds);
   sock.ev.on("connection.update", async ({ connection, lastDisconnect, qr }) => {
     if (qr) {
-      console.log("📱 בוואטסאפ בטלפון: הגדרות ← מכשירים מקושרים ← קישור מכשיר, וסרוק:\n");
+      console.log("📱 שלב 2/2: בוואטסאפ בטלפון: הגדרות ← מכשירים מקושרים ← קישור מכשיר, וסרוק:\n");
       qrcode.generate(qr, { small: true });
     }
     if (connection === "open") {
@@ -114,4 +149,6 @@ async function connect(attempt = 1) {
   });
 }
 
+await askGeminiKey();
+if (existsSync(AUTH_DIR)) console.log("📱 שלב 2/2: מתחבר לוואטסאפ...");
 connect();

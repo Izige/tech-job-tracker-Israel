@@ -21,10 +21,10 @@ import { appendToInbox, buildInboxRecords, dedupeKeys, isDuplicate, looksLikeJob
 dotenv.config({ path: join(BASE_DIR, ".env") });
 
 // --- אתחול והגדרות קבועות ---
-// Gemini is optional: without a key, a simple keyword check decides what to alert on,
-// and every post still lands in jobs_inbox.jsonl for an agent to review.
+// Gemini decides which posts deserve a live alert. Without a key there are no alerts:
+// job-like posts are only saved to jobs_inbox.jsonl for Claude Code to review.
 const ai = process.env.GEMINI_API_KEY ? new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY }) : null;
-const ALERT_MODE = resolveAlertMode();
+const ALERT_MODE = ai ? resolveAlertMode() : "none";
 const DEBOUNCE_MS = 2500;
 const GEMINI_MODEL = process.env.GEMINI_MODEL || "gemini-flash-lite-latest";
 const SENT_LINKS_PATH = join(BASE_DIR, "sent_links.json");
@@ -33,8 +33,9 @@ const WA_BROWSER = Browsers.ubuntu("Chrome");
 const ALLOWED_GROUPS = loadAllowedGroups();
 console.log(
   `ℹ️ Groups: ${ALLOWED_GROUPS.size || "all (run npm run setup to choose)"} | ` +
-  `Alerts: ${ALERT_MODE} | Filter: ${ai ? "Gemini" : "keywords (no GEMINI_API_KEY)"}`
+  `Alerts: ${ALERT_MODE} | Filter: ${ai ? "Gemini" : "none"}`
 );
+if (!ai) console.warn("⚠️ No GEMINI_API_KEY: live alerts are off; posts are only saved for Claude Code. Add a key: npm run setup");
 
 const messageBuffers = new Map();
 const reportedUnallowedGroups = new Set();
@@ -285,11 +286,6 @@ async function sendAlert(bundle, messageText) {
   );
 }
 
-async function decideForward(messageText, imageBuffers) {
-  if (ai) return shouldForwardWithGemini(messageText, imageBuffers);
-  return looksLikeJobPost(messageText);
-}
-
 // --- Process messages batched by group and sender ---
 async function processBufferedMessages(bufferKey) {
   const bundle = messageBuffers.get(bufferKey);
@@ -315,9 +311,13 @@ async function processBufferedMessages(bufferKey) {
       return;
     }
 
+    if (!ai && !looksLikeJobPost(messageText)) {
+      console.log(`⏭️ Forwarding decision: not a job post (group=${bundle.groupName}).`);
+      return;
+    }
     let shouldForward = null;
     try {
-      shouldForward = await decideForward(messageText, imageBuffers);
+      if (ai) shouldForward = await shouldForwardWithGemini(messageText, imageBuffers);
     } finally {
       // Keep every candidate locally (git-ignored) so an agent can review it later,
       // including posts Gemini rejected or could not classify.
