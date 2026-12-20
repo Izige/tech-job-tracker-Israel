@@ -1491,11 +1491,17 @@ def batch_verify_jobs_with_ai(jobs_batch):
         f"   - STRICTLY REJECT any posting whose MINIMUM required experience is >= {max_yoe + 1} years (e.g. '3+ years', '3-5 years', 'at least 3 years', '4+ years', '5+ years').\n\n"
         "   - If Job-specific details detected is no, OR the supplied text is empty, generic boilerplate, company copy, "
         "or application instructions without actual job requirements/responsibilities, the available evidence is unverified. "
+        + (
         "Absence of requirements is NOT evidence that the role accepts 0 YOE. ONLY approve when the job title explicitly "
         "signals entry-level using one of these terms: Junior, ג'וניור, Student, סטודנט, Graduate, בוגר, Entry Level, "
         "Intern, or ללא ניסיון (and all other criteria pass). Reject generic titles such as Full Stack Developer, "
         "Python Developer, Integration Developer, or COBOL Mainframe when requirements cannot be verified. "
         "Do not infer junior eligibility from a non-senior title alone.\n\n"
+        if max_yoe <= 2 else
+        "In that case judge the seniority from the job title alone: approve titles that fit the configured "
+        f"{min_yoe}-{max_yoe} YOE range (including Senior / Sr. titles), and reject entry-level, student or "
+        "intern titles and leadership titles above that range (Director, Head of, VP, Chief).\n\n"
+        ) +
         f"{yoe_guidance}"
         f"4. Target Location (is_matching_location):\n"
         f"   - {location_clause}\n\n"
