@@ -1,19 +1,16 @@
 {
-  "min_yoe": 0,
-  "max_yoe": 2,
+  "min_yoe": 3,
+  "max_yoe": 9,
   "location": "Israel",
-  "include_student_and_graduate": true,
+  "include_student_and_graduate": false,
   "target_roles": [
-    "Software Development",
+    "Fullstack",
     "Backend",
     "Frontend",
-    "Fullstack",
-    "Mobile",
-    "AI/ML",
-    "Data Science",
+    "Software Development",
     "Algorithms",
-    "MLOps",
-    "Software Automation"
+    "Computer Vision",
+    "AI/ML"
   ],
   "excluded_roles": [
     "Manual QA",
