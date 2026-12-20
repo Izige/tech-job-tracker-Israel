@@ -1,14 +1,14 @@
 {
   "last_run": {
-    "timestamp": "2026-12-20T15:09:53.309060+00:00",
+    "timestamp": "2026-12-20T19:10:36.265891+00:00",
     "status": "completed",
     "companies": {
       "total": 358,
-      "successful_scrapes": 295,
-      "failed_scrapes": 63,
+      "successful_scrapes": 296,
+      "failed_scrapes": 62,
       "scrape_methods": {
         "ats_api": 22,
-        "html": 271,
+        "html": 272,
         "playwright": 2,
         "unknown": 0
       },
@@ -17,23 +17,24 @@
         "Network exception: ConnectionError": 5,
         "SPA": 7,
         "LinkedIn": 6,
-        "429": 12,
+        "429": 11,
         "Network exception: SSLError": 2,
         "HTTP error 247": 1,
         "HTTP error 400": 1,
-        "Timeout": 5,
+        "Timeout": 4,
         "HTTP error 491": 1,
+        "HTTP error 500": 1,
         "HTTP error 502": 1
       },
       "broken_404": []
     },
     "filtering": {
-      "candidate_links_found": 683,
-      "unseen_candidates": 435,
+      "candidate_links_found": 672,
+      "unseen_candidates": 376,
       "skipped_short_description": 0,
-      "rejected_excessive_min_yoe": 16,
-      "rejected_location_gate": 128,
-      "rejected_closed_posting": 0,
+      "rejected_excessive_min_yoe": 10,
+      "rejected_location_gate": 124,
+      "rejected_closed_posting": 1,
       "playwright_detail_fetch_cap_hits": 0
     },
     "location_rejected_sample": [
@@ -83,21 +84,21 @@
       },
       {
         "company": "Mobileye",
-        "title": "Embedded Systems Software Architect  - OS Group",
-        "matched_phrase": "15+ years of experience",
-        "url": "https://jobs.eu.lever.co/mobileye/62f6ee02-6f82-4044-819e-c7207995cd24"
+        "title": "Senior Network System Architect",
+        "matched_phrase": "10+ years of experience",
+        "url": "https://jobs.eu.lever.co/mobileye/76620f20-417e-4849-9d6f-51a7876695e3"
       },
       {
         "company": "Mobileye",
-        "title": "Embedded Systems Software Architect  - OS Group",
-        "matched_phrase": "15+ years of experience",
-        "url": "https://jobs.eu.lever.co/mobileye/ac5edc03-9478-4fef-ae4a-20d2609ca6da"
+        "title": "Senior Network System Architect",
+        "matched_phrase": "10+ years of experience",
+        "url": "https://jobs.eu.lever.co/mobileye/d98280e7-0daa-48fa-b1ce-5d4dbc547d83"
       },
       {
         "company": "Mobileye",
-        "title": "Embedded Systems Software Architect  - OS Group",
-        "matched_phrase": "15+ years of experience",
-        "url": "https://jobs.eu.lever.co/mobileye/cbb56190-180f-4d21-8a21-95418a3eb8a5"
+        "title": "Senior Network System Architect",
+        "matched_phrase": "10+ years of experience",
+        "url": "https://jobs.eu.lever.co/mobileye/e5d147ca-0420-4483-94ad-63e2ea8265bd"
       }
     ],
     "spa_failures_sample": [
@@ -128,473 +129,153 @@
       }
     ],
     "ai": {
-      "batches_sent": 37,
+      "batches_sent": 31,
       "http_429_count": 0,
       "circuit_breaker_triggered": false,
       "approved_jobs": [
         {
-          "company": "Alice (Formerly ActiveFence)",
-          "title": "Senior GenAI Analyst",
-          "url": "https://alice.io/positions/position-ff_478",
-          "location": "Ramat Gan, IL",
-          "experience": "Senior level role requiring background in AI Safety, not requiring 10+ years",
-          "text_snippet": "Senior GenAI Analyst | Alice Careers\nAlice Partners with Inflection AI and AI21 to Advance NVIDIA Nemotron Safety [\nRead the news\nALICE Labs\nTrust & Safety\nBook a demo\nBack\nSenior GenAI Analyst\nIntelligence\nRamat Gan, IL\nFull-time\nApply Now\nAbout the Position\nAt Alice, GenAI Analysts test AI systems against emerging threats. This role sits between red teaming and research. You follow frontier AI risks, model releases, regulation and the news cycle closely. When something new happens, whether a headline, a law, or a shift in how people use AI, your first questions are how it could be misused an"
-        },
-        {
-          "company": "abra",
-          "title": "AI Project Lead",
-          "url": "https://www.abra-it.com/en/career/rd/ai-project-lead/",
-          "location": "Jerusalem",
-          "experience": "At least 3 years of software development experience",
-          "text_snippet": "AI Project Lead\nOpen menu\nHebrew\nEnglish\nSearch\nContact Us\nEasily find what you were looking for from our variety of results\nData & AI Solutions\nDevelopment Solutions\nBI Solutions\nNo search results\nData & AI Solutions\nDevelopment Solutions\nBI Solutions\nChoose a language\nAI Project Lead\nCentral Area, Jerusalem\nOn-site, Full-time\nתיאור התפקיד:\nabra professional services is hiring an AI Project Lead with a strong development background\nThe role involves software development, deep technical understanding, and the ability to lead and manage innovative AI projects.\nFull-time position | Sunday–Thursd"
-        },
-        {
           "company": "commit",
-          "title": "Python Team Lead READ MORE",
-          "url": "https://www.comm-it.com/jobs/python-team-lead",
+          "title": "Front End Developer READ MORE",
+          "url": "https://www.comm-it.com/jobs/front-end-developer",
           "location": "Israel",
-          "experience": "At least 5 years",
-          "text_snippet": "CommIT\nFed & Backend\nPython Team Lead\nJob Description\nComm-IT is looking for a talented Python Team Lead!\nThis is a great opportunity to join our great team, work with multiple cutting edge technologies and domains.\nJob Requirements:\nAbility and Experience to lead a team - Must\nIn-depth understanding of Python 3.5+\nAt least 5 year of hands-on server-side development experience in a client-server environment.\nExperience with multi process / event loop (reactive) patterns - Must.\nExperience with distributed systems – Advantage.\nExperience in Django - Advantage\nExperience in Java development - Ad"
-        },
-        {
-          "company": "commit",
-          "title": "Data Engineer READ MORE",
-          "url": "https://www.comm-it.com/jobs/data-engineer",
-          "location": "Israel",
-          "experience": "At least 4 years",
-          "text_snippet": "CommIT\nData Engineer\nJob Description\nTake part as a technical expert in presale meetings with potential customers.\nDemonstrate our solutions and ideas to solve our customers challenges.\nMigrate customers projects to the new modern application world and guide them on cloud and data best practices\nBe a mentor to our customers and lead them to the solution that works best for them.\nAssist our customers data scientists and data engineers create the data pipelines and manage them seamlessly.\nJob Requirements:\nAt least 4 years as Data Engineer or BI development\nProven experience as a software / solu"
-        },
-        {
-          "company": "commit",
-          "title": "Senior C++ Software Developer READ MORE",
-          "url": "https://www.comm-it.com/jobs/senior-c-software-developer",
-          "location": "Israel",
-          "experience": "3 years",
-          "text_snippet": "CommIT\nEmbedded\nSenior C++ Software Developer\nJob Description\nComm-it is looking for an enthusiastic and exceptional C++ developer to join our embedded team in the north.\nAs a C++ Developer, you will be building multi-disciplinary complex systems, working on different projects and products, and being involved in all aspects of the development process. You will be using your skills and knowledge to solve and offer solutions to real-world problems.\nJob Requirements:\n• 3 years of experience in C/C++, preferably in RT embedded software development\n• Experience in Object Oriented, Multithreaded Pro"
-        },
-        {
-          "company": "Connecteam",
-          "title": "Full Stack Engineer",
-          "url": "https://connecteam.com/careers/6227866004",
-          "location": "Tel Aviv",
-          "experience": "2-4 years",
-          "text_snippet": "Careers at Connecteam\nAll open positions\nFull Stack Engineer\nTel Aviv District, Israel\nWho Connecteam is:\nConnecteam is the leading platform for managing deskless teams, trusted by over 80,000 businesses worldwide.\nWe built Connecteam for real operators - the people running shifts, jobs, and teams across stores and sites. The kind of work that doesn’t happen behind a desk, and doesn’t have time for messy spreadsheets, scattered group chats, or tools that don’t talk to each other. Connecteam brings daily operations and team communication into one intuitive app - from hiring and scheduling to tr"
-        },
-        {
-          "company": "Connecteam",
-          "title": "Senior Mobile Developer",
-          "url": "https://connecteam.com/careers/5970677004",
-          "location": "Tel Aviv",
-          "experience": "6+ years",
-          "text_snippet": "Careers at Connecteam\nAll open positions\nSenior Mobile Developer\nTel Aviv District, Israel\nWho Connecteam is\nConnecteam is the leading platform for managing deskless teams, trusted by over 80,000 businesses worldwide.\nWe built Connecteam for real operators - the people running shifts, jobs, and teams across stores and sites. The kind of work that doesn’t happen behind a desk, and doesn’t have time for messy spreadsheets, scattered group chats, or tools that don’t talk to each other.\nConnecteam brings daily operations and team communication into one intuitive app - from hiring and scheduling to"
-        },
-        {
-          "company": "co-impact",
-          "title": "מפתח/ת WEB",
-          "url": "https://co-impact.org.il/jobs/5750-2/",
-          "location": "Israel",
-          "experience": "3+ years of experience required",
-          "text_snippet": "מפתח/ת WEB - קו אימפקט\nדלג לתוכן\nFacebook-f\nInstagram\nYoutube\nLinkedin\nEnglish\nالعربية\nטל: 04-8888974\nדוא\"ל: info@co-impact.org.il\nמפתח/ת WEB\n#5750\nתיאור תפקיד\nקבוצת דרייב מחפשת מפתח/ת\nעם יכולות\nFull Stack\nואוריינטציה תשתיתית, להשתלבות בפרויקטים פנימיים וחיצוניים הכוללים פיתוח מערכות\nWEB,\nאינטגרציות, עבודה מול שרתי\nLinux\nוסביבות\nProduction.\nהתפקיד כולל פיתוח מערכות\nWeb,\nחיבור למערכות ארגוניות, עבודה מול\nAPIs,\nטיפול בסיסי בסביבות\nLinux\nושותפות בתהליכי\nDeployment\nTroubleshooting.\nדרישות\nניסיון של 3+ שנים בפיתוח\nניסיון ב\nFrontend:\nJavaScript / TypeScript\nReact/Angular\nניסיון ב\nBackend\nNode.js / P"
+          "experience": "3+ years",
+          "text_snippet": "CommIT\nFront\nFront End Developer\nJob Description\nComm-IT is looking for a Front end Developer!\nThis is a great opportunity to join our great team, work with multiple cutting-edge technologies and domains. You will contribute directly to our commando team that working with both start-ups and enterprises to fulfill their vision.\nYou will work in an agile and dynamic environment, with top-notch professionals and become an integral part of our full-stack team.\nJob Requirements:\n3+ years of development in React - Must\n3+ years of development in Angular- Must\n1+ years of hands-on experience in node."
         },
         {
           "company": "co-impact",
           "title": "מתכנת/ת ומיישם/מת Priority – קבוצת עפיפי",
           "url": "https://co-impact.org.il/jobs/5728-2/",
           "location": "Israel",
-          "experience": "At least 3 years of experience required",
+          "experience": "ניסיון בפיתוח פריוריטי לפחות 3",
           "text_snippet": "מתכנת/ת ומיישם/מת Priority - קבוצת עפיפי - קו אימפקט\nדלג לתוכן\nFacebook-f\nInstagram\nYoutube\nLinkedin\nEnglish\nالعربية\nטל: 04-8888974\nדוא\"ל: info@co-impact.org.il\nמתכנת/ת ומיישם/מת Priority – קבוצת עפיפי\n#5728\nתיאור תפקיד:\nהתפקיד כולל יישום והטמעת מערכות\nERP Priority\nוביצוע התאמות למודולים של כספים, יצור, רכש, לוגיסטיקה, שיווק ומכירה תוך הבנת צרכי הארגון ושיפור תהליכים.\nתחומי אחריות ופעילות:\nיישום והטמעת תהליכים במערכת\npriority\nתמיכה במשתמשים וטיפול בתקלות\nעבודה מול מחלקת שונות (תפעול, רכש, כספים)\nליווי והדרכת משתמשים\nשיפור וייעול תהליכים במערכת\nדרישות התפקיד:\nתואר ראשון במערכות מידע/הנדסת תעשיה"
         },
         {
-          "company": "Daylight",
-          "title": "Senior Security Engineer ",
-          "url": "https://job-boards.greenhouse.io/daylightsecurity/jobs/4303429009",
-          "location": "Tel Aviv",
-          "experience": "3+ years of experience required",
-          "text_snippet": "<div class=\"content-intro\"><p>Daylight combines an AI-native security platform with human security expertise to detect, investigate, and respond to cyber threats. Its agents and security engineers work within each customer’s environment, adapting to their systems, workflows, and priorities to deliver security operations that fit how their teams work. Customers can choose a fully managed, co-managed, or forward-deployed model, scaling security operations without taking on more tools or operational overhead. To date, Daylight has raised $120 million from Goldman Sachs Alternatives, Bain Capital,"
+          "company": "Earnix",
+          "title": "Automation Engineer - Student Position Ramat Gan, Israel",
+          "url": "https://earnix.com/career/fd.573/automation-engineer-student-position/",
+          "location": "Ramat Gan",
+          "experience": "Student position in Automation Engineering",
+          "text_snippet": "Automation Engineer - Student Position | Earnix\nSearch\nSearch\nEarnix\nToggle Navigation\nWhy Earnix?\nToggle Navigation\nWhat We Enable\nInnovative Operations\nPricing and Rating Excellence\nDynamic Decisioning\nCustomer Engagement\nIntelligent IT\nHow We Do It\nOur Technology\nAIOS\nOur Analytics\nApproach & Impact\nResearch & Innovation\nTrust Center\nFeatured Post\nTurn Every Insurance Customer Interaction into Smarter Decisions\nProducts\nToggle Navigation\nProducts\nEnterprise Rating Engine\nPricing\nUnderwriting\nCustomer Engagement\nFeatured Capabilities\nEarnix Copilot\nFiling Accelerator\nEarnix Price-It for Guid"
+        },
+        {
+          "company": "Earnix",
+          "title": "Head of Data & AI Ramat Gan, Israel",
+          "url": "https://earnix.com/career/21.77d/head-of-data-and-ai/",
+          "location": "Ramat Gan",
+          "experience": "Senior engineer / Head of Data & AI",
+          "text_snippet": "Head of Data & AI | Earnix\nSearch\nSearch\nEarnix\nToggle Navigation\nWhy Earnix?\nToggle Navigation\nWhat We Enable\nInnovative Operations\nPricing and Rating Excellence\nDynamic Decisioning\nCustomer Engagement\nIntelligent IT\nHow We Do It\nOur Technology\nAIOS\nOur Analytics\nApproach & Impact\nResearch & Innovation\nTrust Center\nFeatured Post\nTurn Every Insurance Customer Interaction into Smarter Decisions\nProducts\nToggle Navigation\nProducts\nEnterprise Rating Engine\nPricing\nUnderwriting\nCustomer Engagement\nFeatured Capabilities\nEarnix Copilot\nFiling Accelerator\nEarnix Price-It for Guidewire Accelerator\nEle"
         },
         {
           "company": "Fetcherr",
-          "title": "Senior Software AI Engineer AI Netanya Full-time Apply Now",
-          "url": "https://www.fetcherr.io/careers/position-69_670",
-          "location": "Netanya",
-          "experience": "8+ years in software engineering",
-          "text_snippet": "Senior Software AI Engineer - Netanya | Fetcherr\nNetanya\nFull-time\nSenior Software AI Engineer\nAbout The Position\nLead the build of Fetcherr's first agentic decision-making model\nFetcherr's AI has been making critical revenue decisions in production for seven years, for leaders in aviation, cargo, car rental and more, with an average profit uplift of about 7% in aviation.\nFetcherr Labs\nis building the next generation: Fetcherr's first\nagentic decision-making model\n, where agents run end to end and generate critical revenue decisions in production, autonomously. It is built for companies to use"
+          "title": "Data Science Team Lead Data Wrocław Full-time Apply Now",
+          "url": "https://www.fetcherr.io/careers/position-1f_a5e-a2_605",
+          "location": "Tel Aviv / Netanya / Wrocław",
+          "experience": "3+ years of management experience, 4+ years in data science",
+          "text_snippet": "Data Science Team Lead - Wrocław | Fetcherr\nData\nWrocław\nFull-time\nData Science Team Lead\nAbout The Position\nFetcherr builds responsible AI that transforms market complexity into measurable profit growth. At the core of the company is the Market Model - a proprietary AI-powered model delivering accurate, granular demand predictions with 96% forecast accuracy and real-time decision intelligence for commercial teams. Built on a glass-box architecture, it uses market data - not personal data - with full transparency into logic and outcomes. First deployed in global aviation, the technology is ind"
         },
         {
-          "company": "Fetcherr",
-          "title": "Director of Data Science Data Science Tel Aviv Full-time Apply Now",
-          "url": "https://www.fetcherr.io/careers/position-1b_27b-9d_50a",
-          "location": "Tel Aviv",
-          "experience": "8+ years in engineering, with 5+ years leading teams",
-          "text_snippet": "Director of Data Science - Tel Aviv | Fetcherr\nData Science\nTel Aviv\nFull-time\nDirector of Data Science\nAbout The Position\nFetcherr builds responsible AI that transforms market complexity into measurable profit growth. At the core of the company is the Market Model - a proprietary AI-powered model delivering accurate, granular demand predictions with 96% forecast accuracy and real-time decision intelligence for commercial teams. Built on a glass-box architecture, it uses market data - not personal data - with full transparency into logic and outcomes. First deployed in global aviation, the tec"
-        },
-        {
-          "company": "Fetcherr",
-          "title": "Director of Data Science Data Science Netanya Full-time Apply Now",
-          "url": "https://www.fetcherr.io/careers/position-1b_27b",
-          "location": "Netanya",
-          "experience": "8+ years in engineering, with 5+ years leading teams",
-          "text_snippet": "Director of Data Science - Netanya | Fetcherr\nData Science\nNetanya\nFull-time\nDirector of Data Science\nAbout The Position\nFetcherr builds responsible AI that transforms market complexity into measurable profit growth. At the core of the company is the Market Model - a proprietary AI-powered model delivering accurate, granular demand predictions with 96% forecast accuracy and real-time decision intelligence for commercial teams. Built on a glass-box architecture, it uses market data - not personal data - with full transparency into logic and outcomes. First deployed in global aviation, the techn"
+          "company": "Extreme",
+          "title": "Development 5 ימים בשבוע תוכניתן/ת SAP תל אביב Developer לפרטים ←",
+          "url": "https://www.extreme.co.il/jobs/תוכניתן-ת-sap-23156",
+          "location": "לוד / תל אביב (Lod / Tel Aviv)",
+          "experience": "At least 4 years",
+          "text_snippet": "דרוש/ה תוכניתן/ת SAP מנוסה – ABAP\n\nמיקום: לוד, במודל היברידי\n\nלחברה מובילה דרוש/ה תוכניתן/ת SAP מנוסה להצטרפות לצוות מקצועי בתחום מערכות ארגוניות ושוק ההון.\n\nמה התפקיד כולל?\n\nפיתוח ותחזוקה ב־ABAP – קלאסי ו־OO\n\nעבודה בסביבת SAP S/4HANA\n\nפיתוח ואינטגרציה מול מודולי SAP כגון HR, MM, SRM ו־FI\n\nפיתוח UI5, OData ו־Gateway\n\nעבודה עם SAP Portal ומסכי Web\n\nפיתוח באמצעות BAdI, User Exit ו־Enhancements\n\nפיתוח CDS Views\n\nעבודה עם קבצים וטפסים אינטראקטיביים\n\nעבודה עם Eclipse ו־VS Code\n\nשימוש בכלי AI לייעול תהליכי הפיתוח\n\nדרישות חובה\n\nלפחות 4 שנות ניסיון כתוכניתן/ת SAP\n\nניסיון משמעותי ב־ABAP\n\nניסיון ב־ABAP "
         },
         {
           "company": "Island",
-          "title": "Senior C++ Engineer Tel Aviv",
-          "url": "https://www.island.io/positions/position-6e_d38",
+          "title": "Senior Product Security Researcher Tel Aviv",
+          "url": "https://www.island.io/positions/position-8e_468",
           "location": "Tel Aviv",
-          "experience": "6+ years of hands-on software low-level development experience in C++ or C (fits 3-9 YOE range)",
-          "text_snippet": "Island\nBack\nAll Positions\nSenior C++ Engineer\nTel Aviv\nFull-time\nIsland\nis shaping the future of work - creating an enterprise workspace for both knowledge workers and agents - where access, security, and AI-powered productivity are built in. Our enterprise agentic control plane boosts productivity across devices, browsers, applications, networks, and data while protecting sensitive information, simplifying access, and helping enterprises scale AI safely.\nBehind all of that is a team of people who care deeply about their craft and want to do the biggest and best work of their careers. At Islan"
-        },
-        {
-          "company": "Log-On Software",
-          "title": "דרוש/ה Simulation Software Developer לארגון ביטחוני מוביל",
-          "url": "https://b.log-on.com/job/simulation-software-developer-defense/",
-          "location": "Israel",
-          "experience": "Junior/General software developer role with no minimum 10+ YOE requirement",
-          "text_snippet": "דרוש/ה Simulation Software Developer לארגון ביטחוני מוביל - לוג און | משרות ודרושים בהייטק\nClose Menu\nאיפוס בחירות\nכל התחומים\nAI ופיתוח מודלים\nתפקידים נוספים\nניהול פרויקטים וניתוח מערכות\nפיתוח מערכות AI\nDATA ויישום מערכות\nMachine Learning\nDeep Learning\nמגזר ביטחוני\nCustomer Success\nטכנאות מטוסים ואוויוניקה\nמערכות תקשורת ואלקטרוניקה\nבוגרי חיל האוויר\nבוגרי חיל התקשוב\nבוגרי חיל הים\nשיווק ופיתוח עסקי\nתשתיות, System ו-IT\nתמיכה טכנית\nאינטגרציה ובדיקות מערכת\nניהול פרויקטים וניהול תוכניות\nהנדסה ופיתוח\nאנטנות ומערכות RF\nאבטחת מידע וסייבר\nסייבר\nאפליקטיבי\nתשתיתי\nניהול אבטחת מידע\nאבטחת מידע ותקשורת\nר\"צ אב"
+          "experience": "Several years of hands-on experience in application security research",
+          "text_snippet": "Island\nBack\nAll Positions\nSenior Product Security Researcher\nTel Aviv\nFull-time\nIsland\nis shaping the future of work - creating an enterprise workspace for both knowledge workers and agents - where access, security, and AI-powered productivity are built in. Our enterprise agentic control plane boosts productivity across devices, browsers, applications, networks, and data while protecting sensitive information, simplifying access, and helping enterprises scale AI safely.\nBehind all of that is a team of people who care deeply about their craft and want to do the biggest and best work of their ca"
         },
         {
           "company": "Mobileye",
-          "title": "3D Deep Learning Algorithm Developer",
-          "url": "https://jobs.eu.lever.co/mobileye/7aa00e13-3ae1-4dd7-a853-cb5b2a535c6a",
-          "location": "Ramat Gan",
-          "experience": "3+ years",
-          "text_snippet": "In our group, we research, develop, and deploy state-of-the-art lidar and radar-based techniques to achieve world-class results which will allow the safe development of Autonomous Driving features and Advanced Driver Assistant Systems.\nWe’re looking for a Deep Learning Algorithm Developer to help us build cutting-edge 3D object detection algorithms.\n\nWhat will your job look like:\nDesign, develop, and implement lidar and radar based algorithms in both C++ and python for solving complex problems.\nCollaborate with cross-functional teams to understand requirements and develop solutions.\nConduct re"
-        },
-        {
-          "company": "Mobileye",
-          "title": "Algorithm Developer Student",
-          "url": "https://jobs.eu.lever.co/mobileye/0ea9583a-7cee-48d2-91b7-efaa08725de2",
-          "location": "Jerusalem",
-          "experience": "Student role (2-3 semesters left)",
-          "text_snippet": "Are you passionate about cutting-edge technology, data-driven decision-making, and making a real impact on road safety?\nJoin our innovative team and help power the next generation of smart automotive lighting systems.\nAs an Algorithm Developer Student, you’ll take part in developing innovative algorithms for advanced automotive technologies, working on real-world challenges that combine software engineering, problem-solving, and data-driven development. You will contribute to the design, implementation, testing, and optimization of algorithms that power cutting-edge driver assistance and auton"
-        },
-        {
-          "company": "Mobileye",
-          "title": "Deep Learning Algorithm Team Lead - Object Perception",
-          "url": "https://jobs.eu.lever.co/mobileye/321986fe-7c0c-4373-a33c-5c487cf4ed35",
-          "location": "Ramat Gan, Israel",
-          "experience": "5+ years of experience required (fits 3-9 YOE range)",
-          "text_snippet": "We are the Object Perception group at Mobileye, developing advanced deep learning–based perception systems for autonomous driving.\nOur group addresses complex challenges in object detection, scene understanding, and 3D perception, leveraging large-scale, real-world datasets and advanced deep learning architectures.\nWe are looking for a hands-on Deep Learning Algorithm Team Lead to combine technical and managerial leadership, driving the development of innovative perception algorithms from research and experimentation through model development, validation, and production delivery.\n\nWhat will yo"
-        },
-        {
-          "company": "Mobileye",
-          "title": "Deep Learning Algorithm Team Lead - Object Perception",
-          "url": "https://jobs.eu.lever.co/mobileye/7549de64-64d6-4c80-bdd2-01a6dc8f67f0",
+          "title": "System Integration Engineer - Temporary Position",
+          "url": "https://jobs.eu.lever.co/mobileye/a1fbc8e5-2ec7-4a30-b699-dc940e22e259",
           "location": "Jerusalem, Israel",
-          "experience": "5+ years of experience required (fits 3-9 YOE range)",
-          "text_snippet": "We are the Object Perception group at Mobileye, developing advanced deep learning–based perception systems for autonomous driving.\nOur group addresses complex challenges in object detection, scene understanding, and 3D perception, leveraging large-scale, real-world datasets and advanced deep learning architectures.\nWe are looking for a hands-on Deep Learning Algorithm Team Lead to combine technical and managerial leadership, driving the development of innovative perception algorithms from research and experimentation through model development, validation, and production delivery.\n\nWhat will yo"
-        },
-        {
-          "company": "Mobileye",
-          "title": "Deep Learning R&D Team Lead - Lidar/Radar Team",
-          "url": "https://jobs.eu.lever.co/mobileye/e91cf083-32b9-4cfa-8573-2dcbf698cb55",
-          "location": "Ramat Gan, Israel",
-          "experience": "5+ years of experience required (fits 3-9 YOE range)",
-          "text_snippet": "Join our Deep Learning Lidar and Radar R&D team and lead the development of real-time Radar based perception models that are essential for the development of Autonomous Driving features and Advanced Driver Assistant Systems. In this role you’ll guide a talented team from problem and data analysis through model development, training, evaluation, optimization, and delivery into production. This is a hands-on leadership role for someone who enjoys solving complex, open-ended problems and turning research into reliable product solutions.\n\nWhat will your job look like:\nLead and develop a small team"
-        },
-        {
-          "company": "Mobileye",
-          "title": "Experienced Verification Engineer",
-          "url": "https://jobs.eu.lever.co/mobileye/15ecbd22-fd82-431c-93ff-2ece2caf808e",
-          "location": "Haifa, Israel",
-          "experience": "4 years of experience",
-          "text_snippet": "Mobileye’s Unit Level Verification Team in Haifa is looking for an experienced verification engineer to be involved in the development of Mobileye’s future AI and deep learning HW accelerators.\nThis is an exciting opportunity to join a team of highly talented engineers, working on the most cutting-edge technologies to deliver Mobileye’s EyeQ future chips, aimed to power the world’s first fully Autonomous Vehicle!\n\nWhat will your job look like:\nDefine, implement and enhance verification environments using UVM methodology.\nWrite and debug tests that combine UVM methodology and SW code.\nIdentify "
-        },
-        {
-          "company": "Mobileye",
-          "title": "Junior DFT Engineer",
-          "url": "https://jobs.eu.lever.co/mobileye/19f2bd7b-2a34-416f-8e04-cdee78e84d55",
-          "location": "Ramat Gan, Israel",
-          "experience": "At least 2 years of experience",
-          "text_snippet": "Mobileye's Automated Driving group in Haifa is looking for a Junior DFT Engineer. \nThis is an exciting opportunity to join a team of highly talented engineers, working on one of the most cutting edge technologies - Autonomous Vehicle (AV) SoC.\n \nAt Mobileye's Automated Driving group, we know that the idea of a fully autonomous car is no longer science fiction, but a reality that we are creating! \nWe have spent more than 15 years developing the world's most Advanced Driver Assistance Systems (ADAS) and we are now leading the computer vision and machine learning domain, reaching fully automated "
-        },
-        {
-          "company": "Mobileye",
-          "title": "Junior DFT Engineer",
-          "url": "https://jobs.eu.lever.co/mobileye/618a3df6-c072-4688-b518-bd9bef588a88",
-          "location": "Haifa, Israel",
-          "experience": "At least 2 years of experience",
-          "text_snippet": "Mobileye's Automated Driving group in Haifa is looking for a Junior DFT Engineer. \nThis is an exciting opportunity to join a team of highly talented engineers, working on one of the most cutting edge technologies - Autonomous Vehicle (AV) SoC.\n \nAt Mobileye's Automated Driving group, we know that the idea of a fully autonomous car is no longer science fiction, but a reality that we are creating! \nWe have spent more than 15 years developing the world's most Advanced Driver Assistance Systems (ADAS) and we are now leading the computer vision and machine learning domain, reaching fully automated "
-        },
-        {
-          "company": "Mobileye",
-          "title": "Machine Learning Algorithm Engineer | Learned-Policy Group",
-          "url": "https://jobs.eu.lever.co/mobileye/01a16cde-2ce4-4c80-a6df-fe56bc223816",
-          "location": "Jerusalem, Israel",
-          "experience": "2+ years of hands-on industry experience",
-          "text_snippet": "Build the algorithms that teach an autonomous vehicle how to drive.\nThe Learned-Policy Group develops machine learning algorithms that guide an autonomous vehicle through complex, interactive driving scenarios—deciding how to navigate, respond to other road users, and make safe, natural progress.\nThis is a rare opportunity to work on one of the most challenging real-world applications of machine learning. The distance between an idea, a trained model, and a vehicle driving based on your work is exceptionally short: you will analyze data, improve models, evaluate their behavior in closed-loop s"
-        },
-        {
-          "company": "Mobileye",
-          "title": "Safety Architect",
-          "url": "https://jobs.eu.lever.co/mobileye/18798a36-f350-4166-a3aa-1d863708cfc9",
-          "location": "Petah Tikva, Israel",
           "experience": "3+ years of experience",
-          "text_snippet": "Mobileye is looking for an Architect to join our Product Safety team, developing innovative approaches to design architecture to ensure the safety of AV (autonomous vehicle) and ADAS systems.\n Safety is a core decision driver at Mobileye, shaping development priorities, project timelines, and regulatory approvals for our most advanced programs.\nProving the safety of an AV is among the most complex and critical challenges in the automotive industry.\n It requires a deep understanding of the complete system architecture, the ability to translate safety concepts into precise, actionable requiremen"
+          "text_snippet": "The Data Collection (DC) group provides data for all Mobileye technologies. The group manages a global fleet of experimental vehicles equipped with Mobileye sensors, from single-camera systems to advanced surround systems, as well as ground-truth systems such as LiDAR, radar, and INS. \nWith teams in Israel, the US, and Europe, the DC group supports research and development by delivering diverse, high-quality datasets. \nYou will join the Data Collection Engineers team, a versatile and dynamic team responsible for managing the vehicle's experimental systems, analyzing collected data, and deliver"
         },
         {
           "company": "Mobileye",
-          "title": "Senior Information Systems Engineer",
-          "url": "https://jobs.eu.lever.co/mobileye/66f2586a-b2bf-4f35-ae8e-8ee6aeda14d6",
-          "location": "Jerusalem, Israel",
-          "experience": "Minimum of 5 years of hands-on experience",
-          "text_snippet": "We are looking for a highly experienced and innovative Senior Information Systems Engineer – AI & Automation to join our Information Systems department. This is a hands-on, individual contributor role within a team responsible for managing, maintaining, and evolving a portfolio of enterprise IS platforms. \nIn this role, you will be at the forefront of driving AI adoption and automation across our Information Systems landscape. Approximately 80% of your time will be spent on hands-on engineering, integration development, and platform optimization, while the remaining 20% will focus on strategic"
-        },
-        {
-          "company": "Mobileye",
-          "title": "Senior Information Systems Engineer",
-          "url": "https://jobs.eu.lever.co/mobileye/77fd426c-ce10-4ac5-a2ad-7c8714d1e70e",
-          "location": "Tel-Aviv, Israel",
-          "experience": "Minimum of 5 years of hands-on experience",
-          "text_snippet": "We are looking for a highly experienced and innovative Senior Information Systems Engineer – AI & Automation to join our Information Systems department. This is a hands-on, individual contributor role within a team responsible for managing, maintaining, and evolving a portfolio of enterprise IS platforms. \nIn this role, you will be at the forefront of driving AI adoption and automation across our Information Systems landscape. Approximately 80% of your time will be spent on hands-on engineering, integration development, and platform optimization, while the remaining 20% will focus on strategic"
-        },
-        {
-          "company": "Logica-it",
-          "title": "מפתח/ת אוטומציה",
-          "url": "https://logica-it.com/jobs/22335/",
-          "location": "לוד, Israel",
-          "experience": "Requires at least 2 years of experience in software/automation testing, fitting the 3-9 YOE eligibility criteria as minimum is not >= 10.",
-          "text_snippet": "דרוש/ה מפתח/ת אוטומציה |\nהזדמנות להצטרף לתפקיד מפתח/ת אוטומציה בחטיבת בתי החולים של משרד הבריאות. התפקיד כולל פיתוח והרצת בדיקות אוטומטיות למערכות מידע, לצד בחינת תהליכים וממשקים בין מערכות.\nמה בתפקיד?\nפיתוח, תחזוקה והרצה של תסריטי בדיקות אוטומטיים\nתכנון וביצוע בדיקות פונקציונליות, אינטגרציה ותהליכים עסקיים מקצה לקצה\nבדיקת ממשקים, נתונים, הרשאות ותהליכי אישור במערכות מידע\nתיעוד תקלות, מעקב אחר תיקונן וביצוע בדיקות חוזרות\nעבודה בהתאם לדרישות ולאפיוני מערכת\nדרישות חובה\nלפחות שנתיים ניסיון בבדיקות תוכנה במערכות מידע ארגוניות מורכבות\nניסיון בתפקיד מפתח/ת אוטומציה, מפתח/ת תוכנה, מהנדס/ת תוכנה, מתכנ"
-        },
-        {
-          "company": "Logica-it",
-          "title": "מפתח/ת בדיקות אוטומציה",
-          "url": "https://logica-it.com/jobs/22148271/",
-          "location": "תל אביב - יפו, Israel",
-          "experience": "Requires at least 4 years of experience in automation testing, fitting the 3-9 YOE range.",
-          "text_snippet": "דרוש/ה מפתח בדיקות אוטומציה\nהזדמנות להצטרף לתפקיד מפתח/ת בדיקות אוטומציה ברמה ג׳, הכולל פיתוח ותחזוקת תשתיות ובדיקות אוטומטיות בסביבות תוכנה מורכבות.\nמה בתפקיד?\nפיתוח ותחזוקת בדיקות אוטומטיות באמצעות Selenium או Playwright\nכתיבת קוד בדיקות בשפות Java או C#\nשילוב בדיקות אוטומטיות בתהליכי פיתוח ו-CI/CD\nעבודה משותפת עם צוותי פיתוח ו-QA ותיעוד בדיקות\nדרישות חובה\nלפחות 4 שנות ניסיון כמפתח/ת בדיקות אוטומציה\nניסיון עדכני בתפקיד מפתח/ת בדיקות אוטומציה\nתואר במדעי המחשב או בהנדסת תוכנה, או הכשרה מקצועית רלוונטית בתחום\nניסיון בכתיבת בדיקות אוטומטיות באמצעות Selenium או Playwright\nניסיון בתכנות ב-Java או "
-        },
-        {
-          "company": "Logica-it",
-          "title": "מפתח/ת בדיקות אוטומציה",
-          "url": "https://logica-it.com/jobs/22148270/",
-          "location": "תל אביב - יפו, Israel",
-          "experience": "Requires at least 2 years of experience in automation testing, fitting the 3-9 YOE criteria.",
-          "text_snippet": "דרוש/ה מפתח בדיקות אוטומציה\nהזדמנות להצטרף לתפקיד מפתח/ת בדיקות אוטומציה, המתמקד בתכנון, פיתוח והרצת בדיקות אוטומטיות לשיפור איכות, יציבות ויעילות המערכות.\nמה בתפקיד?\nתכנון, פיתוח והרצת בדיקות אוטומציה על בסיס תרחישי בדיקה ידניים\nפיתוח ותחזוקת סקריפטים אוטומטיים בהתאם לשינויים במערכת ובדרישות\nניתוח תוצאות בדיקות, זיהוי כשלים ודיווח על באגים\nזיהוי תהליכים המתאימים לאוטומציה וצמצום התלות בבדיקות ידניות\nשילוב בדיקות אוטומטיות בתהליכי CI/CD\nדרישות חובה\nלפחות שנתיים ניסיון בתכנון, פיתוח והרצת בדיקות אוטומציה\nהשכלה או הכשרה מקצועית רלוונטית בתחום המחשבים, התוכנה, מערכות המידע או בדיקות התוכנה\nיכולת "
-        },
-        {
-          "company": "Next Insurance",
-          "title": "Backend Software Engineer",
-          "url": "https://job-boards.greenhouse.io/nextinsurance66/jobs/8235462003",
-          "location": "Kfar Saba, Israel",
-          "experience": "At least 8 years of proven experience in Backend development",
-          "text_snippet": "<p><strong>Location- Kfar Saba, IL (hybrid)</strong></p>\n<p>&nbsp;</p>\n<p>ERGO NEXT's mission is to help entrepreneurs thrive. We’re doing that by building the only technology-led, full-stack provider of small business insurance in the industry, taking on the entire value chain and transforming the customer experience.&nbsp;</p>\n<p>Simply put, wherever you find small businesses, you’ll find ERGO NEXT.</p>\n<p>Since 2016, we’ve helped hundreds of thousands of small business customers across the United States get fast, customized and affordable coverage. We’re backed by industry leaders in insura"
-        },
-        {
-          "company": "Nisha Group",
-          "title": "CPU Architecture Researcher JD-354",
-          "url": "https://www.nisha.co.il/job/13038/",
-          "location": "Sharon / Israel",
-          "experience": "At least 3 years of experience in microarchitecture or CPU architecture.",
-          "text_snippet": "דרוש/ה CPU Architecture Researcher JD-354 - 13038 - נישה השמה להייטק\nדרושים הייטק\nדרושים הייטק\nדרושים ביוטק\nדרושים פיננסים\nדרושים תפעול\nטבלאות שכר\nטבלאות שכר הייטק\nטבלאות שכר ביוטק\nטבלאות שכר פיננסים\nטבלאות שכר תפעול\nטבלאות שכר בכירים\nפתרונות גיוס\nנישה השמה להייטק\nנישה השמת בכירים\nנישה פרו – Outsourcing\nבלוגים\nמאמרי הייטק\nמאמרי ביוטק\nמאמרי פיננסים\nמאמרי בינוי ותשתיות\nאירועים מיוחדים\nאודות\nאודות נישה\nהצוות שלנו\nנישה בחדשות\nנישה פודקאסט\nצרו קשר\nלהרשמה / התחברות\nמגייסים עובדים?\nחיפוש משרות\nמשרות הייטק\nמשרות ביוטק\nמשרות פיננסים\nמשרות תפעול\nבכירים סקטור ציבורי\nדרושים הייטק\nטבלאות שכר\nבלוגים\nאודות\nא"
-        },
-        {
-          "company": "Nisha Group",
-          "title": "Senior C++ Software Engineer",
-          "url": "https://www.nisha.co.il/job/12999/",
-          "location": "Israel",
-          "experience": "At least 5 years of experience",
-          "text_snippet": "דרוש/ה Senior C++ Software Engineer - 12999 - נישה השמה להייטק\nדרושים הייטק\nדרושים הייטק\nדרושים ביוטק\nדרושים פיננסים\nדרושים תפעול\nטבלאות שכר\nטבלאות שכר הייטק\nטבלאות שכר ביוטק\nטבלאות שכר פיננסים\nטבלאות שכר תפעול\nטבלאות שכר בכירים\nפתרונות גיוס\nנישה השמה להייטק\nנישה השמת בכירים\nנישה פרו – Outsourcing\nבלוגים\nמאמרי הייטק\nמאמרי ביוטק\nמאמרי פיננסים\nמאמרי בינוי ותשתיות\nאירועים מיוחדים\nאודות\nאודות נישה\nהצוות שלנו\nנישה בחדשות\nנישה פודקאסט\nצרו קשר\nלהרשמה / התחברות\nמגייסים עובדים?\nחיפוש משרות\nמשרות הייטק\nמשרות ביוטק\nמשרות פיננסים\nמשרות תפעול\nבכירים סקטור ציבורי\nדרושים הייטק\nטבלאות שכר\nבלוגים\nאודות\nאודותינ"
-        },
-        {
-          "company": "Nisha Group",
-          "title": "מהנדס/ת תוכנה",
-          "url": "https://www.nisha.co.il/job/12791/",
-          "location": "Yokneam, Israel",
-          "experience": "2-7 years of experience",
-          "text_snippet": "דרוש/ה מהנדס/ת תוכנה - 12791 - נישה השמה להייטק\nדרושים הייטק\nדרושים הייטק\nדרושים ביוטק\nדרושים פיננסים\nדרושים תפעול\nטבלאות שכר\nטבלאות שכר הייטק\nטבלאות שכר ביוטק\nטבלאות שכר פיננסים\nטבלאות שכר תפעול\nטבלאות שכר בכירים\nפתרונות גיוס\nנישה השמה להייטק\nנישה השמת בכירים\nנישה פרו – Outsourcing\nבלוגים\nמאמרי הייטק\nמאמרי ביוטק\nמאמרי פיננסים\nמאמרי בינוי ותשתיות\nאירועים מיוחדים\nאודות\nאודות נישה\nהצוות שלנו\nנישה בחדשות\nנישה פודקאסט\nצרו קשר\nלהרשמה / התחברות\nמגייסים עובדים?\nחיפוש משרות\nמשרות הייטק\nמשרות ביוטק\nמשרות פיננסים\nמשרות תפעול\nבכירים סקטור ציבורי\nדרושים הייטק\nטבלאות שכר\nבלוגים\nאודות\nאודותינו\nהצוות שלנו\nני"
-        },
-        {
-          "company": "Nisha Group",
-          "title": "Senior Software Architect",
-          "url": "https://www.nisha.co.il/job/12282/",
-          "location": "Israel",
-          "experience": "At least 5 years of experience",
-          "text_snippet": "דרוש/ה Senior Software Architect - 12282 - נישה השמה להייטק\nדרושים הייטק\nדרושים הייטק\nדרושים ביוטק\nדרושים פיננסים\nדרושים תפעול\nטבלאות שכר\nטבלאות שכר הייטק\nטבלאות שכר ביוטק\nטבלאות שכר פיננסים\nטבלאות שכר תפעול\nטבלאות שכר בכירים\nפתרונות גיוס\nנישה השמה להייטק\nנישה השמת בכירים\nנישה פרו – Outsourcing\nבלוגים\nמאמרי הייטק\nמאמרי ביוטק\nמאמרי פיננסים\nמאמרי בינוי ותשתיות\nאירועים מיוחדים\nאודות\nאודות נישה\nהצוות שלנו\nנישה בחדשות\nנישה פודקאסט\nצרו קשר\nלהרשמה / התחברות\nמגייסים עובדים?\nחיפוש משרות\nמשרות הייטק\nמשרות ביוטק\nמשרות פיננסים\nמשרות תפעול\nבכירים סקטור ציבורי\nדרושים הייטק\nטבלאות שכר\nבלוגים\nאודות\nאודותינו\nה"
-        },
-        {
-          "company": "Nisha Group",
-          "title": "מהנדס/ת RF",
-          "url": "https://www.nisha.co.il/job/12948/",
-          "location": "Center, Israel",
-          "experience": "At least 3 years of experience",
-          "text_snippet": "דרוש/ה מהנדס/ת RF - 12948 - נישה השמה להייטק\nדרושים הייטק\nדרושים הייטק\nדרושים ביוטק\nדרושים פיננסים\nדרושים תפעול\nטבלאות שכר\nטבלאות שכר הייטק\nטבלאות שכר ביוטק\nטבלאות שכר פיננסים\nטבלאות שכר תפעול\nטבלאות שכר בכירים\nפתרונות גיוס\nנישה השמה להייטק\nנישה השמת בכירים\nנישה פרו – Outsourcing\nבלוגים\nמאמרי הייטק\nמאמרי ביוטק\nמאמרי פיננסים\nמאמרי בינוי ותשתיות\nאירועים מיוחדים\nאודות\nאודות נישה\nהצוות שלנו\nנישה בחדשות\nנישה פודקאסט\nצרו קשר\nלהרשמה / התחברות\nמגייסים עובדים?\nחיפוש משרות\nמשרות הייטק\nמשרות ביוטק\nמשרות פיננסים\nמשרות תפעול\nבכירים סקטור ציבורי\nדרושים הייטק\nטבלאות שכר\nבלוגים\nאודות\nאודותינו\nהצוות שלנו\nנישה "
-        },
-        {
-          "company": "Pagaya",
-          "title": "AI Senior Backend Engineer Engineering IL, Tel Aviv",
-          "url": "https://job-boards.greenhouse.io/pagayais/jobs/7981453003",
-          "location": "Tel Aviv, Israel",
-          "experience": "8+ years of experience",
-          "text_snippet": "Job Application for AI Senior Backend Engineer at Pagaya Israel\nAI Senior Backend Engineer\nTel Aviv, Israel\nApply\nAbout Pagaya\nPagaya is a global technology company making life-changing financial products and services available to more people nationwide, as it reshapes the financial services ecosystem. By using machine learning, a vast data network and a sophisticated AI-driven approach, Pagaya provides comprehensive consumer credit and residential real estate solutions for its partners, their customers, and investors. Its proprietary API and capital solutions integrate into its network of par"
-        },
-        {
-          "company": "Pecan AI",
-          "title": "RnD Senior Back End Engineer Ramat Gan, Tel Aviv District, Israel",
-          "url": "https://www.pecan.ai/careers/career-job/senior-back-end-engineer/",
+          "title": "Technical Product Manager - AI & Algorithms",
+          "url": "https://jobs.eu.lever.co/mobileye/476f6623-79ac-4aa5-9e63-a49375e16df6",
           "location": "Ramat Gan, Israel",
-          "experience": "8+ years of experience",
-          "text_snippet": "Senior Back End Engineer | Pecan AI\nBook a demo\nSenior Back End Engineer\nPecan Ai (View all jobs)\nPecan is an automated AI-based predictive analytics platform. It simplifies and accelerates the process of building and deploying predictive models in various business use-cases, such as life-time value, Churn, demand forecast and more. Pecan connects to the raw data and completely automates the data preparation, engineering and prepossessing phases, as well as the model training and evaluation lifecycle. It was acknowledged as one of Israel’s 50 most promising startups two years in a row.\nWhat Yo"
+          "experience": "5+ years of hands-on experience",
+          "text_snippet": "Mobileye's Algorithms Division is looking for a highly technical professional with a strong background in Data Science, Machine Learning, or Algorithm Development, who is looking to expand their impact beyond hands-on development into a broader, product-oriented role.\nWe're looking for someone who combines deep technical expertise with a product mindset, enjoys solving complex problems, and has already demonstrated the ability to lead initiatives, connect needs across teams, and influence technical decisions.\nIn this role, you'll work closely with algorithm researchers, data scientists, and en"
         },
         {
-          "company": "Pecan AI",
-          "title": "ML AI consultant Ramat Gan, Tel Aviv District, Israel",
-          "url": "https://www.pecan.ai/careers/career-job/artificial-intelligence-consultant/",
+          "company": "Navina",
+          "title": "Senior Software Architect R&D Senior Full-time",
+          "url": "https://www.navina.ai/positions/position-b5_959",
+          "location": "Israel (Hebrew mentioned in requirements)",
+          "experience": "Senior Software Architect",
+          "text_snippet": "Navina Careers | Senior Software Architect\n2025 MSSP results are out. Get a free benchmark report built from your ACO’s own CMS data.\nGet my report\nnotification bar button\nGet a demo\nBack to Positions\nSenior Software Architect\nDepartment:\nLocation:\nEmployment Type:\nFull-time\nExperience Level:\nSenior\nWorkplace Type:\nDescription\nNavina is a fast-growing digital health SaaS company that’s on a mission to transform the way physicians interact with patient data. Thousands of clinicians across the United States already use Navina’s AI-powered solution that transforms complex and fragmented patient d"
+        },
+        {
+          "company": "Navina",
+          "title": "Senior Software Engineer, AI R&D",
+          "url": "https://www.navina.ai/positions/position-89_572",
+          "location": "Israel",
+          "experience": "5+ years of full-stack software engineering",
+          "text_snippet": "Navina Careers | Senior Software Engineer, AI\n2025 MSSP results are out. Get a free benchmark report built from your ACO’s own CMS data.\nGet my report\nnotification bar button\nGet a demo\nBack to Positions\nSenior Software Engineer, AI\nDepartment:\nLocation:\nEmployment Type:\nExperience Level:\nWorkplace Type:\nDescription\nNavina is a fast-growing digital health SaaS company on a mission to transform the way physicians interact with patient data. Thousands of clinicians across the United States already use Navina's AI-powered solution, which turns complex, fragmented patient data into concise \"patien"
+        },
+        {
+          "company": "Logica-it",
+          "title": "מפתח/ת COBOL",
+          "url": "https://logica-it.com/jobs/22148309/",
           "location": "Ramat Gan",
-          "experience": "2-4 years experience",
-          "text_snippet": "AI consultant | Pecan AI\nBook a demo\nAI consultant\nPecan Ai (View all jobs)\nPecan is an automated AI-based predictive analytics platform. It simplifies and accelerates the process of building and deploying machine learning models in various business use-cases, such as life-time value, Churn, demand forecast and more. Pecan connects to the raw data and completely automates the data preparation, engineering and prepossessing phases, as well as the model training and evaluation lifecycle. It was acknowledged as one of Israel’s 50 most promising startups two years in a row\nCompany Highlights:\nSeri"
+          "experience": "At least 7 years of COBOL development experience",
+          "text_snippet": "דרוש/ה מפתח/ת קובול\nלחטיבה הטכנולוגית בארגון פיננסי מוביל דרוש/ה מפתח/ת COBOL מנוסה לאגף מערכות ליבה, חיים ובריאות. התפקיד כולל פיתוח ותחזוקת מערכות ליבה, פתרון תקלות והובלת משימות מקצה לקצה.\nמשרה מלאה במתכונת היברידית ברמת גן, הכוללת יום עבודה מהבית.\nמה בתפקיד?\nפיתוח קוד COBOL ברמה גבוהה\nמיפוי תהליכים ברמת המודול העסקי\nעבודה עם קוד קיים ופתרון באגים\nתיעוד ממשקים מרכזיים\nהשתלבות בפיתוח המוצר והובלת משימות מקצה לקצה\nעבודה עצמאית ובשיתוף צוותים מקצועיים\nדרישות חובה\nלפחות 7 שנות ניסיון בפיתוח COBOL\nניסיון בעבודה עם תשתית AS/400\nניסיון באפיון טכני\nשליטה ב-SQL\nיכולת עבודה עצמאית בסביבה ממוחשבת\nיכול"
         },
         {
           "company": "opisoft",
-          "title": "Data scientist",
-          "url": "https://opisoft.com/career/data-scientist/",
-          "location": "Jerusalem",
-          "experience": "5 years experience",
-          "text_snippet": "ארגון פיננסי באזור ירושלים מגייס Data scientist\nהתפקיד כולל עבודה בפיתוח מודלים חיזויים ומחקריים בתחומי ML ו-AI, ביצוע ניתוחים סטטיסטיים וזיהוי דפוסים בדאטה ארגוני רחב היקף, הפקת תובנות והמלצות ליחידות הארגון, שיתוף פעולה עם מהנדסי Data ואנליסטים, ותיעוד, בדיקה וליווי של מודלים בסביבת Production.\n– 5 שנות ניסיון לפחות כ-Data Scientist\n– שליטה ב-Python, כולל pandas, scikit-learn, NumPy ו-Matplotlib, וניסיון בבניית מודלים חיזויים כגון רגרסיה, סיווג, אשכולות ו-NLP\n– שליטה ב-SQL וניסיון בעבודה עם מאגרי מידע גדולים\n– יכולת להציג ולהסביר ממצאים לגורמים לא טכנולוגיים; ניסיון בהטמעת מודלים בסביבת Prod"
-        },
-        {
-          "company": "opisoft",
-          "title": "Data Engineer",
-          "url": "https://opisoft.com/career/data-engineer/",
+          "title": "××¨××× ×¨×¤××× ××××× ×××××¨ ×××¨×× ×××××¡ Data Engineer",
+          "url": "https://opisoft.com/career/%d7%90%d7%a8%d7%92%d7%95%d7%9f-%d7%a8%d7%a4%d7%95%d7%90%d7%99-%d7%9e%d7%95%d7%91%d7%99%d7%9c-%d7%91%d7%90%d7%96%d7%95%d7%a8-%d7%94%d7%9e%d7%a8%d7%9b%d7%96-%d7%9e%d7%92%d7%99%d7%99%d7%a1-data-engineer/",
           "location": "Israel",
-          "experience": "3 years of experience required as a Data Engineer",
-          "text_snippet": "חברה באזור המרכז מגייסת Data Engineer לתפקיד משמעותי בסביבת דאטה מתקדמת ומורכבת.\nהתפקיד כולל: פיתוח ותחזוקה של תהליכי ETL בסביבת BigQuery, עבודה עם GCP ושירותי דאטה בענן, פיתוח וניהול תהליכי טרנספורמציה באמצעות Dataform / dbt, בנייה ותזמון של תהליכי Data Pipelines באמצעות Airflow, עבודה עם Qlik ודשבורדים לצורכי ניתוח והנגשת מידע, טיפול בתקלות ותמיכה במערכות דאטה בסביבה קריטית ועוד.\n– 3 שנות ניסיון כ־Data Engineer\n– ניסיון מעשי בעבודה בסביבת GCP\n– ניסיון משמעותי עם BigQuery ותהליכי ETL\n– ניסיון עם Airflow, יתרון משמעותי לניסיון עם Dataform ו/או dbt\n– יתרון משמעותי לניסיון בעבודה עם Qlik ויכולת "
+          "experience": "3 years experience required",
+          "text_snippet": "עבודה עם פלטפורמות Data & AI מתקדמות, הובלה מקצה לקצה של יישום Databricks, פיתוח תשתיות Data Pipelines לסביבת Production, בניית Frameworks ותשתיות reusable עבור צוותי Data ו-Analytics, הגדרת Best Practices ו-Design Patterns, אחריות על תהליכי CI/CD, DevOps  ועבודה בסביבת ענן ועוד.\n3 שנות ניסיון עם Databricks ו-Apache Spark\nניסיון Hands-on בפיתוח תשתיות Data לצד הובלה טכנולוגית\nניסיון  עם Apache Spark כולל Performance Tuning ועבודה בסביבות Production\nניסיון בעבודה עם סביבות ענן Azure / AWS ותהליכי CI/CD\nתואר ראשון/קורס BI רלוונטי בתחום"
         },
         {
           "company": "opisoft",
-          "title": "Software Development Engineer",
-          "url": "https://opisoft.com/career/software-development-engineer/",
+          "title": "BI Developer",
+          "url": "https://opisoft.com/career/bi-developer/",
           "location": "Israel",
-          "experience": "5 years of software development experience required",
-          "text_snippet": "מפתח/ת תוכנה עבור ארגון פיננסי באזור המרכז\nהתפקיד כולל: עבודה בפיתוח ותחזוקה של מערכות מידע מורכבות, כתיבת קוד, טיפול בתקלות, שיפור מערכות קיימות, עבודה מול משתמשים וגורמים מקצועיים והשתלבות בתהליכי פיתוח בסביבה טכנולוגית מתקדמת ועוד.\n– 5 שנות ניסיון בפיתוח תוכנה, מתוכן\n– 3 שנות ניסיון בפיתוח ותחזוקת מערכות מורכבות\n– ניסיון בפיתוח ותחזוקה של מערכות מידע מורכבות\n– תואר ראשון במדעי המחשב / הנדסאי מחשבים / קורסים במערכות מידע בהיקף 300\nשעות לפחות"
+          "experience": "3 years experience required",
+          "text_snippet": "חברת תוכנה במרכז הארץ מגייסת תוכניתן BI\nהתפקיד כולל: עבודה עם לקוחות עסקיים, מנתחי מערכות ומנהלי פרויקטים לצורך פיתוח פתרונות BI מקצה לקצה: אפיון דרישות, פיתוח תהליכי ETL, בניית מודלים ל-DWH, פיתוח דשבורדים והטמעת הפתרונות בסביבת הייצור, הבנה עסקית עמוקה, פתרון בעיות, הובלת תהליכים מקצועיים בעולם הדאטה ועוד.\n– 3 שנות ניסיון בפיתוח פתרונות BI מקצה לקצה\n– ניסיון באפיון מול לקוחות ופיתוח תהליכי ETL\n– שליטה ב-SSIS וניסיון עם פיתוח דשבורדים Power BI\n– הבנה עמוקה של שכבות נתונים, DWH וראייה מערכתית"
         },
         {
-          "company": "opisoft",
-          "title": "Java Development Team Lead",
-          "url": "https://opisoft.com/career/java-development-team-lead/",
-          "location": "Israel",
-          "experience": "5 years of experience in Backend development",
-          "text_snippet": "חברה טכנולוגית באזור השרון מגייסת ראש/ת צוות פיתוח Java\nהתפקיד כולל: עבודה בפיתוח ותחזוקה של מערכות מורכבות ומבוזרות בסביבות Cloud ו-On-Premises, ניהול והובלה מקצועית של צוות מפתחים, פיתוח Backend ב-Java ו-Spring Boot, תכנון ארכיטקטורה מבוססת Microservices, הובלת תהליכי פיתוח מקצה לקצה, פתרון תקלות Production ועבודה מול צוותים גלובליים ועוד.\n– 5 שנות ניסיון בפיתוח Backend ב-Java, מתוכן שנתיים בניהול צוות פיתוח\n– ניסיון בפיתוח עם Spring ו-Spring Boot\n– ניסיון בעבודה עם SQL, AWS, Docker, Kubernetes, Kafka, CI/CD ו- Microservices\n– תואר ראשון במדעי המחשב / הנדסת תוכנה או השכלה מקבילה\n– אנגלית ועב"
-        },
-        {
-          "company": "opisoft",
-          "title": "Senior Full Stack Software Engineer",
-          "url": "https://opisoft.com/career/senior-full-stack-software-engineer/",
-          "location": "Israel",
-          "experience": "2 years of Full Stack experience required, fits target range",
-          "text_snippet": "ארגון רפואי מוביל באזור המרכז מגייס מפתח/ת Senior Full Stack להקמת מערכות רפואיות מתקדמות מאפס ולהובלת תהליכי פיתוח מקצה לקצה.\nהתפקיד משלב פיתוח Backend ו־Frontend, בניית Microservices ועבודה בסביבות Cloud ו־On-Prem, תוך שימוש בטכנולוגיות חדשניות. העבודה בצוות טכנולוגי חזק, באווירת סטארטאפ בתוך ארגון רפואי מוביל, עם השפעה ישירה על מוצרים משמעותיים בעולם הבריאות.\nכאן הדגש הוא על הקמה מאפס והובלת הפיתוח. שלח לי גם את תיאור המשרה השנייה כדי שאוכל לחדד את הבידול ביניהן.\n– שנתיים ניסיון בפיתוח Full Stack\n– ניסיון בפיתוח בשפות Python, React ו-TypeScript\n– ניסיון בעבודה עם Kubernetes וארכיטקטורת Micr"
-        },
-        {
-          "company": "opisoft",
-          "title": "Senior Full Stack Developer",
-          "url": "https://opisoft.com/career/senior-full-stack-developer/",
-          "location": "Israel",
-          "experience": "4 years of Full Stack development experience required",
-          "text_snippet": "חברת מוצר באזור המרכז מגייסת מפתח/ת Senior Full Stack\nהתפקיד כולל: עבודה עם פיתוח שירותי Backend ב-NestJS ו-TypeScript בארכיטקטורת Microservices, פיתוח ותחזוקת APIs ואינטגרציות, פיתוח צד Client ב-React, עבודה עם MongoDB, RabbitMQ ו-AWS, ביצוע Code Reviews, איתור ופתרון תקלות בסביבת Production, שיתוף פעולה עם צוותי מוצר ופיתוח ושילוב כלי AI בתהליכי הפיתוח ועוד.\n– 4 שנות ניסיון בפיתוח Full Stack\n– ניסיון בפיתוח עם Node.js, TypeScript ו-React\n– ניסיון בפיתוח REST APIs ובעבודה עם MongoDB\n– ניסיון בעבודה עם AWS\n– יכולת להוביל משימות מקצה לקצה ולעבוד באופן עצמאי"
-        },
-        {
-          "company": "opisoft",
-          "title": "Full Stack Engineer – Node.js & React",
-          "url": "https://opisoft.com/career/full-stack-engineer-node-js-react/",
-          "location": "Israel",
-          "experience": "4 years of Full Stack development experience required",
-          "text_snippet": "ארגון פיננסי באזור המרכז מגייסמ פתח/ת Full Stack\nהתפקיד כולל: עבודה בפיתוח והקמה של פלטפורמה פיננסית מתקדמת, פיתוח שירותי Backend באמצעות Node.js ו-TypeScript לצד React, בניית ממשקי API ואינטגרציות עם מערכות חיצוניות, שדרוג מערכות Legacy, תכנון ארכיטקטורה, שיפור ביצועים ועבודה בסביבת AWS כחלק מצוות פיתוח ועוד.\n– 4 שנות ניסיון בפיתוח Full Stack עם אוריינטציה משמעותית ל-Backend\n– ניסיון בפיתוח Node.js, TypeScript ו-REST API\n– ניסיון בעבודה עם MongoDB, כולל תכנון מודלי נתונים ואופטימיזציה של ביצועים\n– ניסיון בעבודה עם AWS (EC2, S3, IAM) ותהליכי CI/CD\n– ניסיון בפיתוח מערכות Production מורכבות והוב"
-        },
-        {
-          "company": "opisoft",
-          "title": "Lead Full Stack Engineer",
-          "url": "https://opisoft.com/career/lead-full-stack-engineer/",
-          "location": "Israel",
-          "experience": "5 years of experience in Full Stack development",
-          "text_snippet": "ארגון פיננסי באזור המרכז מגייס תוכניתן/ית Full Stack\nהתפקיד כולל: עבודה בהובלה טכנולוגית של פיתוח פלטפורמות פיננסיות מתקדמות, אחריות מקצה לקצה על פיתוח אפליקציית IBI SMART, פיתוח מערכות Full Stack באמצעות Node.js, ניהול פרויקטים ותכנון ארכיטקטורה, שילוב טכנולוגיות AI ו-LLM, עבודה מול הנהלה בכירה, השתתפות בקבלת החלטות טכנולוגיות ועסקיות והובלת תהליכי פיתוח באופן עצמאי ועוד.\n– 5 שנות ניסיון בפיתוח Full Stack\n– שנתיים ניסיון בתפקיד הובלה טכנולוגית או ניהול צוות\n– ניסיון בפיתוח Node.js ובעבודה עם AWS\n– ניסיון בהובלת פרויקטי פיתוח מקצה לקצה, כולל תכנון ארכיטקטורה וקבלת החלטות\nטכנולוגיות\n– תואר ראשו"
-        },
-        {
-          "company": "opisoft",
-          "title": "Software Development Team Lead",
-          "url": "https://opisoft.com/career/software-development-team-lead/",
-          "location": "Israel",
-          "experience": "5 years of software development experience",
-          "text_snippet": "חברה טכנולוגית באזור המרכז מגייסת ראש/ת צוות פיתוח\nהתפקיד כולל: הובלת פרויקטים מקצה לקצה, ניהול תהליכי פיתוח ותחזוקת מערכות מבוזרות, הדרכה מקצועית לעובדי הצוות והובלת תהליך מעבר לתשתיות ענן (AWS), אחוז Hands-On נמוך לצד ניהול מלא של תהליכי הפיתוח ועוד.\n– 5 שנות ניסיון בפיתוח תוכנה ב- Python / Node.js\n– שנתיים ניסיון בהובלת צוות פיתוח\n– ניסיון בעבודה עם בסיסי נתונים SQL כגון: DynamoDB / PostgreSQL\n– ניסיון עם מערכות Web וארכיטקטורות מורכבות\n– ניסיון עם טכנולוגיות ענן: AWS / שירותי Cloud אחרים"
-        },
-        {
-          "company": "Shavit Software",
-          "title": "AI SOFTWARE ARCHITECT",
-          "url": "https://shavit-soft.co.il/jobs/ai-software-architect/",
-          "location": "Bnei Brak, Israel",
-          "experience": "5-10 years software development experience",
-          "text_snippet": "AI SOFTWARE ARCHITECT - שביט סופטוור\nדלג לתוכן\n03-6485828\n[email protected]\nהירקון 5, בני ברק, קומה 33\nAI SOFTWARE ARCHITECT\nבני ברק\nמלאה\nתיאור משרה\nאנו מחפשים ארכיטקט/ית תוכנה טכנולוגי/ת מנוסה, שייקח/תיקח חלק בעיצוב הדור הבא של המערכות הטכנולוגיות בארגון, תוך חיבור בין מערכות פיננסיות קיימות וקריטיות לפעילות העסקית לבין ארכיטקטורות ענן מודרניות ושיטות פיתוח מתקדמות מבוססות סוכני AI.\nהתפקיד משלב מומחיות מעשית ומעמיקה בארכיטקטורת תוכנה לצד הובלה טכנולוגית, תוך עבודה צמודה עם צוותי פיתוח וגורמים עסקיים בארגון, במטרה להוביל תהליכי מודרניזציה, לקבל החלטות ארכיטקטוניות ברמת המימוש ולאפשר פיתוח יכול"
+          "company": "Silverfort",
+          "title": "Product Security Engineer",
+          "url": "https://www.silverfort.com/careers/co/tel-aviv-israel/43.471/product-security-engineer/all/",
+          "location": "Tel Aviv",
+          "experience": "5+ years of hands-on experience required",
+          "text_snippet": "Careers and Open Job Opportunities | Silverfort\nSkip to content\nUnder 12 minutes to full domain compromise. See what 200+ AI attack runs revealed.\nRead the report\nSilverfort Portal\nGet a demo\n← All Jobs\nProduct Security Engineer\nTel Aviv, Israel\nAbout The Position\nSilverfort is on a mission to bring identity security everywhere – to every human, machine, and AI agent, both on-premises and in the cloud.\nOur unique technology secures identities and access at runtime, in ways that weren’t possible before. With the broadest identity security platform in the market, trusted by more than 1,000 custo"
         },
         {
           "company": "Shavit Software",
           "title": "מפתח.ת CRM Dynamics",
           "url": "https://shavit-soft.co.il/jobs/%d7%9e%d7%a4%d7%aa%d7%97-%d7%aa-crm-dynamics/",
-          "location": "Tel Aviv, Israel",
-          "experience": "At least 5 years of CRM Dynamics development experience",
+          "location": "תל אביב, Israel",
+          "experience": "At least 5 years of experience in Microsoft Dynamics 365 CRM development",
           "text_snippet": "מפתח.ת CRM Dynamics - שביט סופטוור\nדלג לתוכן\n03-6485828\n[email protected]\nהירקון 5, בני ברק, קומה 33\nמפתח.ת CRM Dynamics\nתל אביב\nמלאה\nתיאור משרה\nהתפקיד כולל:\nפיתוח, תחזוקה והרחבה של פתרונות Microsoft Dynamics 365 CRM.\nתכנון ויישום פתרונות עסקיים וטכנולוגיים מורכבים, משלב האפיון ועד העלייה לייצור.\nפיתוח Plugins, Custom APIs, Web Services ופתרונות אינטגרציה.\nעבודה עם Power Apps, Power Automate ו-Dataverse.\nאחריות מלאה על איכות התוצר, לרבות בדיקות, תיעוד וליווי לאחר העלייה לייצור.\nביצוע Code Reviews, הטמעת Best Practices ושמירה על סטנדרטים מקצועיים גבוהים.\nחניכה, ליווי והעברת ידע למפתחים בצוות.\nע"
         },
         {
-          "company": "Shavit Software",
-          "title": "מפתח/ת Android & Flutter",
-          "url": "https://shavit-soft.co.il/jobs/%d7%9e%d7%a4%d7%aa%d7%97-%d7%aa-android-flutter/",
-          "location": "Tel Aviv",
-          "experience": "At least 5 years of total experience (3 years Android, 2 years Flutter)",
-          "text_snippet": "מפתח/ת Android & Flutter - שביט סופטוור\nדלג לתוכן\n03-6485828\n[email protected]\nהירקון 5, בני ברק, קומה 33\nמפתח/ת Android & Flutter\nתל אביב\nמלאה\nתיאור משרה\nפיתוח ותחזוקה של אפליקציות מובייל ב- Android & Flutter תוך שמירה על איזון בין פיתוח פיצ’רים מוצריים לבין בניית תשתיות טכנולוגיות.\nלקיחת חלק מרכזי במעבר ל- Flutter First על ידי התאמת תשתיות קיימות ובניית פתרונות טכנולוגיים המאפשרים תפקוד חלק של אפליקציה גדולה בסביבה היברידית.\nהובלת תהליכי Code Review, כתיבת Unit Tests, והגדרת סטנדרטים של קוד נקי ואיכותי.\nליווי ופיתוח מפתחים צעירים בצוות, ושיתוף פעולה עם מפתחים בכירים נוספים כדי להתוות את הדרך"
-        },
-        {
-          "company": "Shavit Software",
-          "title": "Infrastructure Engineer",
-          "url": "https://shavit-soft.co.il/jobs/infrastructure-engineer/",
-          "location": "Tel Aviv",
-          "experience": "At least 4 years of Java development experience",
-          "text_snippet": "Infrastructure Engineer - שביט סופטוור\nדלג לתוכן\n03-6485828\n[email protected]\nהירקון 5, בני ברק, קומה 33\nInfrastructure Engineer\nתל אביב\nמלאה\nתיאור משרה\nפיתוח ותחזוקה של תשתיות אפליקטיביות בתחום קישוריות ואינטגרציה:\nפיתוח ותחזוקה של רכיבי תוכנה ותשתיות אינטגרציה בשפת Java\nעבודה עם מנגנוני Multithreading Concurrency , ופתרונות ביצועים מתקדמים\nעבודה עם תשתיות Messaging ותשתיות אינטגרציה נוספות.\nשיתוף פעולה שוטף עם צוותי פיתוח, תשתיות, תקשורת ואבטחת מידע\nהובלת פתרונות טכנולוגיים ותמיכה במערכות קריטיות בסביבת Production\nדרישות\nבעל/ת לפחות 4 שנות ניסיון בפיתוח Java\nבעל/ת היכרות מעמיקה עם Spring Boo"
-        },
-        {
-          "company": "Similarweb",
-          "title": "Big Data Analyst",
-          "url": "https://job-boards.greenhouse.io/similarweb/jobs/6897277",
-          "location": "Tel Aviv-Yafo",
-          "experience": "At least 4 years experience with SQL/pySpark and Python",
-          "text_snippet": "<p>At Similarweb, we are revolutionizing the way businesses interact with the digital world by revealing to them everything that happens online.&nbsp;</p>\n<p>Our unique data and solutions empower over 4,300 customers globally, including industry giants like Google, Meta, OpenAI, to make game-changing decisions that drive their digital strategies. In 2021, we went public on the New York Stock Exchange, and we continue to reach new heights! Come work alongside Similarwebbers across the globe who are bright, curious, practical, and good people.</p>\n<p>We’re looking for a sharp and driven Data Ana"
-        },
-        {
           "company": "Bluevine",
-          "title": "Lead Gen AI Data Scientist ",
-          "url": "https://job-boards.greenhouse.io/bluevineisrael/jobs/8039675003",
-          "location": "Tel Aviv-Yafo",
-          "experience": "8+ years of hands-on experience in Data Science, Machine Learning & Applied AI",
+          "title": "Database Reliability Engineer Lead",
+          "url": "https://job-boards.greenhouse.io/bluevineisrael/jobs/8221675003",
+          "location": "Tel Aviv-Yafo, Israel",
+          "experience": "8+ years of relevant hands-on engineering experience",
           "text_snippet": "<div class=\"content-intro\"><p><strong>About Bluevine</strong></p>\n<p>Bluevine is the banking platform for small businesses that need to keep moving, redefining how entrepreneurs manage their money.&nbsp;</p>\n<p>We bring banking, payments, billing, and access to capital into one connected place, so business owners can move money, pay vendors, get paid, and fund what’s next without switching tools or losing time. Everything we build starts with a deep understanding of how small businesses actually run, and we keep their money secure along the way.</p>\n<p>More than 1 million small business owners"
         },
         {
           "company": "Bluevine",
           "title": "Software Engineering Manager",
           "url": "https://job-boards.greenhouse.io/bluevineisrael/jobs/8043879003",
-          "location": "Tel Aviv-Yafo",
-          "experience": "7+ years of Python development experience with backend engineering",
+          "location": "Tel Aviv-Yafo, Israel",
+          "experience": "7+ years of Python development experience",
           "text_snippet": "<div class=\"content-intro\"><p><strong>About Bluevine</strong></p>\n<p>Bluevine is the banking platform for small businesses that need to keep moving, redefining how entrepreneurs manage their money.&nbsp;</p>\n<p>We bring banking, payments, billing, and access to capital into one connected place, so business owners can move money, pay vendors, get paid, and fund what’s next without switching tools or losing time. Everything we build starts with a deep understanding of how small businesses actually run, and we keep their money secure along the way.</p>\n<p>More than 1 million small business owners"
-        },
-        {
-          "company": "Irregular",
-          "title": "Research Engineer",
-          "url": "https://jobs.ashbyhq.com/Irregular/7e8a2432-0ed7-4fd7-8bcd-d0d89db663b3",
-          "location": "Tel Aviv, Israel",
-          "experience": "Production programming skills required without strict high minimum YOE",
-          "text_snippet": "About Irregular\nIrregular is the first frontier security lab with the mission of protecting the world in the time of increasingly capable and sophisticated AI systems. We build next-generation defenses through high-fidelity research platforms that simulate and monitor real-world AI security scenarios.\n\nAs AI systems become more powerful, we focus on staying ahead of emerging threats and vulnerabilities, ensuring these transformative technologies can be deployed safely and securely.\n\nAbout the Role\n\nAs a research engineer at Irregular, you'll be at the forefront of building systems to evaluate "
-        },
-        {
-          "company": "Nebius",
-          "title": "Lead Software Engineer (YDB Team)",
-          "url": "https://careers.nebius.com/?gh_jid=5084378101",
-          "location": "Israel",
-          "experience": "7+ years (candidates with 3+ years considered)",
-          "text_snippet": "<div class=\"content-intro\"><p><strong>About Nebius:</strong></p>\n<p>Nebius is leading a new era in cloud infrastructure for the global AI economy. We are building a full-stack AI cloud platform that supports developers and enterprises from data and model training through to production deployment, without the cost and complexity of building large in-house AI/ML infrastructure.</p>\n<p>Built by engineers, for engineers. From large-scale GPU orchestration to inference optimization, we own the hard problems across compute, storage, networking and applied AI.</p>\n<p>Listed on Nasdaq (NBIS) and headq"
-        },
-        {
-          "company": "Echo",
-          "title": "Security Researcher",
-          "url": "https://jobs.ashbyhq.com/echo.ai/1a8a6b88-0103-40fc-8bbe-29d224681bed",
-          "location": "Tel Aviv, Israel",
-          "experience": "4+ years of hands-on experience",
-          "text_snippet": "About Echo\n\nEcho is setting a new standard for software, with security built in from the start and protection that stays ahead of emerging threats. Powered by frontier AI, our technology discovers and fixes vulnerabilities at scale, delivering secure, trusted software to some of the world’s leading enterprises.\n\nFounded by successful second-time entrepreneurs, Echo is a fast-growing company backed by leading investors, ranked #5 on LinkedIn’s Top Startups and #6 on Duns 100, and recognized as a Gartner Cool Vendor. We’re bringing together exceptional people to shape the future of software secu"
         }
       ],
       "rejected_sample": [
@@ -679,7 +360,7 @@
           "reason": "Explicit non-Israel location: Romania"
         }
       ],
-      "final_approved_count": 52
+      "final_approved_count": 6
     },
     "demoted_false_positives": [
       {
@@ -687,45 +368,106 @@
         "title": "מתכנת/ת ומיישם/מת Priority – קבוצת עפיפי",
         "url": "https://co-impact.org.il/jobs/5728-2/",
         "location": "Israel",
-        "experience": "At least 3 years of experience required",
+        "experience": "ניסיון בפיתוח פריוריטי לפחות 3",
         "text_snippet": "מתכנת/ת ומיישם/מת Priority - קבוצת עפיפי - קו אימפקט\nדלג לתוכן\nFacebook-f\nInstagram\nYoutube\nLinkedin\nEnglish\nالعربية\nטל: 04-8888974\nדוא\"ל: info@co-impact.org.il\nמתכנת/ת ומיישם/מת Priority – קבוצת עפיפי\n#5728\nתיאור תפקיד:\nהתפקיד כולל יישום והטמעת מערכות\nERP Priority\nוביצוע התאמות למודולים של כספים, יצור, רכש, לוגיסטיקה, שיווק ומכירה תוך הבנת צרכי הארגון ושיפור תהליכים.\nתחומי אחריות ופעילות:\nיישום והטמעת תהליכים במערכת\npriority\nתמיכה במשתמשים וטיפול בתקלות\nעבודה מול מחלקת שונות (תפעול, רכש, כספים)\nליווי והדרכת משתמשים\nשיפור וייעול תהליכים במערכת\nדרישות התפקיד:\nתואר ראשון במערכות מידע/הנדסת תעשיה",
-        "reason": "Role is Priority ERP implementation/support, which falls under excluded operations/support roles.",
+        "reason": "Role is ERP Priority programmer/implementer, which is not in target roles (matches operations/IT support).",
         "failed_checks": [
           "is_target_role"
         ]
       },
       {
-        "company": "Logica-it",
-        "title": "מפתח/ת אוטומציה",
-        "url": "https://logica-it.com/jobs/22335/",
-        "location": "לוד, Israel",
-        "experience": "Requires at least 2 years of experience in software/automation testing, fitting the 3-9 YOE eligibility criteria as minimum is not >= 10.",
-        "text_snippet": "דרוש/ה מפתח/ת אוטומציה |\nהזדמנות להצטרף לתפקיד מפתח/ת אוטומציה בחטיבת בתי החולים של משרד הבריאות. התפקיד כולל פיתוח והרצת בדיקות אוטומטיות למערכות מידע, לצד בחינת תהליכים וממשקים בין מערכות.\nמה בתפקיד?\nפיתוח, תחזוקה והרצה של תסריטי בדיקות אוטומטיים\nתכנון וביצוע בדיקות פונקציונליות, אינטגרציה ותהליכים עסקיים מקצה לקצה\nבדיקת ממשקים, נתונים, הרשאות ותהליכי אישור במערכות מידע\nתיעוד תקלות, מעקב אחר תיקונן וביצוע בדיקות חוזרות\nעבודה בהתאם לדרישות ולאפיוני מערכת\nדרישות חובה\nלפחות שנתיים ניסיון בבדיקות תוכנה במערכות מידע ארגוניות מורכבות\nניסיון בתפקיד מפתח/ת אוטומציה, מפתח/ת תוכנה, מהנדס/ת תוכנה, מתכנ",
-        "reason": "Role is Automation Testing, which falls under excluded Manual QA / Testing roles.",
+        "company": "Earnix",
+        "title": "Automation Engineer - Student Position Ramat Gan, Israel",
+        "url": "https://earnix.com/career/fd.573/automation-engineer-student-position/",
+        "location": "Ramat Gan",
+        "experience": "Student position in Automation Engineering",
+        "text_snippet": "Automation Engineer - Student Position | Earnix\nSearch\nSearch\nEarnix\nToggle Navigation\nWhy Earnix?\nToggle Navigation\nWhat We Enable\nInnovative Operations\nPricing and Rating Excellence\nDynamic Decisioning\nCustomer Engagement\nIntelligent IT\nHow We Do It\nOur Technology\nAIOS\nOur Analytics\nApproach & Impact\nResearch & Innovation\nTrust Center\nFeatured Post\nTurn Every Insurance Customer Interaction into Smarter Decisions\nProducts\nToggle Navigation\nProducts\nEnterprise Rating Engine\nPricing\nUnderwriting\nCustomer Engagement\nFeatured Capabilities\nEarnix Copilot\nFiling Accelerator\nEarnix Price-It for Guid",
+        "reason": "Student position, violating include_student_and_graduate=false and minimum yoe range.",
+        "failed_checks": [
+          "is_matching_yoe"
+        ]
+      },
+      {
+        "company": "Earnix",
+        "title": "Head of Data & AI Ramat Gan, Israel",
+        "url": "https://earnix.com/career/21.77d/head-of-data-and-ai/",
+        "location": "Ramat Gan",
+        "experience": "Senior engineer / Head of Data & AI",
+        "text_snippet": "Head of Data & AI | Earnix\nSearch\nSearch\nEarnix\nToggle Navigation\nWhy Earnix?\nToggle Navigation\nWhat We Enable\nInnovative Operations\nPricing and Rating Excellence\nDynamic Decisioning\nCustomer Engagement\nIntelligent IT\nHow We Do It\nOur Technology\nAIOS\nOur Analytics\nApproach & Impact\nResearch & Innovation\nTrust Center\nFeatured Post\nTurn Every Insurance Customer Interaction into Smarter Decisions\nProducts\nToggle Navigation\nProducts\nEnterprise Rating Engine\nPricing\nUnderwriting\nCustomer Engagement\nFeatured Capabilities\nEarnix Copilot\nFiling Accelerator\nEarnix Price-It for Guidewire Accelerator\nEle",
+        "reason": "Head of Data & AI is a senior/executive role exceeding max_yoe=9.",
+        "failed_checks": [
+          "is_matching_yoe"
+        ]
+      },
+      {
+        "company": "Fetcherr",
+        "title": "Data Science Team Lead Data Wrocław Full-time Apply Now",
+        "url": "https://www.fetcherr.io/careers/position-1f_a5e-a2_605",
+        "location": "Tel Aviv / Netanya / Wrocław",
+        "experience": "3+ years of management experience, 4+ years in data science",
+        "text_snippet": "Data Science Team Lead - Wrocław | Fetcherr\nData\nWrocław\nFull-time\nData Science Team Lead\nAbout The Position\nFetcherr builds responsible AI that transforms market complexity into measurable profit growth. At the core of the company is the Market Model - a proprietary AI-powered model delivering accurate, granular demand predictions with 96% forecast accuracy and real-time decision intelligence for commercial teams. Built on a glass-box architecture, it uses market data - not personal data - with full transparency into logic and outcomes. First deployed in global aviation, the technology is ind",
+        "reason": "Location includes Wrocław (Poland), violating the Israel location constraint.",
+        "failed_checks": [
+          "is_matching_location"
+        ]
+      },
+      {
+        "company": "Extreme",
+        "title": "Development 5 ימים בשבוע תוכניתן/ת SAP תל אביב Developer לפרטים ←",
+        "url": "https://www.extreme.co.il/jobs/תוכניתן-ת-sap-23156",
+        "location": "לוד / תל אביב (Lod / Tel Aviv)",
+        "experience": "At least 4 years",
+        "text_snippet": "דרוש/ה תוכניתן/ת SAP מנוסה – ABAP\n\nמיקום: לוד, במודל היברידי\n\nלחברה מובילה דרוש/ה תוכניתן/ת SAP מנוסה להצטרפות לצוות מקצועי בתחום מערכות ארגוניות ושוק ההון.\n\nמה התפקיד כולל?\n\nפיתוח ותחזוקה ב־ABAP – קלאסי ו־OO\n\nעבודה בסביבת SAP S/4HANA\n\nפיתוח ואינטגרציה מול מודולי SAP כגון HR, MM, SRM ו־FI\n\nפיתוח UI5, OData ו־Gateway\n\nעבודה עם SAP Portal ומסכי Web\n\nפיתוח באמצעות BAdI, User Exit ו־Enhancements\n\nפיתוח CDS Views\n\nעבודה עם קבצים וטפסים אינטראקטיביים\n\nעבודה עם Eclipse ו־VS Code\n\nשימוש בכלי AI לייעול תהליכי הפיתוח\n\nדרישות חובה\n\nלפחות 4 שנות ניסיון כתוכניתן/ת SAP\n\nניסיון משמעותי ב־ABAP\n\nניסיון ב־ABAP ",
+        "reason": "SAP ABAP developer role does not match target roles.",
         "failed_checks": [
           "is_target_role"
         ]
       },
       {
-        "company": "Logica-it",
-        "title": "מפתח/ת בדיקות אוטומציה",
-        "url": "https://logica-it.com/jobs/22148271/",
-        "location": "תל אביב - יפו, Israel",
-        "experience": "Requires at least 4 years of experience in automation testing, fitting the 3-9 YOE range.",
-        "text_snippet": "דרוש/ה מפתח בדיקות אוטומציה\nהזדמנות להצטרף לתפקיד מפתח/ת בדיקות אוטומציה ברמה ג׳, הכולל פיתוח ותחזוקת תשתיות ובדיקות אוטומטיות בסביבות תוכנה מורכבות.\nמה בתפקיד?\nפיתוח ותחזוקת בדיקות אוטומטיות באמצעות Selenium או Playwright\nכתיבת קוד בדיקות בשפות Java או C#\nשילוב בדיקות אוטומטיות בתהליכי פיתוח ו-CI/CD\nעבודה משותפת עם צוותי פיתוח ו-QA ותיעוד בדיקות\nדרישות חובה\nלפחות 4 שנות ניסיון כמפתח/ת בדיקות אוטומציה\nניסיון עדכני בתפקיד מפתח/ת בדיקות אוטומציה\nתואר במדעי המחשב או בהנדסת תוכנה, או הכשרה מקצועית רלוונטית בתחום\nניסיון בכתיבת בדיקות אוטומטיות באמצעות Selenium או Playwright\nניסיון בתכנות ב-Java או ",
-        "reason": "Role is Automation Testing, which falls under excluded Manual QA / Testing roles.",
+        "company": "Island",
+        "title": "Senior Product Security Researcher Tel Aviv",
+        "url": "https://www.island.io/positions/position-8e_468",
+        "location": "Tel Aviv",
+        "experience": "Several years of hands-on experience in application security research",
+        "text_snippet": "Island\nBack\nAll Positions\nSenior Product Security Researcher\nTel Aviv\nFull-time\nIsland\nis shaping the future of work - creating an enterprise workspace for both knowledge workers and agents - where access, security, and AI-powered productivity are built in. Our enterprise agentic control plane boosts productivity across devices, browsers, applications, networks, and data while protecting sensitive information, simplifying access, and helping enterprises scale AI safely.\nBehind all of that is a team of people who care deeply about their craft and want to do the biggest and best work of their ca",
+        "reason": "Product Security Researcher falls outside target roles (closer to DevOps/SecOps/Cyber security).",
         "failed_checks": [
           "is_target_role"
         ]
       },
       {
+        "company": "Navina",
+        "title": "Senior Software Architect R&D Senior Full-time",
+        "url": "https://www.navina.ai/positions/position-b5_959",
+        "location": "Israel (Hebrew mentioned in requirements)",
+        "experience": "Senior Software Architect",
+        "text_snippet": "Navina Careers | Senior Software Architect\n2025 MSSP results are out. Get a free benchmark report built from your ACO’s own CMS data.\nGet my report\nnotification bar button\nGet a demo\nBack to Positions\nSenior Software Architect\nDepartment:\nLocation:\nEmployment Type:\nFull-time\nExperience Level:\nSenior\nWorkplace Type:\nDescription\nNavina is a fast-growing digital health SaaS company that’s on a mission to transform the way physicians interact with patient data. Thousands of clinicians across the United States already use Navina’s AI-powered solution that transforms complex and fragmented patient d",
+        "reason": "Senior Software Architect exceeds max_yoe=9.",
+        "failed_checks": [
+          "is_matching_yoe"
+        ]
+      },
+      {
         "company": "Logica-it",
-        "title": "מפתח/ת בדיקות אוטומציה",
-        "url": "https://logica-it.com/jobs/22148270/",
-        "location": "תל אביב - יפו, Israel",
-        "experience": "Requires at least 2 years of experience in automation testing, fitting the 3-9 YOE criteria.",
-        "text_snippet": "דרוש/ה מפתח בדיקות אוטומציה\nהזדמנות להצטרף לתפקיד מפתח/ת בדיקות אוטומציה, המתמקד בתכנון, פיתוח והרצת בדיקות אוטומטיות לשיפור איכות, יציבות ויעילות המערכות.\nמה בתפקיד?\nתכנון, פיתוח והרצת בדיקות אוטומציה על בסיס תרחישי בדיקה ידניים\nפיתוח ותחזוקת סקריפטים אוטומטיים בהתאם לשינויים במערכת ובדרישות\nניתוח תוצאות בדיקות, זיהוי כשלים ודיווח על באגים\nזיהוי תהליכים המתאימים לאוטומציה וצמצום התלות בבדיקות ידניות\nשילוב בדיקות אוטומטיות בתהליכי CI/CD\nדרישות חובה\nלפחות שנתיים ניסיון בתכנון, פיתוח והרצת בדיקות אוטומציה\nהשכלה או הכשרה מקצועית רלוונטית בתחום המחשבים, התוכנה, מערכות המידע או בדיקות התוכנה\nיכולת ",
-        "reason": "Role is Automation Testing, which falls under excluded Manual QA / Testing roles.",
+        "title": "מפתח/ת COBOL",
+        "url": "https://logica-it.com/jobs/22148309/",
+        "location": "Ramat Gan",
+        "experience": "At least 7 years of COBOL development experience",
+        "text_snippet": "דרוש/ה מפתח/ת קובול\nלחטיבה הטכנולוגית בארגון פיננסי מוביל דרוש/ה מפתח/ת COBOL מנוסה לאגף מערכות ליבה, חיים ובריאות. התפקיד כולל פיתוח ותחזוקת מערכות ליבה, פתרון תקלות והובלת משימות מקצה לקצה.\nמשרה מלאה במתכונת היברידית ברמת גן, הכוללת יום עבודה מהבית.\nמה בתפקיד?\nפיתוח קוד COBOL ברמה גבוהה\nמיפוי תהליכים ברמת המודול העסקי\nעבודה עם קוד קיים ופתרון באגים\nתיעוד ממשקים מרכזיים\nהשתלבות בפיתוח המוצר והובלת משימות מקצה לקצה\nעבודה עצמאית ובשיתוף צוותים מקצועיים\nדרישות חובה\nלפחות 7 שנות ניסיון בפיתוח COBOL\nניסיון בעבודה עם תשתית AS/400\nניסיון באפיון טכני\nשליטה ב-SQL\nיכולת עבודה עצמאית בסביבה ממוחשבת\nיכול",
+        "reason": "COBOL developer requires 7+ years in COBOL, but role type is legacy/enterprise not matching target roles.",
+        "failed_checks": [
+          "is_target_role",
+          "is_matching_yoe"
+        ]
+      },
+      {
+        "company": "Silverfort",
+        "title": "Product Security Engineer",
+        "url": "https://www.silverfort.com/careers/co/tel-aviv-israel/43.471/product-security-engineer/all/",
+        "location": "Tel Aviv",
+        "experience": "5+ years of hands-on experience required",
+        "text_snippet": "Careers and Open Job Opportunities | Silverfort\nSkip to content\nUnder 12 minutes to full domain compromise. See what 200+ AI attack runs revealed.\nRead the report\nSilverfort Portal\nGet a demo\n← All Jobs\nProduct Security Engineer\nTel Aviv, Israel\nAbout The Position\nSilverfort is on a mission to bring identity security everywhere – to every human, machine, and AI agent, both on-premises and in the cloud.\nOur unique technology secures identities and access at runtime, in ways that weren’t possible before. With the broadest identity security platform in the market, trusted by more than 1,000 custo",
+        "reason": "Product Security Engineer is security-focused, outside target roles.",
         "failed_checks": [
           "is_target_role"
         ]
@@ -734,33 +476,46 @@
         "company": "Shavit Software",
         "title": "מפתח.ת CRM Dynamics",
         "url": "https://shavit-soft.co.il/jobs/%d7%9e%d7%a4%d7%aa%d7%97-%d7%aa-crm-dynamics/",
-        "location": "Tel Aviv, Israel",
-        "experience": "At least 5 years of CRM Dynamics development experience",
+        "location": "תל אביב, Israel",
+        "experience": "At least 5 years of experience in Microsoft Dynamics 365 CRM development",
         "text_snippet": "מפתח.ת CRM Dynamics - שביט סופטוור\nדלג לתוכן\n03-6485828\n[email protected]\nהירקון 5, בני ברק, קומה 33\nמפתח.ת CRM Dynamics\nתל אביב\nמלאה\nתיאור משרה\nהתפקיד כולל:\nפיתוח, תחזוקה והרחבה של פתרונות Microsoft Dynamics 365 CRM.\nתכנון ויישום פתרונות עסקיים וטכנולוגיים מורכבים, משלב האפיון ועד העלייה לייצור.\nפיתוח Plugins, Custom APIs, Web Services ופתרונות אינטגרציה.\nעבודה עם Power Apps, Power Automate ו-Dataverse.\nאחריות מלאה על איכות התוצר, לרבות בדיקות, תיעוד וליווי לאחר העלייה לייצור.\nביצוע Code Reviews, הטמעת Best Practices ושמירה על סטנדרטים מקצועיים גבוהים.\nחניכה, ליווי והעברת ידע למפתחים בצוות.\nע",
-        "reason": "CRM Dynamics developer role is typically enterprise configuration/consulting, outside core target development roles.",
+        "reason": "CRM Dynamics developer role is enterprise IT/implementation, not in target software development roles.",
         "failed_checks": [
           "is_target_role"
         ]
       },
       {
         "company": "Bluevine",
+        "title": "Database Reliability Engineer Lead",
+        "url": "https://job-boards.greenhouse.io/bluevineisrael/jobs/8221675003",
+        "location": "Tel Aviv-Yafo, Israel",
+        "experience": "8+ years of relevant hands-on engineering experience",
+        "text_snippet": "<div class=\"content-intro\"><p><strong>About Bluevine</strong></p>\n<p>Bluevine is the banking platform for small businesses that need to keep moving, redefining how entrepreneurs manage their money.&nbsp;</p>\n<p>We bring banking, payments, billing, and access to capital into one connected place, so business owners can move money, pay vendors, get paid, and fund what’s next without switching tools or losing time. Everything we build starts with a deep understanding of how small businesses actually run, and we keep their money secure along the way.</p>\n<p>More than 1 million small business owners",
+        "reason": "Database Reliability Engineer Lead requires 8+ years and lean towards DevOps/Infrastructure, plus experience exceeds max_yoe boundary.",
+        "failed_checks": [
+          "is_matching_yoe"
+        ]
+      },
+      {
+        "company": "Bluevine",
         "title": "Software Engineering Manager",
         "url": "https://job-boards.greenhouse.io/bluevineisrael/jobs/8043879003",
-        "location": "Tel Aviv-Yafo",
-        "experience": "7+ years of Python development experience with backend engineering",
+        "location": "Tel Aviv-Yafo, Israel",
+        "experience": "7+ years of Python development experience",
         "text_snippet": "<div class=\"content-intro\"><p><strong>About Bluevine</strong></p>\n<p>Bluevine is the banking platform for small businesses that need to keep moving, redefining how entrepreneurs manage their money.&nbsp;</p>\n<p>We bring banking, payments, billing, and access to capital into one connected place, so business owners can move money, pay vendors, get paid, and fund what’s next without switching tools or losing time. Everything we build starts with a deep understanding of how small businesses actually run, and we keep their money secure along the way.</p>\n<p>More than 1 million small business owners",
-        "reason": "Matches Software Engineering Manager, Tel Aviv-Yafo, 7+ years YOE.",
+        "reason": "Software Engineering Manager requires 7+ years Python and managerial experience, exceeding typical developer YOE or role criteria.",
         "failed_checks": [
-          "is_matching_location"
+          "is_target_role",
+          "is_matching_yoe"
         ]
       }
     ],
-    "conclusions": "ריצת הזחילה מציגה שיעור הצלחה סביר בגירוד אתרים (295 מתוך 358 חברות), אך סובלת מחסימות משמעותיות (כגון 22 שגיאות 403 ו-12 שגיאות 429) וכן מכישלונות בעיבוד אתרי SPA (כמו Amazon ו-Elbit) שבהם לא נמצאו קישורים למשרות. בנוסף, מנגנון הסינון המיקומי גרם לפסילות שגויות או חסימות רבות (128 משרות), בעוד שמסנן ה-AI אישר משרות שאינן עומדות לחלוטין בהגדרות התפקיד או דרישות הניסיון (כגון משרות QA או ERP).",
+    "conclusions": "ריצת הזחילה סובלת מכשלים משמעותיים בסינון ראשוני ובדיוק מודל ה-AI. ניכרת נפילה גבוהה בכשלונות סריקה (62 חברות נכשלו, מתוכן 22 שגיאות 403 ו-11 שגיאות 429), וכן אחוז ניכר של משרות שאושרה על ידי ה-AI למרות שאינן עומדות בתנאי הסף (תפקידים שאינם ברשימת ה-Target Roles, משרות סטודנטים למרות איסור מפורש, ומשרות בחו\"ל כמו ברוצלב).",
     "recommendations": [
-      "יש לשפר את הטיפול באתרים מבוססי SPA (כגון Amazon ו-Elbit) באמצעות מעבר לשימוש ב-Playwright עבור דומיינים אלו כדי למנוע את תקלת 'No job links found after rendering'.",
-      "מומלץ להוסיף מנגנון השהיה (Rate Limiting) והחלפת פרוקסי כדי להפחית את מספר שגיאות ה-403 וה-429 (כ-34 מקרים סה\"כ) המונעות גישה לחברות נוספות.",
-      "יש לעדכן ולדייק את ההנחיות למסנן ה-AI כדי למנוע הכללה של משרות בדיקות אוטומציה (Automation/QA) ומערכות מידע (כגון Priority ו-CRM) שנופלות תחת הגדרות 'Excluded Roles'.",
-      "מומלץ לבצע בדיקה מחודשת של חוקי סינון המיקום (Location Gate) כדי לצמצם את מספר הפסילות הגבוה (128 משרות) שנגרמות עקב זיהוי שגוי של מיקומי משרות בחו\"ל."
+      "יש לשפר את מנגנון ה-Location Gate כך שלא יאפשר למשרות הכוללות מיקומים מרוחקים כמו Wrocław או ארצות הברית לעבור את הסינון הראשוני, כפי שצפה במשרות 5 ודוגמאות הדחייה.",
+      "יש להדק את ההנחיות למודל ה-AI בנושא הימנעות מאישור משרות סטודנטים ותפקידי יישום/תמיכה (כגון Priority ו-CRM), אשר אושרו שגויות במדגם.",
+      "מומלץ לטפל בבעיות הגישה (HTTP 403 ו-429) המונעות סריקה מוצלחת ב-62 חברות, על ידי הוספת מנגנוני Rotated Proxies והשהיות (Rate Limiting).",
+      "יש לעדכן את פילטר ה-YoE כך שיסנן אוטומטית משרות הדורשות מעל 9 שנות ניסיון או משרות בכירות (Architect/Head), שנפלו לדוגמאות המאושרות בשגגה."
     ],
     "second_judge": [
       {
@@ -770,61 +525,61 @@
         "is_matching_yoe": true,
         "is_matching_location": true,
         "approved": true,
-        "reason": "Matches target role (AI/ML), Ramat Gan location in Israel, and appropriate YOE range."
+        "reason": "Matches target role (Frontend), requires 3+ years which falls into [3,9], and location is Israel."
       },
       {
         "job_index": 2,
         "is_single_specific_job": true,
-        "is_target_role": true,
+        "is_target_role": false,
         "is_matching_yoe": true,
         "is_matching_location": true,
-        "approved": true,
-        "reason": "Matches target role (Software Development), Jerusalem/Israel location, and 3 years YOE."
+        "approved": false,
+        "reason": "Role is ERP Priority programmer/implementer, which is not in target roles (matches operations/IT support)."
       },
       {
         "job_index": 3,
         "is_single_specific_job": true,
         "is_target_role": true,
-        "is_matching_yoe": true,
+        "is_matching_yoe": false,
         "is_matching_location": true,
-        "approved": true,
-        "reason": "Matches Backend role, Israel location, and 5 years YOE."
+        "approved": false,
+        "reason": "Student position, violating include_student_and_graduate=false and minimum yoe range."
       },
       {
         "job_index": 4,
         "is_single_specific_job": true,
         "is_target_role": true,
-        "is_matching_yoe": true,
+        "is_matching_yoe": false,
         "is_matching_location": true,
-        "approved": true,
-        "reason": "Matches Data/Backend requirements, Israel location, and 4 years YOE."
+        "approved": false,
+        "reason": "Head of Data & AI is a senior/executive role exceeding max_yoe=9."
       },
       {
         "job_index": 5,
         "is_single_specific_job": true,
         "is_target_role": true,
         "is_matching_yoe": true,
-        "is_matching_location": true,
-        "approved": true,
-        "reason": "Matches Software Development, Israel location, and 3 years YOE."
+        "is_matching_location": false,
+        "approved": false,
+        "reason": "Location includes Wrocław (Poland), violating the Israel location constraint."
       },
       {
         "job_index": 6,
         "is_single_specific_job": true,
-        "is_target_role": true,
+        "is_target_role": false,
         "is_matching_yoe": true,
         "is_matching_location": true,
-        "approved": true,
-        "reason": "Matches Fullstack role, Tel Aviv location, and 2-4 years YOE."
+        "approved": false,
+        "reason": "SAP ABAP developer role does not match target roles."
       },
       {
         "job_index": 7,
         "is_single_specific_job": true,
-        "is_target_role": true,
+        "is_target_role": false,
         "is_matching_yoe": true,
         "is_matching_location": true,
-        "approved": true,
-        "reason": "Matches Frontend/Mobile role, Tel Aviv location, and 6+ years YOE."
+        "approved": false,
+        "reason": "Product Security Researcher falls outside target roles (closer to DevOps/SecOps/Cyber security)."
       },
       {
         "job_index": 8,
@@ -833,25 +588,25 @@
         "is_matching_yoe": true,
         "is_matching_location": true,
         "approved": true,
-        "reason": "Matches Fullstack/WEB role, Israel location, and 3+ years YOE."
+        "reason": "System Integration Engineer with 3+ years experience in Jerusalem, Israel. Matches target roles (Software Development)."
       },
       {
         "job_index": 9,
-        "is_single_specific_job": true,
-        "is_target_role": false,
-        "is_matching_yoe": true,
-        "is_matching_location": true,
-        "approved": false,
-        "reason": "Role is Priority ERP implementation/support, which falls under excluded operations/support roles."
-      },
-      {
-        "job_index": 10,
         "is_single_specific_job": true,
         "is_target_role": true,
         "is_matching_yoe": true,
         "is_matching_location": true,
         "approved": true,
-        "reason": "Security engineering role matching target tech stack and Tel Aviv location with 3+ years YOE."
+        "reason": "Technical Product Manager - AI & Algorithms requiring 5+ years experience in Ramat Gan, Israel. Matches AI/ML or Software Development target roles."
+      },
+      {
+        "job_index": 10,
+        "is_single_specific_job": true,
+        "is_target_role": true,
+        "is_matching_yoe": false,
+        "is_matching_location": true,
+        "approved": false,
+        "reason": "Senior Software Architect exceeds max_yoe=9."
       },
       {
         "job_index": 11,
@@ -860,16 +615,16 @@
         "is_matching_yoe": true,
         "is_matching_location": true,
         "approved": true,
-        "reason": "Matches AI/Software Development role, Netanya location, and 8+ years YOE."
+        "reason": "Senior Software Engineer, AI requiring 5+ years experience in Israel. Matches target roles (AI/ML, Backend/Fullstack)."
       },
       {
         "job_index": 12,
         "is_single_specific_job": true,
-        "is_target_role": true,
-        "is_matching_yoe": true,
+        "is_target_role": false,
+        "is_matching_yoe": false,
         "is_matching_location": true,
-        "approved": true,
-        "reason": "Matches AI/Data Science leadership role, Tel Aviv location, and valid experience."
+        "approved": false,
+        "reason": "COBOL developer requires 7+ years in COBOL, but role type is legacy/enterprise not matching target roles."
       },
       {
         "job_index": 13,
@@ -878,7 +633,7 @@
         "is_matching_yoe": true,
         "is_matching_location": true,
         "approved": true,
-        "reason": "Matches AI/Data Science leadership role, Netanya location, and valid experience."
+        "reason": "Data Engineer requiring 3 years experience in Israel. Matches target roles."
       },
       {
         "job_index": 14,
@@ -887,403 +642,43 @@
         "is_matching_yoe": true,
         "is_matching_location": true,
         "approved": true,
-        "reason": "Matches Software Development (C++), Tel Aviv location, and 6+ years YOE."
+        "reason": "BI Developer requiring 3 years experience in Israel. Matches target roles (Software Development/Backend/Data)."
       },
       {
         "job_index": 15,
         "is_single_specific_job": true,
-        "is_target_role": true,
+        "is_target_role": false,
         "is_matching_yoe": true,
         "is_matching_location": true,
-        "approved": true,
-        "reason": "Matches Software Development, Israel location, and general junior/mid experience level."
+        "approved": false,
+        "reason": "Product Security Engineer is security-focused, outside target roles."
       },
       {
         "job_index": 16,
         "is_single_specific_job": true,
-        "is_target_role": true,
+        "is_target_role": false,
         "is_matching_yoe": true,
         "is_matching_location": true,
-        "approved": true,
-        "reason": "Matches Computer Vision / Algorithms, Ramat Gan location, and 3+ years YOE."
+        "approved": false,
+        "reason": "CRM Dynamics developer role is enterprise IT/implementation, not in target software development roles."
       },
       {
         "job_index": 17,
         "is_single_specific_job": true,
         "is_target_role": true,
-        "is_matching_yoe": true,
+        "is_matching_yoe": false,
         "is_matching_location": true,
-        "approved": true,
-        "reason": "Matches Algorithm student role, Jerusalem location."
+        "approved": false,
+        "reason": "Database Reliability Engineer Lead requires 8+ years and lean towards DevOps/Infrastructure, plus experience exceeds max_yoe boundary."
       },
       {
         "job_index": 18,
         "is_single_specific_job": true,
-        "is_target_role": true,
-        "is_matching_yoe": true,
-        "is_matching_location": true,
-        "approved": true,
-        "reason": "Matches Algorithms / AI team lead, Ramat Gan, 5+ years YOE."
-      },
-      {
-        "job_index": 19,
-        "is_single_specific_job": true,
-        "is_target_role": true,
-        "is_matching_yoe": true,
-        "is_matching_location": true,
-        "approved": true,
-        "reason": "Matches Algorithms / AI team lead, Jerusalem, 5+ years YOE."
-      },
-      {
-        "job_index": 20,
-        "is_single_specific_job": true,
-        "is_target_role": true,
-        "is_matching_yoe": true,
-        "is_matching_location": true,
-        "approved": true,
-        "reason": "Matches Deep Learning R&D Team Lead, Ramat Gan, 5+ years YOE."
-      },
-      {
-        "job_index": 21,
-        "is_single_specific_job": true,
-        "is_target_role": true,
-        "is_matching_yoe": true,
-        "is_matching_location": true,
-        "approved": true,
-        "reason": "Matches verification engineering role in AI hardware, Haifa, 4 years YOE."
-      },
-      {
-        "job_index": 22,
-        "is_single_specific_job": true,
-        "is_target_role": true,
-        "is_matching_yoe": true,
-        "is_matching_location": true,
-        "approved": true,
-        "reason": "Matches junior engineering role, Ramat Gan, 2+ years YOE."
-      },
-      {
-        "job_index": 23,
-        "is_single_specific_job": true,
-        "is_target_role": true,
-        "is_matching_yoe": true,
-        "is_matching_location": true,
-        "approved": true,
-        "reason": "Matches junior engineering role, Haifa, 2+ years YOE."
-      },
-      {
-        "job_index": 24,
-        "is_single_specific_job": true,
-        "is_target_role": true,
-        "is_matching_yoe": true,
-        "is_matching_location": true,
-        "approved": true,
-        "reason": "Matches Machine Learning / Algorithms, Jerusalem, 2+ years YOE."
-      },
-      {
-        "job_index": 25,
-        "is_single_specific_job": true,
-        "is_target_role": true,
-        "is_matching_yoe": true,
-        "is_matching_location": true,
-        "approved": true,
-        "reason": "Matches architecture/software role, Petah Tikva, 3+ years YOE."
-      },
-      {
-        "job_index": 26,
-        "is_single_specific_job": true,
-        "is_target_role": true,
-        "is_matching_yoe": true,
-        "is_matching_location": true,
-        "approved": true,
-        "reason": "Matches Information Systems Engineering with AI focus, Jerusalem, 5+ years YOE."
-      },
-      {
-        "job_index": 27,
-        "is_single_specific_job": true,
-        "is_target_role": true,
-        "is_matching_yoe": true,
-        "is_matching_location": true,
-        "approved": true,
-        "reason": "Matches Information Systems Engineering with AI focus, Tel-Aviv, 5+ years YOE."
-      },
-      {
-        "job_index": 28,
-        "is_single_specific_job": true,
         "is_target_role": false,
-        "is_matching_yoe": true,
+        "is_matching_yoe": false,
         "is_matching_location": true,
         "approved": false,
-        "reason": "Role is Automation Testing, which falls under excluded Manual QA / Testing roles."
-      },
-      {
-        "job_index": 29,
-        "is_single_specific_job": true,
-        "is_target_role": false,
-        "is_matching_yoe": true,
-        "is_matching_location": true,
-        "approved": false,
-        "reason": "Role is Automation Testing, which falls under excluded Manual QA / Testing roles."
-      },
-      {
-        "job_index": 30,
-        "is_single_specific_job": true,
-        "is_target_role": false,
-        "is_matching_yoe": true,
-        "is_matching_location": true,
-        "approved": false,
-        "reason": "Role is Automation Testing, which falls under excluded Manual QA / Testing roles."
-      },
-      {
-        "job_index": 31,
-        "is_single_specific_job": true,
-        "is_target_role": true,
-        "is_matching_yoe": true,
-        "is_matching_location": true,
-        "approved": true,
-        "reason": "Matches Backend Software Engineer, Kfar Saba, 8+ years YOE."
-      },
-      {
-        "job_index": 32,
-        "is_single_specific_job": true,
-        "is_target_role": true,
-        "is_matching_yoe": true,
-        "is_matching_location": true,
-        "approved": true,
-        "reason": "Matches CPU Architecture Researcher, Sharon/Israel, 3+ years YOE."
-      },
-      {
-        "job_index": 33,
-        "is_single_specific_job": true,
-        "is_target_role": true,
-        "is_matching_yoe": true,
-        "is_matching_location": true,
-        "approved": true,
-        "reason": "Matches Senior C++ Software Engineer, Israel, 5+ years YOE."
-      },
-      {
-        "job_index": 34,
-        "is_single_specific_job": true,
-        "is_target_role": true,
-        "is_matching_yoe": true,
-        "is_matching_location": true,
-        "approved": true,
-        "reason": "Matches Software Engineering, Yokneam, 2-7 years YOE."
-      },
-      {
-        "job_index": 35,
-        "is_single_specific_job": true,
-        "is_target_role": true,
-        "is_matching_yoe": true,
-        "is_matching_location": true,
-        "approved": true,
-        "reason": "Matches Software Architecture, Israel, 5+ years YOE."
-      },
-      {
-        "job_index": 36,
-        "is_single_specific_job": true,
-        "is_target_role": true,
-        "is_matching_yoe": true,
-        "is_matching_location": true,
-        "approved": true,
-        "reason": "Matches RF Engineering, Center, 3+ years YOE."
-      },
-      {
-        "job_index": 37,
-        "is_single_specific_job": true,
-        "is_target_role": true,
-        "is_matching_yoe": true,
-        "is_matching_location": true,
-        "approved": true,
-        "reason": "Matches AI Backend Engineer, Tel Aviv, 8+ years YOE."
-      },
-      {
-        "job_index": 38,
-        "is_single_specific_job": true,
-        "is_target_role": true,
-        "is_matching_yoe": true,
-        "is_matching_location": true,
-        "approved": true,
-        "reason": "Matches Senior Back End Engineer, Ramat Gan, 8+ years YOE."
-      },
-      {
-        "job_index": 39,
-        "is_single_specific_job": true,
-        "is_target_role": true,
-        "is_matching_yoe": true,
-        "is_matching_location": true,
-        "approved": true,
-        "reason": "Matches AI Consultant role, Ramat Gan, 2-4 years YOE."
-      },
-      {
-        "job_index": 40,
-        "is_single_specific_job": true,
-        "is_target_role": true,
-        "is_matching_yoe": true,
-        "is_matching_location": true,
-        "approved": true,
-        "reason": "Matches Data Scientist role, Jerusalem, 5 years YOE."
-      },
-      {
-        "job_index": 41,
-        "is_single_specific_job": true,
-        "is_target_role": true,
-        "is_matching_yoe": true,
-        "is_matching_location": true,
-        "approved": true,
-        "reason": "Matches Data Engineer role, Israel, 3 years YOE."
-      },
-      {
-        "job_index": 42,
-        "is_single_specific_job": true,
-        "is_target_role": true,
-        "is_matching_yoe": true,
-        "is_matching_location": true,
-        "approved": true,
-        "reason": "Matches Software Development Engineer, Israel, 5 years YOE."
-      },
-      {
-        "job_index": 43,
-        "is_single_specific_job": true,
-        "is_target_role": true,
-        "is_matching_yoe": true,
-        "is_matching_location": true,
-        "approved": true,
-        "reason": "Matches Java Development Team Lead, Sharon/Israel, 5 years YOE."
-      },
-      {
-        "job_index": 44,
-        "is_single_specific_job": true,
-        "is_target_role": true,
-        "is_matching_yoe": true,
-        "is_matching_location": true,
-        "approved": true,
-        "reason": "Matches Senior Full Stack Software Engineer, Israel, 2 years YOE."
-      },
-      {
-        "job_index": 45,
-        "is_single_specific_job": true,
-        "is_target_role": true,
-        "is_matching_yoe": true,
-        "is_matching_location": true,
-        "approved": true,
-        "reason": "Matches Senior Full Stack Developer, Israel, 4 years YOE."
-      },
-      {
-        "job_index": 46,
-        "is_single_specific_job": true,
-        "is_target_role": true,
-        "is_matching_yoe": true,
-        "is_matching_location": true,
-        "approved": true,
-        "reason": "Matches Full Stack Engineer, Israel, 4 years YOE."
-      },
-      {
-        "job_index": 47,
-        "is_single_specific_job": true,
-        "is_target_role": true,
-        "is_matching_yoe": true,
-        "is_matching_location": true,
-        "approved": true,
-        "reason": "Matches Lead Full Stack Engineer, Israel, 5 years YOE."
-      },
-      {
-        "job_index": 48,
-        "is_single_specific_job": true,
-        "is_target_role": true,
-        "is_matching_yoe": true,
-        "is_matching_location": true,
-        "approved": true,
-        "reason": "Matches Software Development Team Lead, Israel, 5 years YOE."
-      },
-      {
-        "job_index": 49,
-        "is_single_specific_job": true,
-        "is_target_role": true,
-        "is_matching_yoe": true,
-        "is_matching_location": true,
-        "approved": true,
-        "reason": "Matches AI Software Architect, Bnei Brak, 5-10 years YOE."
-      },
-      {
-        "job_index": 50,
-        "is_single_specific_job": true,
-        "is_target_role": false,
-        "is_matching_yoe": true,
-        "is_matching_location": true,
-        "approved": false,
-        "reason": "CRM Dynamics developer role is typically enterprise configuration/consulting, outside core target development roles."
-      },
-      {
-        "job_index": 51,
-        "is_single_specific_job": true,
-        "is_target_role": true,
-        "is_matching_yoe": true,
-        "is_matching_location": true,
-        "approved": true,
-        "reason": "Matches Android & Flutter mobile development, Tel Aviv, 5 years YOE."
-      },
-      {
-        "job_index": 52,
-        "is_single_specific_job": true,
-        "is_target_role": true,
-        "is_matching_yoe": true,
-        "is_matching_location": true,
-        "approved": true,
-        " ריאזון ": "Matches Infrastructure/Java Engineer, Tel Aviv, 4 years YOE."
-      },
-      {
-        "job_index": 53,
-        "is_single_specific_job": true,
-        "is_target_role": true,
-        "is_matching_yoe": true,
-        "is_matching_location": true,
-        "approved": true,
-        "reason": "Matches Big Data Analyst, Tel Aviv-Yafo, 4 years YOE."
-      },
-      {
-        "job_index": 54,
-        "is_single_specific_job": true,
-        "is_target_role": true,
-        "is_matching_yoe": true,
-        "is_matching_location": true,
-        "approved": true,
-        "reason": "Matches Lead Gen AI Data Scientist, Tel Aviv-Yafo, 8+ years YOE."
-      },
-      {
-        "job_index": 55,
-        "is_single_specific_job": true,
-        "is_target_role": true,
-        "is_matching_yoe": true,
-        "is_matching_location": "Israel",
-        "approved": true,
-        "reason": "Matches Software Engineering Manager, Tel Aviv-Yafo, 7+ years YOE."
-      },
-      {
-        "job_index": 56,
-        "is_single_specific_job": true,
-        "is_target_role": true,
-        "is_matching_yoe": true,
-        "is_matching_location": true,
-        "approved": true,
-        "reason": "Matches Research Engineer, Tel Aviv, valid YOE."
-      },
-      {
-        "job_index": 57,
-        "is_single_specific_job": true,
-        "is_target_role": true,
-        "is_matching_yoe": true,
-        "is_matching_location": true,
-        "approved": true,
-        "reason": "Matches Lead Software Engineer, Israel, 7+ years YOE."
-      },
-      {
-        "job_index": 58,
-        "is_single_specific_job": true,
-        "is_target_role": true,
-        "is_matching_yoe": true,
-        "is_matching_location": true,
-        "approved": true,
-        "reason": "Matches Security Researcher, Tel Aviv, 4+ years YOE."
+        "reason": "Software Engineering Manager requires 7+ years Python and managerial experience, exceeding typical developer YOE or role criteria."
       }
     ],
     "audit_status": "completed"
@@ -4478,6 +3873,690 @@
           "is_matching_location": true,
           "approved": true,
           "reason": "Matches Security Researcher, Tel Aviv, 4+ years YOE."
+        }
+      ],
+      "audit_status": "completed"
+    },
+    {
+      "timestamp": "2026-12-20T19:10:36.265891+00:00",
+      "status": "completed",
+      "companies": {
+        "total": 358,
+        "successful_scrapes": 296,
+        "failed_scrapes": 62,
+        "scrape_methods": {
+          "ats_api": 22,
+          "html": 272,
+          "playwright": 2,
+          "unknown": 0
+        },
+        "failure_breakdown": {
+          "403": 22,
+          "Network exception: ConnectionError": 5,
+          "SPA": 7,
+          "LinkedIn": 6,
+          "429": 11,
+          "Network exception: SSLError": 2,
+          "HTTP error 247": 1,
+          "HTTP error 400": 1,
+          "Timeout": 4,
+          "HTTP error 491": 1,
+          "HTTP error 500": 1,
+          "HTTP error 502": 1
+        },
+        "broken_404": []
+      },
+      "filtering": {
+        "candidate_links_found": 672,
+        "unseen_candidates": 376,
+        "skipped_short_description": 0,
+        "rejected_excessive_min_yoe": 10,
+        "rejected_location_gate": 124,
+        "rejected_closed_posting": 1,
+        "playwright_detail_fetch_cap_hits": 0
+      },
+      "location_rejected_sample": [
+        {
+          "company": "apollo",
+          "title": "Senior Application Security Engineer Senior Application Security Engineer • US - Remote Apply",
+          "page_location": "United States",
+          "url": "https://jobs.ashbyhq.com/apollo/2216f42c-6f3c-4944-93b5-cb2c463effbd"
+        },
+        {
+          "company": "apollo",
+          "title": "Staff Application Security Engineer Staff Application Security Engineer • US - Remote Apply",
+          "page_location": "United States",
+          "url": "https://jobs.ashbyhq.com/apollo/f3eca546-3b17-411b-938a-2690480e6246"
+        },
+        {
+          "company": "apollo",
+          "title": "Staff Engineer, Detection and Response Staff Engineer, Detection and Response • US - Remote Apply",
+          "page_location": "United States",
+          "url": "https://jobs.ashbyhq.com/apollo/56e5f46c-83e4-423c-82fe-e4a57405c0d3"
+        },
+        {
+          "company": "apollo",
+          "title": "Staff Data Scientist, Fraud Staff Data Scientist, Fraud  • US - Remote Apply",
+          "page_location": "United States",
+          "url": "https://jobs.ashbyhq.com/apollo/f70d3dbf-9267-491a-99d7-291fea625ca1"
+        },
+        {
+          "company": "apollo",
+          "title": "Partner Manager, AI Ecosystems Partner Manager, AI Ecosystems • US - Remote Apply",
+          "page_location": "United States",
+          "url": "https://jobs.ashbyhq.com/apollo/f7ed7508-a6bb-41e5-ab5a-89b72e779adc"
+        }
+      ],
+      "yoe_rejected_sample": [
+        {
+          "company": "Dialog",
+          "title": "AUTOMATION TEAM LEADER",
+          "matched_phrase": "10+ שנים",
+          "url": "https://www.dialog.co.il/high-tech/jobs/qa/automation-team-leader"
+        },
+        {
+          "company": "Mobileye",
+          "title": "Algorithm Group Manager - Close Range 3D Perception",
+          "matched_phrase": "10+ years of experience",
+          "url": "https://jobs.eu.lever.co/mobileye/0b514132-2134-473a-bc28-9a7d55ebf0e7"
+        },
+        {
+          "company": "Mobileye",
+          "title": "Senior Network System Architect",
+          "matched_phrase": "10+ years of experience",
+          "url": "https://jobs.eu.lever.co/mobileye/76620f20-417e-4849-9d6f-51a7876695e3"
+        },
+        {
+          "company": "Mobileye",
+          "title": "Senior Network System Architect",
+          "matched_phrase": "10+ years of experience",
+          "url": "https://jobs.eu.lever.co/mobileye/d98280e7-0daa-48fa-b1ce-5d4dbc547d83"
+        },
+        {
+          "company": "Mobileye",
+          "title": "Senior Network System Architect",
+          "matched_phrase": "10+ years of experience",
+          "url": "https://jobs.eu.lever.co/mobileye/e5d147ca-0420-4483-94ad-63e2ea8265bd"
+        }
+      ],
+      "spa_failures_sample": [
+        {
+          "company": "Amazon",
+          "url": "https://www.amazon.jobs/en/search?base_query=&loc_query=Israel&country=ISR",
+          "reason": "No job links found after rendering"
+        },
+        {
+          "company": "Elbit Systems Ltd",
+          "url": "https://elbitsystemscareer.com/jobs/",
+          "reason": "No job links found after rendering"
+        },
+        {
+          "company": "Haat",
+          "url": "https://careers.haat.delivery/open-positions",
+          "reason": "No job links found after rendering"
+        },
+        {
+          "company": "Gavish",
+          "url": "https://gavish.com/careers/",
+          "reason": "No job links found after rendering"
+        },
+        {
+          "company": "Ness",
+          "url": "https://www.ness-tech.co.il/careers/",
+          "reason": "No job links found after rendering"
+        }
+      ],
+      "ai": {
+        "batches_sent": 31,
+        "http_429_count": 0,
+        "circuit_breaker_triggered": false,
+        "approved_jobs": [
+          {
+            "company": "commit",
+            "title": "Front End Developer READ MORE",
+            "url": "https://www.comm-it.com/jobs/front-end-developer",
+            "location": "Israel",
+            "experience": "3+ years",
+            "text_snippet": "CommIT\nFront\nFront End Developer\nJob Description\nComm-IT is looking for a Front end Developer!\nThis is a great opportunity to join our great team, work with multiple cutting-edge technologies and domains. You will contribute directly to our commando team that working with both start-ups and enterprises to fulfill their vision.\nYou will work in an agile and dynamic environment, with top-notch professionals and become an integral part of our full-stack team.\nJob Requirements:\n3+ years of development in React - Must\n3+ years of development in Angular- Must\n1+ years of hands-on experience in node."
+          },
+          {
+            "company": "co-impact",
+            "title": "מתכנת/ת ומיישם/מת Priority – קבוצת עפיפי",
+            "url": "https://co-impact.org.il/jobs/5728-2/",
+            "location": "Israel",
+            "experience": "ניסיון בפיתוח פריוריטי לפחות 3",
+            "text_snippet": "מתכנת/ת ומיישם/מת Priority - קבוצת עפיפי - קו אימפקט\nדלג לתוכן\nFacebook-f\nInstagram\nYoutube\nLinkedin\nEnglish\nالعربية\nטל: 04-8888974\nדוא\"ל: info@co-impact.org.il\nמתכנת/ת ומיישם/מת Priority – קבוצת עפיפי\n#5728\nתיאור תפקיד:\nהתפקיד כולל יישום והטמעת מערכות\nERP Priority\nוביצוע התאמות למודולים של כספים, יצור, רכש, לוגיסטיקה, שיווק ומכירה תוך הבנת צרכי הארגון ושיפור תהליכים.\nתחומי אחריות ופעילות:\nיישום והטמעת תהליכים במערכת\npriority\nתמיכה במשתמשים וטיפול בתקלות\nעבודה מול מחלקת שונות (תפעול, רכש, כספים)\nליווי והדרכת משתמשים\nשיפור וייעול תהליכים במערכת\nדרישות התפקיד:\nתואר ראשון במערכות מידע/הנדסת תעשיה"
+          },
+          {
+            "company": "Earnix",
+            "title": "Automation Engineer - Student Position Ramat Gan, Israel",
+            "url": "https://earnix.com/career/fd.573/automation-engineer-student-position/",
+            "location": "Ramat Gan",
+            "experience": "Student position in Automation Engineering",
+            "text_snippet": "Automation Engineer - Student Position | Earnix\nSearch\nSearch\nEarnix\nToggle Navigation\nWhy Earnix?\nToggle Navigation\nWhat We Enable\nInnovative Operations\nPricing and Rating Excellence\nDynamic Decisioning\nCustomer Engagement\nIntelligent IT\nHow We Do It\nOur Technology\nAIOS\nOur Analytics\nApproach & Impact\nResearch & Innovation\nTrust Center\nFeatured Post\nTurn Every Insurance Customer Interaction into Smarter Decisions\nProducts\nToggle Navigation\nProducts\nEnterprise Rating Engine\nPricing\nUnderwriting\nCustomer Engagement\nFeatured Capabilities\nEarnix Copilot\nFiling Accelerator\nEarnix Price-It for Guid"
+          },
+          {
+            "company": "Earnix",
+            "title": "Head of Data & AI Ramat Gan, Israel",
+            "url": "https://earnix.com/career/21.77d/head-of-data-and-ai/",
+            "location": "Ramat Gan",
+            "experience": "Senior engineer / Head of Data & AI",
+            "text_snippet": "Head of Data & AI | Earnix\nSearch\nSearch\nEarnix\nToggle Navigation\nWhy Earnix?\nToggle Navigation\nWhat We Enable\nInnovative Operations\nPricing and Rating Excellence\nDynamic Decisioning\nCustomer Engagement\nIntelligent IT\nHow We Do It\nOur Technology\nAIOS\nOur Analytics\nApproach & Impact\nResearch & Innovation\nTrust Center\nFeatured Post\nTurn Every Insurance Customer Interaction into Smarter Decisions\nProducts\nToggle Navigation\nProducts\nEnterprise Rating Engine\nPricing\nUnderwriting\nCustomer Engagement\nFeatured Capabilities\nEarnix Copilot\nFiling Accelerator\nEarnix Price-It for Guidewire Accelerator\nEle"
+          },
+          {
+            "company": "Fetcherr",
+            "title": "Data Science Team Lead Data Wrocław Full-time Apply Now",
+            "url": "https://www.fetcherr.io/careers/position-1f_a5e-a2_605",
+            "location": "Tel Aviv / Netanya / Wrocław",
+            "experience": "3+ years of management experience, 4+ years in data science",
+            "text_snippet": "Data Science Team Lead - Wrocław | Fetcherr\nData\nWrocław\nFull-time\nData Science Team Lead\nAbout The Position\nFetcherr builds responsible AI that transforms market complexity into measurable profit growth. At the core of the company is the Market Model - a proprietary AI-powered model delivering accurate, granular demand predictions with 96% forecast accuracy and real-time decision intelligence for commercial teams. Built on a glass-box architecture, it uses market data - not personal data - with full transparency into logic and outcomes. First deployed in global aviation, the technology is ind"
+          },
+          {
+            "company": "Extreme",
+            "title": "Development 5 ימים בשבוע תוכניתן/ת SAP תל אביב Developer לפרטים ←",
+            "url": "https://www.extreme.co.il/jobs/תוכניתן-ת-sap-23156",
+            "location": "לוד / תל אביב (Lod / Tel Aviv)",
+            "experience": "At least 4 years",
+            "text_snippet": "דרוש/ה תוכניתן/ת SAP מנוסה – ABAP\n\nמיקום: לוד, במודל היברידי\n\nלחברה מובילה דרוש/ה תוכניתן/ת SAP מנוסה להצטרפות לצוות מקצועי בתחום מערכות ארגוניות ושוק ההון.\n\nמה התפקיד כולל?\n\nפיתוח ותחזוקה ב־ABAP – קלאסי ו־OO\n\nעבודה בסביבת SAP S/4HANA\n\nפיתוח ואינטגרציה מול מודולי SAP כגון HR, MM, SRM ו־FI\n\nפיתוח UI5, OData ו־Gateway\n\nעבודה עם SAP Portal ומסכי Web\n\nפיתוח באמצעות BAdI, User Exit ו־Enhancements\n\nפיתוח CDS Views\n\nעבודה עם קבצים וטפסים אינטראקטיביים\n\nעבודה עם Eclipse ו־VS Code\n\nשימוש בכלי AI לייעול תהליכי הפיתוח\n\nדרישות חובה\n\nלפחות 4 שנות ניסיון כתוכניתן/ת SAP\n\nניסיון משמעותי ב־ABAP\n\nניסיון ב־ABAP "
+          },
+          {
+            "company": "Island",
+            "title": "Senior Product Security Researcher Tel Aviv",
+            "url": "https://www.island.io/positions/position-8e_468",
+            "location": "Tel Aviv",
+            "experience": "Several years of hands-on experience in application security research",
+            "text_snippet": "Island\nBack\nAll Positions\nSenior Product Security Researcher\nTel Aviv\nFull-time\nIsland\nis shaping the future of work - creating an enterprise workspace for both knowledge workers and agents - where access, security, and AI-powered productivity are built in. Our enterprise agentic control plane boosts productivity across devices, browsers, applications, networks, and data while protecting sensitive information, simplifying access, and helping enterprises scale AI safely.\nBehind all of that is a team of people who care deeply about their craft and want to do the biggest and best work of their ca"
+          },
+          {
+            "company": "Mobileye",
+            "title": "System Integration Engineer - Temporary Position",
+            "url": "https://jobs.eu.lever.co/mobileye/a1fbc8e5-2ec7-4a30-b699-dc940e22e259",
+            "location": "Jerusalem, Israel",
+            "experience": "3+ years of experience",
+            "text_snippet": "The Data Collection (DC) group provides data for all Mobileye technologies. The group manages a global fleet of experimental vehicles equipped with Mobileye sensors, from single-camera systems to advanced surround systems, as well as ground-truth systems such as LiDAR, radar, and INS. \nWith teams in Israel, the US, and Europe, the DC group supports research and development by delivering diverse, high-quality datasets. \nYou will join the Data Collection Engineers team, a versatile and dynamic team responsible for managing the vehicle's experimental systems, analyzing collected data, and deliver"
+          },
+          {
+            "company": "Mobileye",
+            "title": "Technical Product Manager - AI & Algorithms",
+            "url": "https://jobs.eu.lever.co/mobileye/476f6623-79ac-4aa5-9e63-a49375e16df6",
+            "location": "Ramat Gan, Israel",
+            "experience": "5+ years of hands-on experience",
+            "text_snippet": "Mobileye's Algorithms Division is looking for a highly technical professional with a strong background in Data Science, Machine Learning, or Algorithm Development, who is looking to expand their impact beyond hands-on development into a broader, product-oriented role.\nWe're looking for someone who combines deep technical expertise with a product mindset, enjoys solving complex problems, and has already demonstrated the ability to lead initiatives, connect needs across teams, and influence technical decisions.\nIn this role, you'll work closely with algorithm researchers, data scientists, and en"
+          },
+          {
+            "company": "Navina",
+            "title": "Senior Software Architect R&D Senior Full-time",
+            "url": "https://www.navina.ai/positions/position-b5_959",
+            "location": "Israel (Hebrew mentioned in requirements)",
+            "experience": "Senior Software Architect",
+            "text_snippet": "Navina Careers | Senior Software Architect\n2025 MSSP results are out. Get a free benchmark report built from your ACO’s own CMS data.\nGet my report\nnotification bar button\nGet a demo\nBack to Positions\nSenior Software Architect\nDepartment:\nLocation:\nEmployment Type:\nFull-time\nExperience Level:\nSenior\nWorkplace Type:\nDescription\nNavina is a fast-growing digital health SaaS company that’s on a mission to transform the way physicians interact with patient data. Thousands of clinicians across the United States already use Navina’s AI-powered solution that transforms complex and fragmented patient d"
+          },
+          {
+            "company": "Navina",
+            "title": "Senior Software Engineer, AI R&D",
+            "url": "https://www.navina.ai/positions/position-89_572",
+            "location": "Israel",
+            "experience": "5+ years of full-stack software engineering",
+            "text_snippet": "Navina Careers | Senior Software Engineer, AI\n2025 MSSP results are out. Get a free benchmark report built from your ACO’s own CMS data.\nGet my report\nnotification bar button\nGet a demo\nBack to Positions\nSenior Software Engineer, AI\nDepartment:\nLocation:\nEmployment Type:\nExperience Level:\nWorkplace Type:\nDescription\nNavina is a fast-growing digital health SaaS company on a mission to transform the way physicians interact with patient data. Thousands of clinicians across the United States already use Navina's AI-powered solution, which turns complex, fragmented patient data into concise \"patien"
+          },
+          {
+            "company": "Logica-it",
+            "title": "מפתח/ת COBOL",
+            "url": "https://logica-it.com/jobs/22148309/",
+            "location": "Ramat Gan",
+            "experience": "At least 7 years of COBOL development experience",
+            "text_snippet": "דרוש/ה מפתח/ת קובול\nלחטיבה הטכנולוגית בארגון פיננסי מוביל דרוש/ה מפתח/ת COBOL מנוסה לאגף מערכות ליבה, חיים ובריאות. התפקיד כולל פיתוח ותחזוקת מערכות ליבה, פתרון תקלות והובלת משימות מקצה לקצה.\nמשרה מלאה במתכונת היברידית ברמת גן, הכוללת יום עבודה מהבית.\nמה בתפקיד?\nפיתוח קוד COBOL ברמה גבוהה\nמיפוי תהליכים ברמת המודול העסקי\nעבודה עם קוד קיים ופתרון באגים\nתיעוד ממשקים מרכזיים\nהשתלבות בפיתוח המוצר והובלת משימות מקצה לקצה\nעבודה עצמאית ובשיתוף צוותים מקצועיים\nדרישות חובה\nלפחות 7 שנות ניסיון בפיתוח COBOL\nניסיון בעבודה עם תשתית AS/400\nניסיון באפיון טכני\nשליטה ב-SQL\nיכולת עבודה עצמאית בסביבה ממוחשבת\nיכול"
+          },
+          {
+            "company": "opisoft",
+            "title": "××¨××× ×¨×¤××× ××××× ×××××¨ ×××¨×× ×××××¡ Data Engineer",
+            "url": "https://opisoft.com/career/%d7%90%d7%a8%d7%92%d7%95%d7%9f-%d7%a8%d7%a4%d7%95%d7%90%d7%99-%d7%9e%d7%95%d7%91%d7%99%d7%9c-%d7%91%d7%90%d7%96%d7%95%d7%a8-%d7%94%d7%9e%d7%a8%d7%9b%d7%96-%d7%9e%d7%92%d7%99%d7%99%d7%a1-data-engineer/",
+            "location": "Israel",
+            "experience": "3 years experience required",
+            "text_snippet": "עבודה עם פלטפורמות Data & AI מתקדמות, הובלה מקצה לקצה של יישום Databricks, פיתוח תשתיות Data Pipelines לסביבת Production, בניית Frameworks ותשתיות reusable עבור צוותי Data ו-Analytics, הגדרת Best Practices ו-Design Patterns, אחריות על תהליכי CI/CD, DevOps  ועבודה בסביבת ענן ועוד.\n3 שנות ניסיון עם Databricks ו-Apache Spark\nניסיון Hands-on בפיתוח תשתיות Data לצד הובלה טכנולוגית\nניסיון  עם Apache Spark כולל Performance Tuning ועבודה בסביבות Production\nניסיון בעבודה עם סביבות ענן Azure / AWS ותהליכי CI/CD\nתואר ראשון/קורס BI רלוונטי בתחום"
+          },
+          {
+            "company": "opisoft",
+            "title": "BI Developer",
+            "url": "https://opisoft.com/career/bi-developer/",
+            "location": "Israel",
+            "experience": "3 years experience required",
+            "text_snippet": "חברת תוכנה במרכז הארץ מגייסת תוכניתן BI\nהתפקיד כולל: עבודה עם לקוחות עסקיים, מנתחי מערכות ומנהלי פרויקטים לצורך פיתוח פתרונות BI מקצה לקצה: אפיון דרישות, פיתוח תהליכי ETL, בניית מודלים ל-DWH, פיתוח דשבורדים והטמעת הפתרונות בסביבת הייצור, הבנה עסקית עמוקה, פתרון בעיות, הובלת תהליכים מקצועיים בעולם הדאטה ועוד.\n– 3 שנות ניסיון בפיתוח פתרונות BI מקצה לקצה\n– ניסיון באפיון מול לקוחות ופיתוח תהליכי ETL\n– שליטה ב-SSIS וניסיון עם פיתוח דשבורדים Power BI\n– הבנה עמוקה של שכבות נתונים, DWH וראייה מערכתית"
+          },
+          {
+            "company": "Silverfort",
+            "title": "Product Security Engineer",
+            "url": "https://www.silverfort.com/careers/co/tel-aviv-israel/43.471/product-security-engineer/all/",
+            "location": "Tel Aviv",
+            "experience": "5+ years of hands-on experience required",
+            "text_snippet": "Careers and Open Job Opportunities | Silverfort\nSkip to content\nUnder 12 minutes to full domain compromise. See what 200+ AI attack runs revealed.\nRead the report\nSilverfort Portal\nGet a demo\n← All Jobs\nProduct Security Engineer\nTel Aviv, Israel\nAbout The Position\nSilverfort is on a mission to bring identity security everywhere – to every human, machine, and AI agent, both on-premises and in the cloud.\nOur unique technology secures identities and access at runtime, in ways that weren’t possible before. With the broadest identity security platform in the market, trusted by more than 1,000 custo"
+          },
+          {
+            "company": "Shavit Software",
+            "title": "מפתח.ת CRM Dynamics",
+            "url": "https://shavit-soft.co.il/jobs/%d7%9e%d7%a4%d7%aa%d7%97-%d7%aa-crm-dynamics/",
+            "location": "תל אביב, Israel",
+            "experience": "At least 5 years of experience in Microsoft Dynamics 365 CRM development",
+            "text_snippet": "מפתח.ת CRM Dynamics - שביט סופטוור\nדלג לתוכן\n03-6485828\n[email protected]\nהירקון 5, בני ברק, קומה 33\nמפתח.ת CRM Dynamics\nתל אביב\nמלאה\nתיאור משרה\nהתפקיד כולל:\nפיתוח, תחזוקה והרחבה של פתרונות Microsoft Dynamics 365 CRM.\nתכנון ויישום פתרונות עסקיים וטכנולוגיים מורכבים, משלב האפיון ועד העלייה לייצור.\nפיתוח Plugins, Custom APIs, Web Services ופתרונות אינטגרציה.\nעבודה עם Power Apps, Power Automate ו-Dataverse.\nאחריות מלאה על איכות התוצר, לרבות בדיקות, תיעוד וליווי לאחר העלייה לייצור.\nביצוע Code Reviews, הטמעת Best Practices ושמירה על סטנדרטים מקצועיים גבוהים.\nחניכה, ליווי והעברת ידע למפתחים בצוות.\nע"
+          },
+          {
+            "company": "Bluevine",
+            "title": "Database Reliability Engineer Lead",
+            "url": "https://job-boards.greenhouse.io/bluevineisrael/jobs/8221675003",
+            "location": "Tel Aviv-Yafo, Israel",
+            "experience": "8+ years of relevant hands-on engineering experience",
+            "text_snippet": "<div class=\"content-intro\"><p><strong>About Bluevine</strong></p>\n<p>Bluevine is the banking platform for small businesses that need to keep moving, redefining how entrepreneurs manage their money.&nbsp;</p>\n<p>We bring banking, payments, billing, and access to capital into one connected place, so business owners can move money, pay vendors, get paid, and fund what’s next without switching tools or losing time. Everything we build starts with a deep understanding of how small businesses actually run, and we keep their money secure along the way.</p>\n<p>More than 1 million small business owners"
+          },
+          {
+            "company": "Bluevine",
+            "title": "Software Engineering Manager",
+            "url": "https://job-boards.greenhouse.io/bluevineisrael/jobs/8043879003",
+            "location": "Tel Aviv-Yafo, Israel",
+            "experience": "7+ years of Python development experience",
+            "text_snippet": "<div class=\"content-intro\"><p><strong>About Bluevine</strong></p>\n<p>Bluevine is the banking platform for small businesses that need to keep moving, redefining how entrepreneurs manage their money.&nbsp;</p>\n<p>We bring banking, payments, billing, and access to capital into one connected place, so business owners can move money, pay vendors, get paid, and fund what’s next without switching tools or losing time. Everything we build starts with a deep understanding of how small businesses actually run, and we keep their money secure along the way.</p>\n<p>More than 1 million small business owners"
+          }
+        ],
+        "rejected_sample": [
+          {
+            "company": "apollo",
+            "title": "Senior Application Security Engineer Senior Application Security Engineer • US - Remote Apply",
+            "url": "https://jobs.ashbyhq.com/apollo/2216f42c-6f3c-4944-93b5-cb2c463effbd",
+            "location": "United States",
+            "rejection_stage": "location_gate",
+            "reason": "Explicit non-Israel location: United States"
+          },
+          {
+            "company": "apollo",
+            "title": "Staff Application Security Engineer Staff Application Security Engineer • US - Remote Apply",
+            "url": "https://jobs.ashbyhq.com/apollo/f3eca546-3b17-411b-938a-2690480e6246",
+            "location": "United States",
+            "rejection_stage": "location_gate",
+            "reason": "Explicit non-Israel location: United States"
+          },
+          {
+            "company": "apollo",
+            "title": "Staff Engineer, Detection and Response Staff Engineer, Detection and Response • US - Remote Apply",
+            "url": "https://jobs.ashbyhq.com/apollo/56e5f46c-83e4-423c-82fe-e4a57405c0d3",
+            "location": "United States",
+            "rejection_stage": "location_gate",
+            "reason": "Explicit non-Israel location: United States"
+          },
+          {
+            "company": "apollo",
+            "title": "Staff Data Scientist, Fraud Staff Data Scientist, Fraud  • US - Remote Apply",
+            "url": "https://jobs.ashbyhq.com/apollo/f70d3dbf-9267-491a-99d7-291fea625ca1",
+            "location": "United States",
+            "rejection_stage": "location_gate",
+            "reason": "Explicit non-Israel location: United States"
+          },
+          {
+            "company": "apollo",
+            "title": "Partner Manager, AI Ecosystems Partner Manager, AI Ecosystems • US - Remote Apply",
+            "url": "https://jobs.ashbyhq.com/apollo/f7ed7508-a6bb-41e5-ab5a-89b72e779adc",
+            "location": "United States",
+            "rejection_stage": "location_gate",
+            "reason": "Explicit non-Israel location: United States"
+          },
+          {
+            "company": "AllCloud",
+            "title": "AWS Connect Engineer (VoIP) Other  ·  Full-time  ·  Intermediate",
+            "url": "https://allcloud.io/careers/co/romania/C3.57F/aws-connect-engineer-voip/all",
+            "location": "București, RO",
+            "rejection_stage": "location_gate",
+            "reason": "Explicit non-Israel location: București, RO"
+          },
+          {
+            "company": "AllCloud",
+            "title": "BI Developer IT/IS  ·  Full-time  ·  Intermediate",
+            "url": "https://allcloud.io/careers/co/romania/ED.57D/bi-developer/all",
+            "location": "Romania",
+            "rejection_stage": "location_gate",
+            "reason": "Explicit non-Israel location: Romania"
+          },
+          {
+            "company": "AllCloud",
+            "title": "CloudOps Engineer Other  ·  Full-time  ·  Intermediate",
+            "url": "https://allcloud.io/careers/co/romania/0A.57B/cloudops-engineer/all",
+            "location": "București, RO",
+            "rejection_stage": "location_gate",
+            "reason": "Explicit non-Israel location: București, RO"
+          },
+          {
+            "company": "AllCloud",
+            "title": "Data Engineer (Hebrew Speaker) Professional Services  ·  Full-time",
+            "url": "https://allcloud.io/careers/co/romania/EC.379/data-engineer-hebrew-speaker/all",
+            "location": "București, RO",
+            "rejection_stage": "location_gate",
+            "reason": "Explicit non-Israel location: București, RO"
+          },
+          {
+            "company": "AllCloud",
+            "title": "Forward Deployed Engineer Professional Services  ·  Full-time  ·  Intermediate",
+            "url": "https://allcloud.io/careers/co/romania/ED.57F/forward-deployed-engineer/all",
+            "location": "Romania",
+            "rejection_stage": "location_gate",
+            "reason": "Explicit non-Israel location: Romania"
+          }
+        ],
+        "final_approved_count": 6
+      },
+      "demoted_false_positives": [
+        {
+          "company": "co-impact",
+          "title": "מתכנת/ת ומיישם/מת Priority – קבוצת עפיפי",
+          "url": "https://co-impact.org.il/jobs/5728-2/",
+          "location": "Israel",
+          "experience": "ניסיון בפיתוח פריוריטי לפחות 3",
+          "text_snippet": "מתכנת/ת ומיישם/מת Priority - קבוצת עפיפי - קו אימפקט\nדלג לתוכן\nFacebook-f\nInstagram\nYoutube\nLinkedin\nEnglish\nالعربية\nטל: 04-8888974\nדוא\"ל: info@co-impact.org.il\nמתכנת/ת ומיישם/מת Priority – קבוצת עפיפי\n#5728\nתיאור תפקיד:\nהתפקיד כולל יישום והטמעת מערכות\nERP Priority\nוביצוע התאמות למודולים של כספים, יצור, רכש, לוגיסטיקה, שיווק ומכירה תוך הבנת צרכי הארגון ושיפור תהליכים.\nתחומי אחריות ופעילות:\nיישום והטמעת תהליכים במערכת\npriority\nתמיכה במשתמשים וטיפול בתקלות\nעבודה מול מחלקת שונות (תפעול, רכש, כספים)\nליווי והדרכת משתמשים\nשיפור וייעול תהליכים במערכת\nדרישות התפקיד:\nתואר ראשון במערכות מידע/הנדסת תעשיה",
+          "reason": "Role is ERP Priority programmer/implementer, which is not in target roles (matches operations/IT support).",
+          "failed_checks": [
+            "is_target_role"
+          ]
+        },
+        {
+          "company": "Earnix",
+          "title": "Automation Engineer - Student Position Ramat Gan, Israel",
+          "url": "https://earnix.com/career/fd.573/automation-engineer-student-position/",
+          "location": "Ramat Gan",
+          "experience": "Student position in Automation Engineering",
+          "text_snippet": "Automation Engineer - Student Position | Earnix\nSearch\nSearch\nEarnix\nToggle Navigation\nWhy Earnix?\nToggle Navigation\nWhat We Enable\nInnovative Operations\nPricing and Rating Excellence\nDynamic Decisioning\nCustomer Engagement\nIntelligent IT\nHow We Do It\nOur Technology\nAIOS\nOur Analytics\nApproach & Impact\nResearch & Innovation\nTrust Center\nFeatured Post\nTurn Every Insurance Customer Interaction into Smarter Decisions\nProducts\nToggle Navigation\nProducts\nEnterprise Rating Engine\nPricing\nUnderwriting\nCustomer Engagement\nFeatured Capabilities\nEarnix Copilot\nFiling Accelerator\nEarnix Price-It for Guid",
+          "reason": "Student position, violating include_student_and_graduate=false and minimum yoe range.",
+          "failed_checks": [
+            "is_matching_yoe"
+          ]
+        },
+        {
+          "company": "Earnix",
+          "title": "Head of Data & AI Ramat Gan, Israel",
+          "url": "https://earnix.com/career/21.77d/head-of-data-and-ai/",
+          "location": "Ramat Gan",
+          "experience": "Senior engineer / Head of Data & AI",
+          "text_snippet": "Head of Data & AI | Earnix\nSearch\nSearch\nEarnix\nToggle Navigation\nWhy Earnix?\nToggle Navigation\nWhat We Enable\nInnovative Operations\nPricing and Rating Excellence\nDynamic Decisioning\nCustomer Engagement\nIntelligent IT\nHow We Do It\nOur Technology\nAIOS\nOur Analytics\nApproach & Impact\nResearch & Innovation\nTrust Center\nFeatured Post\nTurn Every Insurance Customer Interaction into Smarter Decisions\nProducts\nToggle Navigation\nProducts\nEnterprise Rating Engine\nPricing\nUnderwriting\nCustomer Engagement\nFeatured Capabilities\nEarnix Copilot\nFiling Accelerator\nEarnix Price-It for Guidewire Accelerator\nEle",
+          "reason": "Head of Data & AI is a senior/executive role exceeding max_yoe=9.",
+          "failed_checks": [
+            "is_matching_yoe"
+          ]
+        },
+        {
+          "company": "Fetcherr",
+          "title": "Data Science Team Lead Data Wrocław Full-time Apply Now",
+          "url": "https://www.fetcherr.io/careers/position-1f_a5e-a2_605",
+          "location": "Tel Aviv / Netanya / Wrocław",
+          "experience": "3+ years of management experience, 4+ years in data science",
+          "text_snippet": "Data Science Team Lead - Wrocław | Fetcherr\nData\nWrocław\nFull-time\nData Science Team Lead\nAbout The Position\nFetcherr builds responsible AI that transforms market complexity into measurable profit growth. At the core of the company is the Market Model - a proprietary AI-powered model delivering accurate, granular demand predictions with 96% forecast accuracy and real-time decision intelligence for commercial teams. Built on a glass-box architecture, it uses market data - not personal data - with full transparency into logic and outcomes. First deployed in global aviation, the technology is ind",
+          "reason": "Location includes Wrocław (Poland), violating the Israel location constraint.",
+          "failed_checks": [
+            "is_matching_location"
+          ]
+        },
+        {
+          "company": "Extreme",
+          "title": "Development 5 ימים בשבוע תוכניתן/ת SAP תל אביב Developer לפרטים ←",
+          "url": "https://www.extreme.co.il/jobs/תוכניתן-ת-sap-23156",
+          "location": "לוד / תל אביב (Lod / Tel Aviv)",
+          "experience": "At least 4 years",
+          "text_snippet": "דרוש/ה תוכניתן/ת SAP מנוסה – ABAP\n\nמיקום: לוד, במודל היברידי\n\nלחברה מובילה דרוש/ה תוכניתן/ת SAP מנוסה להצטרפות לצוות מקצועי בתחום מערכות ארגוניות ושוק ההון.\n\nמה התפקיד כולל?\n\nפיתוח ותחזוקה ב־ABAP – קלאסי ו־OO\n\nעבודה בסביבת SAP S/4HANA\n\nפיתוח ואינטגרציה מול מודולי SAP כגון HR, MM, SRM ו־FI\n\nפיתוח UI5, OData ו־Gateway\n\nעבודה עם SAP Portal ומסכי Web\n\nפיתוח באמצעות BAdI, User Exit ו־Enhancements\n\nפיתוח CDS Views\n\nעבודה עם קבצים וטפסים אינטראקטיביים\n\nעבודה עם Eclipse ו־VS Code\n\nשימוש בכלי AI לייעול תהליכי הפיתוח\n\nדרישות חובה\n\nלפחות 4 שנות ניסיון כתוכניתן/ת SAP\n\nניסיון משמעותי ב־ABAP\n\nניסיון ב־ABAP ",
+          "reason": "SAP ABAP developer role does not match target roles.",
+          "failed_checks": [
+            "is_target_role"
+          ]
+        },
+        {
+          "company": "Island",
+          "title": "Senior Product Security Researcher Tel Aviv",
+          "url": "https://www.island.io/positions/position-8e_468",
+          "location": "Tel Aviv",
+          "experience": "Several years of hands-on experience in application security research",
+          "text_snippet": "Island\nBack\nAll Positions\nSenior Product Security Researcher\nTel Aviv\nFull-time\nIsland\nis shaping the future of work - creating an enterprise workspace for both knowledge workers and agents - where access, security, and AI-powered productivity are built in. Our enterprise agentic control plane boosts productivity across devices, browsers, applications, networks, and data while protecting sensitive information, simplifying access, and helping enterprises scale AI safely.\nBehind all of that is a team of people who care deeply about their craft and want to do the biggest and best work of their ca",
+          "reason": "Product Security Researcher falls outside target roles (closer to DevOps/SecOps/Cyber security).",
+          "failed_checks": [
+            "is_target_role"
+          ]
+        },
+        {
+          "company": "Navina",
+          "title": "Senior Software Architect R&D Senior Full-time",
+          "url": "https://www.navina.ai/positions/position-b5_959",
+          "location": "Israel (Hebrew mentioned in requirements)",
+          "experience": "Senior Software Architect",
+          "text_snippet": "Navina Careers | Senior Software Architect\n2025 MSSP results are out. Get a free benchmark report built from your ACO’s own CMS data.\nGet my report\nnotification bar button\nGet a demo\nBack to Positions\nSenior Software Architect\nDepartment:\nLocation:\nEmployment Type:\nFull-time\nExperience Level:\nSenior\nWorkplace Type:\nDescription\nNavina is a fast-growing digital health SaaS company that’s on a mission to transform the way physicians interact with patient data. Thousands of clinicians across the United States already use Navina’s AI-powered solution that transforms complex and fragmented patient d",
+          "reason": "Senior Software Architect exceeds max_yoe=9.",
+          "failed_checks": [
+            "is_matching_yoe"
+          ]
+        },
+        {
+          "company": "Logica-it",
+          "title": "מפתח/ת COBOL",
+          "url": "https://logica-it.com/jobs/22148309/",
+          "location": "Ramat Gan",
+          "experience": "At least 7 years of COBOL development experience",
+          "text_snippet": "דרוש/ה מפתח/ת קובול\nלחטיבה הטכנולוגית בארגון פיננסי מוביל דרוש/ה מפתח/ת COBOL מנוסה לאגף מערכות ליבה, חיים ובריאות. התפקיד כולל פיתוח ותחזוקת מערכות ליבה, פתרון תקלות והובלת משימות מקצה לקצה.\nמשרה מלאה במתכונת היברידית ברמת גן, הכוללת יום עבודה מהבית.\nמה בתפקיד?\nפיתוח קוד COBOL ברמה גבוהה\nמיפוי תהליכים ברמת המודול העסקי\nעבודה עם קוד קיים ופתרון באגים\nתיעוד ממשקים מרכזיים\nהשתלבות בפיתוח המוצר והובלת משימות מקצה לקצה\nעבודה עצמאית ובשיתוף צוותים מקצועיים\nדרישות חובה\nלפחות 7 שנות ניסיון בפיתוח COBOL\nניסיון בעבודה עם תשתית AS/400\nניסיון באפיון טכני\nשליטה ב-SQL\nיכולת עבודה עצמאית בסביבה ממוחשבת\nיכול",
+          "reason": "COBOL developer requires 7+ years in COBOL, but role type is legacy/enterprise not matching target roles.",
+          "failed_checks": [
+            "is_target_role",
+            "is_matching_yoe"
+          ]
+        },
+        {
+          "company": "Silverfort",
+          "title": "Product Security Engineer",
+          "url": "https://www.silverfort.com/careers/co/tel-aviv-israel/43.471/product-security-engineer/all/",
+          "location": "Tel Aviv",
+          "experience": "5+ years of hands-on experience required",
+          "text_snippet": "Careers and Open Job Opportunities | Silverfort\nSkip to content\nUnder 12 minutes to full domain compromise. See what 200+ AI attack runs revealed.\nRead the report\nSilverfort Portal\nGet a demo\n← All Jobs\nProduct Security Engineer\nTel Aviv, Israel\nAbout The Position\nSilverfort is on a mission to bring identity security everywhere – to every human, machine, and AI agent, both on-premises and in the cloud.\nOur unique technology secures identities and access at runtime, in ways that weren’t possible before. With the broadest identity security platform in the market, trusted by more than 1,000 custo",
+          "reason": "Product Security Engineer is security-focused, outside target roles.",
+          "failed_checks": [
+            "is_target_role"
+          ]
+        },
+        {
+          "company": "Shavit Software",
+          "title": "מפתח.ת CRM Dynamics",
+          "url": "https://shavit-soft.co.il/jobs/%d7%9e%d7%a4%d7%aa%d7%97-%d7%aa-crm-dynamics/",
+          "location": "תל אביב, Israel",
+          "experience": "At least 5 years of experience in Microsoft Dynamics 365 CRM development",
+          "text_snippet": "מפתח.ת CRM Dynamics - שביט סופטוור\nדלג לתוכן\n03-6485828\n[email protected]\nהירקון 5, בני ברק, קומה 33\nמפתח.ת CRM Dynamics\nתל אביב\nמלאה\nתיאור משרה\nהתפקיד כולל:\nפיתוח, תחזוקה והרחבה של פתרונות Microsoft Dynamics 365 CRM.\nתכנון ויישום פתרונות עסקיים וטכנולוגיים מורכבים, משלב האפיון ועד העלייה לייצור.\nפיתוח Plugins, Custom APIs, Web Services ופתרונות אינטגרציה.\nעבודה עם Power Apps, Power Automate ו-Dataverse.\nאחריות מלאה על איכות התוצר, לרבות בדיקות, תיעוד וליווי לאחר העלייה לייצור.\nביצוע Code Reviews, הטמעת Best Practices ושמירה על סטנדרטים מקצועיים גבוהים.\nחניכה, ליווי והעברת ידע למפתחים בצוות.\nע",
+          "reason": "CRM Dynamics developer role is enterprise IT/implementation, not in target software development roles.",
+          "failed_checks": [
+            "is_target_role"
+          ]
+        },
+        {
+          "company": "Bluevine",
+          "title": "Database Reliability Engineer Lead",
+          "url": "https://job-boards.greenhouse.io/bluevineisrael/jobs/8221675003",
+          "location": "Tel Aviv-Yafo, Israel",
+          "experience": "8+ years of relevant hands-on engineering experience",
+          "text_snippet": "<div class=\"content-intro\"><p><strong>About Bluevine</strong></p>\n<p>Bluevine is the banking platform for small businesses that need to keep moving, redefining how entrepreneurs manage their money.&nbsp;</p>\n<p>We bring banking, payments, billing, and access to capital into one connected place, so business owners can move money, pay vendors, get paid, and fund what’s next without switching tools or losing time. Everything we build starts with a deep understanding of how small businesses actually run, and we keep their money secure along the way.</p>\n<p>More than 1 million small business owners",
+          "reason": "Database Reliability Engineer Lead requires 8+ years and lean towards DevOps/Infrastructure, plus experience exceeds max_yoe boundary.",
+          "failed_checks": [
+            "is_matching_yoe"
+          ]
+        },
+        {
+          "company": "Bluevine",
+          "title": "Software Engineering Manager",
+          "url": "https://job-boards.greenhouse.io/bluevineisrael/jobs/8043879003",
+          "location": "Tel Aviv-Yafo, Israel",
+          "experience": "7+ years of Python development experience",
+          "text_snippet": "<div class=\"content-intro\"><p><strong>About Bluevine</strong></p>\n<p>Bluevine is the banking platform for small businesses that need to keep moving, redefining how entrepreneurs manage their money.&nbsp;</p>\n<p>We bring banking, payments, billing, and access to capital into one connected place, so business owners can move money, pay vendors, get paid, and fund what’s next without switching tools or losing time. Everything we build starts with a deep understanding of how small businesses actually run, and we keep their money secure along the way.</p>\n<p>More than 1 million small business owners",
+          "reason": "Software Engineering Manager requires 7+ years Python and managerial experience, exceeding typical developer YOE or role criteria.",
+          "failed_checks": [
+            "is_target_role",
+            "is_matching_yoe"
+          ]
+        }
+      ],
+      "conclusions": "ריצת הזחילה סובלת מכשלים משמעותיים בסינון ראשוני ובדיוק מודל ה-AI. ניכרת נפילה גבוהה בכשלונות סריקה (62 חברות נכשלו, מתוכן 22 שגיאות 403 ו-11 שגיאות 429), וכן אחוז ניכר של משרות שאושרה על ידי ה-AI למרות שאינן עומדות בתנאי הסף (תפקידים שאינם ברשימת ה-Target Roles, משרות סטודנטים למרות איסור מפורש, ומשרות בחו\"ל כמו ברוצלב).",
+      "recommendations": [
+        "יש לשפר את מנגנון ה-Location Gate כך שלא יאפשר למשרות הכוללות מיקומים מרוחקים כמו Wrocław או ארצות הברית לעבור את הסינון הראשוני, כפי שצפה במשרות 5 ודוגמאות הדחייה.",
+        "יש להדק את ההנחיות למודל ה-AI בנושא הימנעות מאישור משרות סטודנטים ותפקידי יישום/תמיכה (כגון Priority ו-CRM), אשר אושרו שגויות במדגם.",
+        "מומלץ לטפל בבעיות הגישה (HTTP 403 ו-429) המונעות סריקה מוצלחת ב-62 חברות, על ידי הוספת מנגנוני Rotated Proxies והשהיות (Rate Limiting).",
+        "יש לעדכן את פילטר ה-YoE כך שיסנן אוטומטית משרות הדורשות מעל 9 שנות ניסיון או משרות בכירות (Architect/Head), שנפלו לדוגמאות המאושרות בשגגה."
+      ],
+      "second_judge": [
+        {
+          "job_index": 1,
+          "is_single_specific_job": true,
+          "is_target_role": true,
+          "is_matching_yoe": true,
+          "is_matching_location": true,
+          "approved": true,
+          "reason": "Matches target role (Frontend), requires 3+ years which falls into [3,9], and location is Israel."
+        },
+        {
+          "job_index": 2,
+          "is_single_specific_job": true,
+          "is_target_role": false,
+          "is_matching_yoe": true,
+          "is_matching_location": true,
+          "approved": false,
+          "reason": "Role is ERP Priority programmer/implementer, which is not in target roles (matches operations/IT support)."
+        },
+        {
+          "job_index": 3,
+          "is_single_specific_job": true,
+          "is_target_role": true,
+          "is_matching_yoe": false,
+          "is_matching_location": true,
+          "approved": false,
+          "reason": "Student position, violating include_student_and_graduate=false and minimum yoe range."
+        },
+        {
+          "job_index": 4,
+          "is_single_specific_job": true,
+          "is_target_role": true,
+          "is_matching_yoe": false,
+          "is_matching_location": true,
+          "approved": false,
+          "reason": "Head of Data & AI is a senior/executive role exceeding max_yoe=9."
+        },
+        {
+          "job_index": 5,
+          "is_single_specific_job": true,
+          "is_target_role": true,
+          "is_matching_yoe": true,
+          "is_matching_location": false,
+          "approved": false,
+          "reason": "Location includes Wrocław (Poland), violating the Israel location constraint."
+        },
+        {
+          "job_index": 6,
+          "is_single_specific_job": true,
+          "is_target_role": false,
+          "is_matching_yoe": true,
+          "is_matching_location": true,
+          "approved": false,
+          "reason": "SAP ABAP developer role does not match target roles."
+        },
+        {
+          "job_index": 7,
+          "is_single_specific_job": true,
+          "is_target_role": false,
+          "is_matching_yoe": true,
+          "is_matching_location": true,
+          "approved": false,
+          "reason": "Product Security Researcher falls outside target roles (closer to DevOps/SecOps/Cyber security)."
+        },
+        {
+          "job_index": 8,
+          "is_single_specific_job": true,
+          "is_target_role": true,
+          "is_matching_yoe": true,
+          "is_matching_location": true,
+          "approved": true,
+          "reason": "System Integration Engineer with 3+ years experience in Jerusalem, Israel. Matches target roles (Software Development)."
+        },
+        {
+          "job_index": 9,
+          "is_single_specific_job": true,
+          "is_target_role": true,
+          "is_matching_yoe": true,
+          "is_matching_location": true,
+          "approved": true,
+          "reason": "Technical Product Manager - AI & Algorithms requiring 5+ years experience in Ramat Gan, Israel. Matches AI/ML or Software Development target roles."
+        },
+        {
+          "job_index": 10,
+          "is_single_specific_job": true,
+          "is_target_role": true,
+          "is_matching_yoe": false,
+          "is_matching_location": true,
+          "approved": false,
+          "reason": "Senior Software Architect exceeds max_yoe=9."
+        },
+        {
+          "job_index": 11,
+          "is_single_specific_job": true,
+          "is_target_role": true,
+          "is_matching_yoe": true,
+          "is_matching_location": true,
+          "approved": true,
+          "reason": "Senior Software Engineer, AI requiring 5+ years experience in Israel. Matches target roles (AI/ML, Backend/Fullstack)."
+        },
+        {
+          "job_index": 12,
+          "is_single_specific_job": true,
+          "is_target_role": false,
+          "is_matching_yoe": false,
+          "is_matching_location": true,
+          "approved": false,
+          "reason": "COBOL developer requires 7+ years in COBOL, but role type is legacy/enterprise not matching target roles."
+        },
+        {
+          "job_index": 13,
+          "is_single_specific_job": true,
+          "is_target_role": true,
+          "is_matching_yoe": true,
+          "is_matching_location": true,
+          "approved": true,
+          "reason": "Data Engineer requiring 3 years experience in Israel. Matches target roles."
+        },
+        {
+          "job_index": 14,
+          "is_single_specific_job": true,
+          "is_target_role": true,
+          "is_matching_yoe": true,
+          "is_matching_location": true,
+          "approved": true,
+          "reason": "BI Developer requiring 3 years experience in Israel. Matches target roles (Software Development/Backend/Data)."
+        },
+        {
+          "job_index": 15,
+          "is_single_specific_job": true,
+          "is_target_role": false,
+          "is_matching_yoe": true,
+          "is_matching_location": true,
+          "approved": false,
+          "reason": "Product Security Engineer is security-focused, outside target roles."
+        },
+        {
+          "job_index": 16,
+          "is_single_specific_job": true,
+          "is_target_role": false,
+          "is_matching_yoe": true,
+          "is_matching_location": true,
+          "approved": false,
+          "reason": "CRM Dynamics developer role is enterprise IT/implementation, not in target software development roles."
+        },
+        {
+          "job_index": 17,
+          "is_single_specific_job": true,
+          "is_target_role": true,
+          "is_matching_yoe": false,
+          "is_matching_location": true,
+          "approved": false,
+          "reason": "Database Reliability Engineer Lead requires 8+ years and lean towards DevOps/Infrastructure, plus experience exceeds max_yoe boundary."
+        },
+        {
+          "job_index": 18,
+          "is_single_specific_job": true,
+          "is_target_role": false,
+          "is_matching_yoe": false,
+          "is_matching_location": true,
+          "approved": false,
+          "reason": "Software Engineering Manager requires 7+ years Python and managerial experience, exceeding typical developer YOE or role criteria."
         }
       ],
       "audit_status": "completed"
