@@ -35,6 +35,19 @@ from job_crawler import (
 
 
 class JobLocationTests(unittest.TestCase):
+    # These tests describe the default junior (0-2 YOE) behaviour, so they pin
+    # that config instead of reading whatever is in the fork's config.json.
+    def setUp(self):
+        junior_config = {**job_crawler.DEFAULT_CONFIG, "min_yoe": 0, "max_yoe": 2,
+                         "include_student_and_graduate": True}
+        for name, value in (
+            ("USER_CONFIG", junior_config),
+            ("CANDIDATE_TITLE_REGEX", job_crawler.build_candidate_title_regex(junior_config)),
+        ):
+            patcher = patch.object(job_crawler, name, value)
+            patcher.start()
+            self.addCleanup(patcher.stop)
+
     def test_run_diagnostics_track_scrape_methods_failures_and_rejections(self):
         diagnostics = new_run_diagnostics(2)
         record_company_scrape(
