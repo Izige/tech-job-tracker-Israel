@@ -3128,5 +3128,525 @@
     "url": "https://materialspace.io/careers/staff-ai-engineer",
     "experience": "Senior level AI engineer with strong engineering background fitting the 3-9 YOE range",
     "discovered_at": "2026-12-20T11:51:41.756452+00:00"
+  },
+  {
+    "company": "Alice (Formerly ActiveFence)",
+    "title": "Senior GenAI Analyst",
+    "referral_contact": "הגשה ישירה באתר (ללא רפרל)",
+    "referral_type": "הגשה ישירה",
+    "location": "Ramat Gan, IL",
+    "url": "https://alice.io/positions/position-ff_478",
+    "experience": "Senior level role requiring background in AI Safety, not requiring 10+ years",
+    "discovered_at": "2026-12-20T15:04:22.950193+00:00"
+  },
+  {
+    "company": "abra",
+    "title": "AI Project Lead",
+    "referral_contact": "הגשה ישירה באתר (ללא רפרל)",
+    "referral_type": "הגשה ישירה",
+    "location": "Jerusalem",
+    "url": "https://www.abra-it.com/en/career/rd/ai-project-lead/",
+    "experience": "At least 3 years of software development experience",
+    "discovered_at": "2026-12-20T15:04:38.004005+00:00"
+  },
+  {
+    "company": "commit",
+    "title": "Python Team Lead READ MORE",
+    "referral_contact": "הגשה ישירה באתר (ללא רפרל)",
+    "referral_type": "הגשה ישירה",
+    "location": "Israel",
+    "url": "https://www.comm-it.com/jobs/python-team-lead",
+    "experience": "At least 5 years",
+    "discovered_at": "2026-12-20T15:04:45.090122+00:00"
+  },
+  {
+    "company": "commit",
+    "title": "Data Engineer READ MORE",
+    "referral_contact": "הגשה ישירה באתר (ללא רפרל)",
+    "referral_type": "הגשה ישירה",
+    "location": "Israel",
+    "url": "https://www.comm-it.com/jobs/data-engineer",
+    "experience": "At least 4 years",
+    "discovered_at": "2026-12-20T15:04:45.090144+00:00"
+  },
+  {
+    "company": "commit",
+    "title": "Senior C++ Software Developer READ MORE",
+    "referral_contact": "הגשה ישירה באתר (ללא רפרל)",
+    "referral_type": "הגשה ישירה",
+    "location": "Israel",
+    "url": "https://www.comm-it.com/jobs/senior-c-software-developer",
+    "experience": "3 years",
+    "discovered_at": "2026-12-20T15:04:45.090150+00:00"
+  },
+  {
+    "company": "Connecteam",
+    "title": "Full Stack Engineer",
+    "referral_contact": "הגשה ישירה באתר (ללא רפרל)",
+    "referral_type": "הגשה ישירה",
+    "location": "Tel Aviv",
+    "url": "https://connecteam.com/careers/6227866004",
+    "experience": "2-4 years",
+    "discovered_at": "2026-12-20T15:04:45.090160+00:00"
+  },
+  {
+    "company": "Connecteam",
+    "title": "Senior Mobile Developer",
+    "referral_contact": "הגשה ישירה באתר (ללא רפרל)",
+    "referral_type": "הגשה ישירה",
+    "location": "Tel Aviv",
+    "url": "https://connecteam.com/careers/5970677004",
+    "experience": "6+ years",
+    "discovered_at": "2026-12-20T15:04:45.090167+00:00"
+  },
+  {
+    "company": "co-impact",
+    "title": "מפתח/ת WEB",
+    "referral_contact": "הגשה ישירה באתר (ללא רפרל)",
+    "referral_type": "הגשה ישירה",
+    "location": "Israel",
+    "url": "https://co-impact.org.il/jobs/5750-2/",
+    "experience": "3+ years of experience required",
+    "discovered_at": "2026-12-20T15:04:53.349019+00:00"
+  },
+  {
+    "company": "Daylight",
+    "title": "Senior Security Engineer ",
+    "referral_contact": "הגשה ישירה באתר (ללא רפרל)",
+    "referral_type": "הגשה ישירה",
+    "location": "Tel Aviv",
+    "url": "https://job-boards.greenhouse.io/daylightsecurity/jobs/4303429009",
+    "experience": "3+ years of experience required",
+    "discovered_at": "2026-12-20T15:04:53.349062+00:00"
+  },
+  {
+    "company": "Fetcherr",
+    "title": "Senior Software AI Engineer AI Netanya Full-time Apply Now",
+    "referral_contact": "הגשה ישירה באתר (ללא רפרל)",
+    "referral_type": "הגשה ישירה",
+    "location": "Netanya",
+    "url": "https://www.fetcherr.io/careers/position-69_670",
+    "experience": "8+ years in software engineering",
+    "discovered_at": "2026-12-20T15:06:00.080018+00:00"
+  },
+  {
+    "company": "Fetcherr",
+    "title": "Director of Data Science Data Science Tel Aviv Full-time Apply Now",
+    "referral_contact": "הגשה ישירה באתר (ללא רפרל)",
+    "referral_type": "הגשה ישירה",
+    "location": "Tel Aviv",
+    "url": "https://www.fetcherr.io/careers/position-1b_27b-9d_50a",
+    "experience": "8+ years in engineering, with 5+ years leading teams",
+    "discovered_at": "2026-12-20T15:06:16.205641+00:00"
+  },
+  {
+    "company": "Fetcherr",
+    "title": "Director of Data Science Data Science Netanya Full-time Apply Now",
+    "referral_contact": "הגשה ישירה באתר (ללא רפרל)",
+    "referral_type": "הגשה ישירה",
+    "location": "Netanya",
+    "url": "https://www.fetcherr.io/careers/position-1b_27b",
+    "experience": "8+ years in engineering, with 5+ years leading teams",
+    "discovered_at": "2026-12-20T15:06:16.205664+00:00"
+  },
+  {
+    "company": "Island",
+    "title": "Senior C++ Engineer Tel Aviv",
+    "referral_contact": "הגשה ישירה באתר (ללא רפרל)",
+    "referral_type": "הגשה ישירה",
+    "location": "Tel Aviv",
+    "url": "https://www.island.io/positions/position-6e_d38",
+    "experience": "6+ years of hands-on software low-level development experience in C++ or C (fits 3-9 YOE range)",
+    "discovered_at": "2026-12-20T15:06:41.385115+00:00"
+  },
+  {
+    "company": "Log-On Software",
+    "title": "דרוש/ה Simulation Software Developer לארגון ביטחוני מוביל",
+    "referral_contact": "הגשה ישירה באתר (ללא רפרל)",
+    "referral_type": "הגשה ישירה",
+    "location": "Israel",
+    "url": "https://b.log-on.com/job/simulation-software-developer-defense/",
+    "experience": "Junior/General software developer role with no minimum 10+ YOE requirement",
+    "discovered_at": "2026-12-20T15:07:02.061260+00:00"
+  },
+  {
+    "company": "Mobileye",
+    "title": "3D Deep Learning Algorithm Developer",
+    "referral_contact": "הגשה ישירה באתר (ללא רפרל)",
+    "referral_type": "הגשה ישירה",
+    "location": "Ramat Gan",
+    "url": "https://jobs.eu.lever.co/mobileye/7aa00e13-3ae1-4dd7-a853-cb5b2a535c6a",
+    "experience": "3+ years",
+    "discovered_at": "2026-12-20T15:07:02.061289+00:00"
+  },
+  {
+    "company": "Mobileye",
+    "title": "Algorithm Developer Student",
+    "referral_contact": "הגשה ישירה באתר (ללא רפרל)",
+    "referral_type": "הגשה ישירה",
+    "location": "Jerusalem",
+    "url": "https://jobs.eu.lever.co/mobileye/0ea9583a-7cee-48d2-91b7-efaa08725de2",
+    "experience": "Student role (2-3 semesters left)",
+    "discovered_at": "2026-12-20T15:07:02.061295+00:00"
+  },
+  {
+    "company": "Mobileye",
+    "title": "Deep Learning Algorithm Team Lead - Object Perception",
+    "referral_contact": "הגשה ישירה באתר (ללא רפרל)",
+    "referral_type": "הגשה ישירה",
+    "location": "Ramat Gan, Israel",
+    "url": "https://jobs.eu.lever.co/mobileye/321986fe-7c0c-4373-a33c-5c487cf4ed35",
+    "experience": "5+ years of experience required (fits 3-9 YOE range)",
+    "discovered_at": "2026-12-20T15:07:09.900904+00:00"
+  },
+  {
+    "company": "Mobileye",
+    "title": "Deep Learning Algorithm Team Lead - Object Perception",
+    "referral_contact": "הגשה ישירה באתר (ללא רפרל)",
+    "referral_type": "הגשה ישירה",
+    "location": "Jerusalem, Israel",
+    "url": "https://jobs.eu.lever.co/mobileye/7549de64-64d6-4c80-bdd2-01a6dc8f67f0",
+    "experience": "5+ years of experience required (fits 3-9 YOE range)",
+    "discovered_at": "2026-12-20T15:07:09.900929+00:00"
+  },
+  {
+    "company": "Mobileye",
+    "title": "Deep Learning R&D Team Lead - Lidar/Radar Team",
+    "referral_contact": "הגשה ישירה באתר (ללא רפרל)",
+    "referral_type": "הגשה ישירה",
+    "location": "Ramat Gan, Israel",
+    "url": "https://jobs.eu.lever.co/mobileye/e91cf083-32b9-4cfa-8573-2dcbf698cb55",
+    "experience": "5+ years of experience required (fits 3-9 YOE range)",
+    "discovered_at": "2026-12-20T15:07:09.900965+00:00"
+  },
+  {
+    "company": "Mobileye",
+    "title": "Experienced Verification Engineer",
+    "referral_contact": "הגשה ישירה באתר (ללא רפרל)",
+    "referral_type": "הגשה ישירה",
+    "location": "Haifa, Israel",
+    "url": "https://jobs.eu.lever.co/mobileye/15ecbd22-fd82-431c-93ff-2ece2caf808e",
+    "experience": "4 years of experience",
+    "discovered_at": "2026-12-20T15:07:16.957594+00:00"
+  },
+  {
+    "company": "Mobileye",
+    "title": "Junior DFT Engineer",
+    "referral_contact": "הגשה ישירה באתר (ללא רפרל)",
+    "referral_type": "הגשה ישירה",
+    "location": "Ramat Gan, Israel",
+    "url": "https://jobs.eu.lever.co/mobileye/19f2bd7b-2a34-416f-8e04-cdee78e84d55",
+    "experience": "At least 2 years of experience",
+    "discovered_at": "2026-12-20T15:07:16.957623+00:00"
+  },
+  {
+    "company": "Mobileye",
+    "title": "Junior DFT Engineer",
+    "referral_contact": "הגשה ישירה באתר (ללא רפרל)",
+    "referral_type": "הגשה ישירה",
+    "location": "Haifa, Israel",
+    "url": "https://jobs.eu.lever.co/mobileye/618a3df6-c072-4688-b518-bd9bef588a88",
+    "experience": "At least 2 years of experience",
+    "discovered_at": "2026-12-20T15:07:16.957629+00:00"
+  },
+  {
+    "company": "Mobileye",
+    "title": "Machine Learning Algorithm Engineer | Learned-Policy Group",
+    "referral_contact": "הגשה ישירה באתר (ללא רפרל)",
+    "referral_type": "הגשה ישירה",
+    "location": "Jerusalem, Israel",
+    "url": "https://jobs.eu.lever.co/mobileye/01a16cde-2ce4-4c80-a6df-fe56bc223816",
+    "experience": "2+ years of hands-on industry experience",
+    "discovered_at": "2026-12-20T15:07:16.957635+00:00"
+  },
+  {
+    "company": "Mobileye",
+    "title": "Safety Architect",
+    "referral_contact": "הגשה ישירה באתר (ללא רפרל)",
+    "referral_type": "הגשה ישירה",
+    "location": "Petah Tikva, Israel",
+    "url": "https://jobs.eu.lever.co/mobileye/18798a36-f350-4166-a3aa-1d863708cfc9",
+    "experience": "3+ years of experience",
+    "discovered_at": "2026-12-20T15:07:16.957642+00:00"
+  },
+  {
+    "company": "Mobileye",
+    "title": "Senior Information Systems Engineer",
+    "referral_contact": "הגשה ישירה באתר (ללא רפרל)",
+    "referral_type": "הגשה ישירה",
+    "location": "Jerusalem, Israel",
+    "url": "https://jobs.eu.lever.co/mobileye/66f2586a-b2bf-4f35-ae8e-8ee6aeda14d6",
+    "experience": "Minimum of 5 years of hands-on experience",
+    "discovered_at": "2026-12-20T15:07:25.519992+00:00"
+  },
+  {
+    "company": "Mobileye",
+    "title": "Senior Information Systems Engineer",
+    "referral_contact": "הגשה ישירה באתר (ללא רפרל)",
+    "referral_type": "הגשה ישירה",
+    "location": "Tel-Aviv, Israel",
+    "url": "https://jobs.eu.lever.co/mobileye/77fd426c-ce10-4ac5-a2ad-7c8714d1e70e",
+    "experience": "Minimum of 5 years of hands-on experience",
+    "discovered_at": "2026-12-20T15:07:25.520020+00:00"
+  },
+  {
+    "company": "Next Insurance",
+    "title": "Backend Software Engineer",
+    "referral_contact": "הגשה ישירה באתר (ללא רפרל)",
+    "referral_type": "הגשה ישירה",
+    "location": "Kfar Saba, Israel",
+    "url": "https://job-boards.greenhouse.io/nextinsurance66/jobs/8235462003",
+    "experience": "At least 8 years of proven experience in Backend development",
+    "discovered_at": "2026-12-20T15:07:59.684080+00:00"
+  },
+  {
+    "company": "Nisha Group",
+    "title": "CPU Architecture Researcher JD-354",
+    "referral_contact": "הגשה ישירה באתר (ללא רפרל)",
+    "referral_type": "הגשה ישירה",
+    "location": "Sharon / Israel",
+    "url": "https://www.nisha.co.il/job/13038/",
+    "experience": "At least 3 years of experience in microarchitecture or CPU architecture.",
+    "discovered_at": "2026-12-20T15:08:07.211131+00:00"
+  },
+  {
+    "company": "Nisha Group",
+    "title": "Senior C++ Software Engineer",
+    "referral_contact": "הגשה ישירה באתר (ללא רפרל)",
+    "referral_type": "הגשה ישירה",
+    "location": "Israel",
+    "url": "https://www.nisha.co.il/job/12999/",
+    "experience": "At least 5 years of experience",
+    "discovered_at": "2026-12-20T15:08:14.736057+00:00"
+  },
+  {
+    "company": "Nisha Group",
+    "title": "מהנדס/ת תוכנה",
+    "referral_contact": "הגשה ישירה באתר (ללא רפרל)",
+    "referral_type": "הגשה ישירה",
+    "location": "Yokneam, Israel",
+    "url": "https://www.nisha.co.il/job/12791/",
+    "experience": "2-7 years of experience",
+    "discovered_at": "2026-12-20T15:08:14.736089+00:00"
+  },
+  {
+    "company": "Nisha Group",
+    "title": "Senior Software Architect",
+    "referral_contact": "הגשה ישירה באתר (ללא רפרל)",
+    "referral_type": "הגשה ישירה",
+    "location": "Israel",
+    "url": "https://www.nisha.co.il/job/12282/",
+    "experience": "At least 5 years of experience",
+    "discovered_at": "2026-12-20T15:08:14.736095+00:00"
+  },
+  {
+    "company": "Nisha Group",
+    "title": "מהנדס/ת RF",
+    "referral_contact": "הגשה ישירה באתר (ללא רפרל)",
+    "referral_type": "הגשה ישירה",
+    "location": "Center, Israel",
+    "url": "https://www.nisha.co.il/job/12948/",
+    "experience": "At least 3 years of experience",
+    "discovered_at": "2026-12-20T15:08:14.736100+00:00"
+  },
+  {
+    "company": "Pagaya",
+    "title": "AI Senior Backend Engineer Engineering IL, Tel Aviv",
+    "referral_contact": "הגשה ישירה באתר (ללא רפרל)",
+    "referral_type": "הגשה ישירה",
+    "location": "Tel Aviv, Israel",
+    "url": "https://job-boards.greenhouse.io/pagayais/jobs/7981453003",
+    "experience": "8+ years of experience",
+    "discovered_at": "2026-12-20T15:08:14.736105+00:00"
+  },
+  {
+    "company": "Pecan AI",
+    "title": "RnD Senior Back End Engineer Ramat Gan, Tel Aviv District, Israel",
+    "referral_contact": "הגשה ישירה באתר (ללא רפרל)",
+    "referral_type": "הגשה ישירה",
+    "location": "Ramat Gan, Israel",
+    "url": "https://www.pecan.ai/careers/career-job/senior-back-end-engineer/",
+    "experience": "8+ years of experience",
+    "discovered_at": "2026-12-20T15:08:14.736116+00:00"
+  },
+  {
+    "company": "Pecan AI",
+    "title": "ML AI consultant Ramat Gan, Tel Aviv District, Israel",
+    "referral_contact": "הגשה ישירה באתר (ללא רפרל)",
+    "referral_type": "הגשה ישירה",
+    "location": "Ramat Gan",
+    "url": "https://www.pecan.ai/careers/career-job/artificial-intelligence-consultant/",
+    "experience": "2-4 years experience",
+    "discovered_at": "2026-12-20T15:08:30.084053+00:00"
+  },
+  {
+    "company": "opisoft",
+    "title": "Data scientist",
+    "referral_contact": "הגשה ישירה באתר (ללא רפרל)",
+    "referral_type": "הגשה ישירה",
+    "location": "Jerusalem",
+    "url": "https://opisoft.com/career/data-scientist/",
+    "experience": "5 years experience",
+    "discovered_at": "2026-12-20T15:08:30.084103+00:00"
+  },
+  {
+    "company": "opisoft",
+    "title": "Data Engineer",
+    "referral_contact": "הגשה ישירה באתר (ללא רפרל)",
+    "referral_type": "הגשה ישירה",
+    "location": "Israel",
+    "url": "https://opisoft.com/career/data-engineer/",
+    "experience": "3 years of experience required as a Data Engineer",
+    "discovered_at": "2026-12-20T15:08:37.805813+00:00"
+  },
+  {
+    "company": "opisoft",
+    "title": "Software Development Engineer",
+    "referral_contact": "הגשה ישירה באתר (ללא רפרל)",
+    "referral_type": "הגשה ישירה",
+    "location": "Israel",
+    "url": "https://opisoft.com/career/software-development-engineer/",
+    "experience": "5 years of software development experience required",
+    "discovered_at": "2026-12-20T15:08:37.805849+00:00"
+  },
+  {
+    "company": "opisoft",
+    "title": "Java Development Team Lead",
+    "referral_contact": "הגשה ישירה באתר (ללא רפרל)",
+    "referral_type": "הגשה ישירה",
+    "location": "Israel",
+    "url": "https://opisoft.com/career/java-development-team-lead/",
+    "experience": "5 years of experience in Backend development",
+    "discovered_at": "2026-12-20T15:08:37.805856+00:00"
+  },
+  {
+    "company": "opisoft",
+    "title": "Senior Full Stack Software Engineer",
+    "referral_contact": "הגשה ישירה באתר (ללא רפרל)",
+    "referral_type": "הגשה ישירה",
+    "location": "Israel",
+    "url": "https://opisoft.com/career/senior-full-stack-software-engineer/",
+    "experience": "2 years of Full Stack experience required, fits target range",
+    "discovered_at": "2026-12-20T15:08:37.805861+00:00"
+  },
+  {
+    "company": "opisoft",
+    "title": "Senior Full Stack Developer",
+    "referral_contact": "הגשה ישירה באתר (ללא רפרל)",
+    "referral_type": "הגשה ישירה",
+    "location": "Israel",
+    "url": "https://opisoft.com/career/senior-full-stack-developer/",
+    "experience": "4 years of Full Stack development experience required",
+    "discovered_at": "2026-12-20T15:08:37.805867+00:00"
+  },
+  {
+    "company": "opisoft",
+    "title": "Full Stack Engineer – Node.js & React",
+    "referral_contact": "הגשה ישירה באתר (ללא רפרל)",
+    "referral_type": "הגשה ישירה",
+    "location": "Israel",
+    "url": "https://opisoft.com/career/full-stack-engineer-node-js-react/",
+    "experience": "4 years of Full Stack development experience required",
+    "discovered_at": "2026-12-20T15:08:37.805904+00:00"
+  },
+  {
+    "company": "opisoft",
+    "title": "Lead Full Stack Engineer",
+    "referral_contact": "הגשה ישירה באתר (ללא רפרל)",
+    "referral_type": "הגשה ישירה",
+    "location": "Israel",
+    "url": "https://opisoft.com/career/lead-full-stack-engineer/",
+    "experience": "5 years of experience in Full Stack development",
+    "discovered_at": "2026-12-20T15:08:45.314928+00:00"
+  },
+  {
+    "company": "opisoft",
+    "title": "Software Development Team Lead",
+    "referral_contact": "הגשה ישירה באתר (ללא רפרל)",
+    "referral_type": "הגשה ישירה",
+    "location": "Israel",
+    "url": "https://opisoft.com/career/software-development-team-lead/",
+    "experience": "5 years of software development experience",
+    "discovered_at": "2026-12-20T15:08:45.314959+00:00"
+  },
+  {
+    "company": "Shavit Software",
+    "title": "AI SOFTWARE ARCHITECT",
+    "referral_contact": "הגשה ישירה באתר (ללא רפרל)",
+    "referral_type": "הגשה ישירה",
+    "location": "Bnei Brak, Israel",
+    "url": "https://shavit-soft.co.il/jobs/ai-software-architect/",
+    "experience": "5-10 years software development experience",
+    "discovered_at": "2026-12-20T15:09:11.164396+00:00"
+  },
+  {
+    "company": "Shavit Software",
+    "title": "מפתח/ת Android & Flutter",
+    "referral_contact": "הגשה ישירה באתר (ללא רפרל)",
+    "referral_type": "הגשה ישירה",
+    "location": "Tel Aviv",
+    "url": "https://shavit-soft.co.il/jobs/%d7%9e%d7%a4%d7%aa%d7%97-%d7%aa-android-flutter/",
+    "experience": "At least 5 years of total experience (3 years Android, 2 years Flutter)",
+    "discovered_at": "2026-12-20T15:09:18.956509+00:00"
+  },
+  {
+    "company": "Shavit Software",
+    "title": "Infrastructure Engineer",
+    "referral_contact": "הגשה ישירה באתר (ללא רפרל)",
+    "referral_type": "הגשה ישירה",
+    "location": "Tel Aviv",
+    "url": "https://shavit-soft.co.il/jobs/infrastructure-engineer/",
+    "experience": "At least 4 years of Java development experience",
+    "discovered_at": "2026-12-20T15:09:18.956534+00:00"
+  },
+  {
+    "company": "Similarweb",
+    "title": "Big Data Analyst",
+    "referral_contact": "הגשה ישירה באתר (ללא רפרל)",
+    "referral_type": "הגשה ישירה",
+    "location": "Tel Aviv-Yafo",
+    "url": "https://job-boards.greenhouse.io/similarweb/jobs/6897277",
+    "experience": "At least 4 years experience with SQL/pySpark and Python",
+    "discovered_at": "2026-12-20T15:09:18.956569+00:00"
+  },
+  {
+    "company": "Bluevine",
+    "title": "Lead Gen AI Data Scientist ",
+    "referral_contact": "הגשה ישירה באתר (ללא רפרל)",
+    "referral_type": "הגשה ישירה",
+    "location": "Tel Aviv-Yafo",
+    "url": "https://job-boards.greenhouse.io/bluevineisrael/jobs/8039675003",
+    "experience": "8+ years of hands-on experience in Data Science, Machine Learning & Applied AI",
+    "discovered_at": "2026-12-20T15:09:26.250802+00:00"
+  },
+  {
+    "company": "Irregular",
+    "title": "Research Engineer",
+    "referral_contact": "הגשה ישירה באתר (ללא רפרל)",
+    "referral_type": "הגשה ישירה",
+    "location": "Tel Aviv, Israel",
+    "url": "https://jobs.ashbyhq.com/Irregular/7e8a2432-0ed7-4fd7-8bcd-d0d89db663b3",
+    "experience": "Production programming skills required without strict high minimum YOE",
+    "discovered_at": "2026-12-20T15:09:34.723119+00:00"
+  },
+  {
+    "company": "Nebius",
+    "title": "Lead Software Engineer (YDB Team)",
+    "referral_contact": "הגשה ישירה באתר (ללא רפרל)",
+    "referral_type": "הגשה ישירה",
+    "location": "Israel",
+    "url": "https://careers.nebius.com/?gh_jid=5084378101",
+    "experience": "7+ years (candidates with 3+ years considered)",
+    "discovered_at": "2026-12-20T15:09:34.723148+00:00"
+  },
+  {
+    "company": "Echo",
+    "title": "Security Researcher",
+    "referral_contact": "הגשה ישירה באתר (ללא רפרל)",
+    "referral_type": "הגשה ישירה",
+    "location": "Tel Aviv, Israel",
+    "url": "https://jobs.ashbyhq.com/echo.ai/1a8a6b88-0103-40fc-8bbe-29d224681bed",
+    "experience": "4+ years of hands-on experience",
+    "discovered_at": "2026-12-20T15:09:34.723154+00:00"
   }
 ]
