@@ -1,39 +1,44 @@
 {
   "last_run": {
-    "timestamp": "2026-12-24T11:17:03.163328+00:00",
+    "timestamp": "2026-12-24T15:12:18.115818+00:00",
     "status": "completed",
     "companies": {
       "total": 358,
-      "successful_scrapes": 292,
-      "failed_scrapes": 66,
+      "successful_scrapes": 287,
+      "failed_scrapes": 71,
       "scrape_methods": {
         "ats_api": 22,
-        "html": 268,
-        "playwright": 2,
+        "html": 262,
+        "playwright": 3,
         "unknown": 0
       },
       "failure_breakdown": {
-        "403": 24,
+        "403": 23,
         "Network exception: ConnectionError": 5,
-        "SPA": 8,
-        "LinkedIn": 6,
+        "SPA": 6,
         "429": 11,
+        "LinkedIn": 6,
         "Network exception: SSLError": 2,
+        "Timeout": 13,
         "HTTP error 247": 1,
-        "HTTP error 202": 1,
         "HTTP error 400": 1,
-        "Timeout": 5,
+        "404": 1,
         "HTTP error 491": 1,
         "HTTP error 502": 1
       },
-      "broken_404": []
+      "broken_404": [
+        {
+          "name": "Papaya Global",
+          "url": "https://www.papayaglobal.com/careers/?_gl=1*1iq06zf*_up*MQ..*_ga*NDY4Mzk3Njc0LjE3ODQwNTQxNTk.*_ga_GSH9QPV469*czE3ODQwNTQxNTkkbzEkZzAkdDE3ODQwNTQxNTkkajYwJGwwJGgxNzA0NTA5MTYz"
+        }
+      ]
     },
     "filtering": {
-      "candidate_links_found": 606,
-      "unseen_candidates": 320,
+      "candidate_links_found": 607,
+      "unseen_candidates": 328,
       "skipped_short_description": 0,
       "rejected_excessive_min_yoe": 9,
-      "rejected_location_gate": 111,
+      "rejected_location_gate": 109,
       "rejected_closed_posting": 2,
       "playwright_detail_fetch_cap_hits": 0
     },
@@ -118,68 +123,116 @@
         "reason": "No job links found after rendering"
       },
       {
-        "company": "Gavish",
-        "url": "https://gavish.com/careers/",
+        "company": "Ness",
+        "url": "https://www.ness-tech.co.il/careers/",
         "reason": "No job links found after rendering"
       },
       {
-        "company": "intel",
-        "url": "https://intel.wd1.myworkdayjobs.com/en-US/External?shared_id=NTA3OGJmNzQtNjNiOS00MWYyLWJlNDItYjdhMDAyM2I2OWVh&locations=1e4a4eb3adf101aaeda8a474bf818ecd&locations=1e4a4eb3adf101f41cd29774bf8184cd&locations=1e4a4eb3adf101cb242c9e74bf8189cd&locations=1e4a4eb3adf1013563ba9174bf817fcd&jobFamilyGroup=ace7a3d23b7e01a0544279031a0ec85c",
+        "company": "SB0",
+        "url": "https://sb0.tech/",
         "reason": "No job links found after rendering"
       }
     ],
     "ai": {
-      "batches_sent": 25,
+      "batches_sent": 26,
       "http_429_count": 0,
       "circuit_breaker_triggered": false,
       "approved_jobs": [
         {
-          "company": "co-impact",
-          "title": "מתכנת/ת ומיישם/מת Priority – קבוצת עפיפי",
-          "url": "https://co-impact.org.il/jobs/5728-2/",
+          "company": "commit",
+          "title": "Software Architect READ MORE",
+          "url": "https://www.comm-it.com/jobs/software-architect",
           "location": "Israel",
-          "experience": "Requires at least 3 years of Priority development experience (3+ years fits the 3-9 YOE range)",
-          "text_snippet": "מתכנת/ת ומיישם/מת Priority - קבוצת עפיפי - קו אימפקט\nדלג לתוכן\nFacebook-f\nInstagram\nYoutube\nLinkedin\nEnglish\nالعربية\nטל: 04-8888974\nדוא\"ל: info@co-impact.org.il\nמתכנת/ת ומיישם/מת Priority – קבוצת עפיפי\n#5728\nתיאור תפקיד:\nהתפקיד כולל יישום והטמעת מערכות\nERP Priority\nוביצוע התאמות למודולים של כספים, יצור, רכש, לוגיסטיקה, שיווק ומכירה תוך הבנת צרכי הארגון ושיפור תהליכים.\nתחומי אחריות ופעילות:\nיישום והטמעת תהליכים במערכת\npriority\nתמיכה במשתמשים וטיפול בתקלות\nעבודה מול מחלקת שונות (תפעול, רכש, כספים)\nליווי והדרכת משתמשים\nשיפור וייעול תהליכים במערכת\nדרישות התפקיד:\nתואר ראשון במערכות מידע/הנדסת תעשיה"
+          "experience": "5+ years of experience",
+          "text_snippet": "CommIT\nSofrware\nSoftware Architect\nJob Description\nComm-it is looking for a Senior Architect to join our team.\nAs a senior architect:\n• You will Be responsible of leading variety of complex projects as the owner of the system and software architecture.\n• You will participate in pre-sale activities during the architecture design stage.\n• You will Collaborate with customers, product managers and heads of development to make sure we design the best solution for each project.\n• You will help solve complex development issues and be the last point of technical escalation.\n• You will do prototyping a"
         },
         {
           "company": "Amarel",
           "title": "מפתח/ת תרחישים ומפעיל/ת מערכות אימון מבוססות AI",
           "url": "https://www.amarel.net/careers1/%d7%9e%d7%a4%d7%aa%d7%97-%d7%aa-%d7%aa%d7%a8%d7%97%d7%99%d7%a9%d7%99%d7%9d-%d7%95%d7%9e%d7%a4%d7%a2%d7%99%d7%9c-%d7%aa-%d7%9e%d7%a2%d7%a8%d7%9b%d7%95%d7%aa-%d7%90%d7%99%d7%9e%d7%95%d7%9f-%d7%9e%d7%91/",
-          "location": "Tel Aviv",
-          "experience": "Student/junior friendly AI scenario developer and trainer position",
-          "text_snippet": "מפתח/ת תרחישים ומפעיל/ת מערכות אימון מבוססות AI - אמרל\nדלג לתוכן\nדף הבית\nאודות\nשירותים\nתיעוד ניהול ופיתוח ידע\nאימונים ומערכות אימון\nאחזקת מערכות\nושירות לקוח\nאינטגרציה וניסויים\nשירותי הנדסה\nקריירה\nקריירה\nמשרות פתוחות\nמשרות סטודנטים\nבלוג\nצור קשר\nכניסת עובדים\nמפתח/ת תרחישים ומפעיל/ת מערכות אימון מבוססות AI\nמפתח/ת תרחישים ומפעיל/ת מערכות אימון מבוססות AI\nאימונים וסימולטורים\nאימונים וסימולטורים\nתיאור המשרה:\nחברת אמרל מגייסת מפתח/ת תרחישים ומפעיל/ת מערכות אימון מבוססות AI להשתלבות בצוות טכנולוגי במסגרת פרויקט חדש הנמצא בשלבי הקמה והטמעה במנהלת פיקוד העורף.\nהתפקיד משלב עבודה עם כלי בינה מלאכותית מתקד"
+          "location": "Israel",
+          "experience": "Open to students and general applicants with no minimum high YOE required",
+          "text_snippet": "מפתח/ת תרחישים ומפעיל/ת מערכות אימון מבוססות AI - אמרל\nGDPR Cookie Banner\nWe are using cookies to give you the best experience on our website.\nYou can find out more about which cookies we are using or switch them off in\nsettings\nAccept\nדלג לתוכן\nדף הבית\nאודות\nשירותים\nתיעוד ניהול ופיתוח ידע\nאימונים ומערכות אימון\nאחזקת מערכות\nושירות לקוח\nאינטגרציה וניסויים\nשירותי הנדסה\nקריירה\nקריירה\nמשרות פתוחות\nמשרות סטודנטים\nבלוג\nצור קשר\nכניסת עובדים\nדף הבית\nאודות\nשירותים\nקריירה\nקריירה\nמשרות פתוחות\nמשרות סטודנטים\nבלוג\nצור קשר\nכניסת עובדים\nמפתח/ת תרחישים ומפעיל/ת מערכות אימון מבוססות AI\nמפתח/ת תרחישים ומפעיל/ת "
         },
         {
           "company": "Earnix",
           "title": "Automation Engineer - Student Position Ramat Gan, Israel",
           "url": "https://earnix.com/career/fd.573/automation-engineer-student-position/",
           "location": "Ramat Gan",
-          "experience": "Student position in Automation Engineering",
+          "experience": "Student position, no minimum YOE required",
           "text_snippet": "Automation Engineer - Student Position | Earnix\nSearch\nSearch\nEarnix\nToggle Navigation\nWhy Earnix?\nToggle Navigation\nWhat We Enable\nInnovative Operations\nPricing and Rating Excellence\nDynamic Decisioning\nCustomer Engagement\nIntelligent IT\nHow We Do It\nOur Technology\nAIOS\nOur Analytics\nApproach & Impact\nResearch & Innovation\nTrust Center\nFeatured Post\nTurn Every Insurance Customer Interaction into Smarter Decisions\nProducts\nToggle Navigation\nProducts\nEnterprise Rating Engine\nPricing\nUnderwriting\nCustomer Engagement\nFeatured Capabilities\nEarnix Copilot\nFiling Accelerator\nEarnix Price-It for Guid"
         },
         {
-          "company": "Logica-it",
-          "title": "מפתח/ת תוכנה",
-          "url": "https://logica-it.com/jobs/22395/",
-          "location": "Jerusalem",
-          "experience": "5+ years required (Fullstack / Software Development)",
-          "text_snippet": "דרוש/ה מפתח תוכנה\nהזדמנות להצטרף לתפקיד מפתח תוכנה בכיר/ה, הכולל הובלה מקצועית של צוות מפתחים, תכנון פתרונות טכנולוגיים ותרגום דרישות עסקיות ליישום איכותי.\nמה בתפקיד?\nהנחיית צוות מפתחים וביצוע סקירות קוד.\nתכנון פתרונות טכנולוגיים ופירוקם למשימות, מודולים ושירותים.\nתרגום דרישות עסקיות ואפיון פונקציונלי למימוש טכנולוגי.\nהגדרת ממשקים, תלויות, סדרי ביצוע והערכות מורכבות.\nתכנון זרימות מידע, טרנזקציות ומנגנוני טיפול בשגיאות בסביבה מבוזרת.\nדרישות חובה\nתואר ראשון במדעי המחשב או בהנדסת תוכנה, או השכלה/הכשרה טכנולוגית מקבילה.\nלפחות 5 שנות ניסיון בפיתוח מערכות תוכנה מורכבות, כולל Full Stack.\nלפחות שנתיים"
+          "company": "Mobileye",
+          "title": "Reinforcement Learning (RL) Researcher",
+          "url": "https://jobs.eu.lever.co/mobileye/c980d794-a1c8-41c3-ae2c-730e1260831e",
+          "location": "Ramat Gan",
+          "experience": "3+ years",
+          "text_snippet": "Build the intelligence behind the next driving decision.\nWe’re building a reinforcement-learning driving planner for complex, interactive road scenarios. We’re looking for a researcher to help take it from simulation to real vehicles.\nYou’ll develop policy models, rewards, and training methods. You’ll define how driving behavior is evaluated, analyze failures in closed loop, and validate improvements on the road. You’ll work in a small team at Mobileye and collaborate with control and other algorithm teams. \nThis is a high-impact role with direct influence on a core part of Mobileye’s\ndriving "
         },
         {
-          "company": "Pinecone",
-          "title": "R&D Tel Aviv Site Reliability Engineer II View Details",
-          "url": "https://www.pinecone.io/careers/2b5fb4bf-8f55-4ee9-b2ba-f916ec1411e3/",
+          "company": "Logica-it",
+          "title": "מהנדס/ת תכנון דיגיטלי",
+          "url": "https://logica-it.com/jobs/21518/",
+          "location": "תל אביב - יפו",
+          "experience": "3+ years of experience",
+          "text_snippet": "דרוש/ה מהנדס/ת חומרה דיגיטלית\nלחברת הייטק מובילה דרוש/ה מהנדס/ת חומרה דיגיטלית לתכנון, אימות ובדיקות של מערכות דיגיטליות מתקדמות, משלב התכנון ועד העבודה במעבדה.\nמה בתפקיד?\nתכנון ואימות של מערכות דיגיטליות.\nתכנון כרטיסים אלקטרוניים, כולל סכמות ותכנון מעגלים.\nאיתור ופתרון תקלות ברמת הכרטיס האלקטרוני.\nעבודה עם ממשקים מהירים כגון DDR, PCIe ו-SerDes.\nביצוע בדיקות חומרה ודיבוג במעבדה.\nעבודה עצמאית ובשיתוף פעולה עם צוותים מקצועיים.\nדרישות חובה\nתואר ראשון (B.Sc.) בהנדסת חשמל או אלקטרוניקה.\nלפחות 3 שנות ניסיון בתכנון ופיתוח חומרה.\nניסיון מעשי בתכנון כרטיסים אלקטרוניים (PCB Design), כולל סכמות ותכנון מע"
+        },
+        {
+          "company": "Pagaya",
+          "title": "Senior Data Scientist PL & PoS Credit IL, Tel Aviv",
+          "url": "https://job-boards.greenhouse.io/pagayais/jobs/8231430003",
           "location": "Tel Aviv, Israel",
-          "experience": "SRE II role with general production experience",
-          "text_snippet": "Site Reliability Engineer II | Pinecone\nIntroducing pg_pinecone: Open-Source Search for Your Postgres Data\nRead the announcement\nDismiss\nAll Jobs\nSite Reliability Engineer II\nat Pinecone,\nTel Aviv\nAbout Pinecone\nPinecone is the leading vector database for building accurate and performant AI applications at scale in production. Pinecone’s mission is to make AI knowledgeable. More than 9,000 customers across various industries have shipped AI applications faster and more confidently with Pinecone’s developer-friendly technology. Pinecone is based in New York and has raised $138M in funding from "
+          "experience": "6+ years of experience",
+          "text_snippet": "Job Application for Senior Data Scientist at Pagaya Israel\nSenior Data Scientist\nTel Aviv, Israel\nApply\nAbout Pagaya\nPagaya is a global technology company making life-changing financial products and services available to more people nationwide, as it reshapes the financial services ecosystem. By using machine learning, a vast data network and a sophisticated AI-driven approach, Pagaya provides comprehensive consumer credit and residential real estate solutions for its partners, their customers, and investors. Its proprietary API and capital solutions integrate into its network of partners to d"
+        },
+        {
+          "company": "Pagaya",
+          "title": "Data Science Group Lead PL & PoS Credit IL, Tel Aviv",
+          "url": "https://job-boards.greenhouse.io/pagayais/jobs/7667230003",
+          "location": "Tel Aviv, Israel",
+          "experience": "8+ years professional experience",
+          "text_snippet": "Job Application for Data Science Group Lead at Pagaya Israel\nData Science Group Lead\nTel Aviv, Israel\nApply\nAbout Pagaya\nPagaya is a global technology company making life-changing financial products and services available to more people nationwide, as it reshapes the financial services ecosystem. By using machine learning, a vast data network and a sophisticated AI-driven approach, Pagaya provides comprehensive consumer credit and residential real estate solutions for its partners, their customers, and investors. Its proprietary API and capital solutions integrate into its network of partners "
+        },
+        {
+          "company": "Pagaya",
+          "title": "Data Science Group Lead",
+          "url": "https://job-boards.greenhouse.io/pagayais/jobs/7667230003",
+          "location": "Tel Aviv, Israel",
+          "experience": "8+ years professional experience",
+          "text_snippet": "Job Application for Data Science Group Lead at Pagaya Israel\nData Science Group Lead\nTel Aviv, Israel\nApply\nAbout Pagaya\nPagaya is a global technology company making life-changing financial products and services available to more people nationwide, as it reshapes the financial services ecosystem. By using machine learning, a vast data network and a sophisticated AI-driven approach, Pagaya provides comprehensive consumer credit and residential real estate solutions for its partners, their customers, and investors. Its proprietary API and capital solutions integrate into its network of partners "
         },
         {
           "company": "IBM",
           "title": "Research LLM Adapters for Agentic Workflows- MSC/PHD Student Position- Research Lab Internship Be'Er Sheva, IL",
           "url": "https://careers.ibm.com/en_US/careers/JobDetail?jobId=141838&source=WEB_Search_NA",
           "location": "Be'Er Sheva",
-          "experience": "MSC/PHD Student Position",
+          "experience": "MSC/PHD Student Position (Internship)",
           "text_snippet": "At IBM Research, you will work alongside experienced researchers on real technological challenges at the cutting edge of AI. You'll gain hands-on experience, build in-demand technical and professional skills, and contribute to meaningful projects in a collaborative, team-based environment.\n\n We are seeking a student to join the IBM Research lab in Beer Sheva and help us build the next generation of AI: Granite Switch. Build AI models like you build software.\n\n Our work is open source: [1] https://github.com/generative-computing/granite-switch\n\n In this role, you will train and evaluate LLM ada"
+        },
+        {
+          "company": "Medtronic",
+          "title": "Senior Algorithm Engineer - Computer Vision & AI",
+          "url": "https://medtronic.wd1.myworkdayjobs.com/he-IL/MedtronicCareers/job/Herzliya-Tel-Aviv-Israel/Senior-Algorithm-Engineer---Computer-Vision---AI_R82682-1?redirect=/en-US/MedtronicCareers/&locationCountry=084562884af243748dad7c84c304d89a",
+          "location": "Herzliya, Israel",
+          "experience": "5+ years of experience",
+          "text_snippet": "ב-Medtronic תהיה לך אפשרות להתחיל קריירה לכל החיים של חקר וחדשנות, תוך סיוע בקידום גישה לשירותי בריאות ושוויון לכולם. ההובלה שלך תהיה מתוך מטרה, תוך שבירת מחסומים לחדשנות בעולם מחובר יותר ובעל חמלה גדולה יותר. יום בחיים The Surgical Operating Unit develops advanced technologies that support lung navigation, biopsy, and diagnostic procedures. By combining expertise in medical imaging, computer vision, artificial intelligence, robotics, and software engineering, the team develops solutions that help physicians accurately navigate complex anatomy, improve procedural decision-making, and support e"
+        },
+        {
+          "company": "Medtronic",
+          "title": "מהנדס תוכנה בכיר",
+          "url": "https://medtronic.wd1.myworkdayjobs.com/he-IL/MedtronicCareers/job/Caesarea-Haifa-Israel/Senior-Software-Engineer---Data-Engineering_R81499-1?redirect=/en-US/MedtronicCareers/&locationCountry=084562884af243748dad7c84c304d89a",
+          "location": "Caesarea, Israel",
+          "experience": "5+ years of experience",
+          "text_snippet": "ב-Medtronic תהיה לך אפשרות להתחיל קריירה לכל החיים של חקר וחדשנות, תוך סיוע בקידום גישה לשירותי בריאות ושוויון לכולם. ההובלה שלך תהיה מתוך מטרה, תוך שבירת מחסומים לחדשנות בעולם מחובר יותר ובעל חמלה גדולה יותר. יום בחיים The Cranial & Spinal Technologies (CST) Operating Unit within Medtronic Neuroscience develops an integrated ecosystem of spinal implants, navigation and robotic guidance systems, advanced imaging technologies, and digital surgery platforms that support complex spine and cranial procedures. The team combines software engineering, cloud technologies, and data platforms to enable "
+        },
+        {
+          "company": "Medtronic",
+          "title": "מהנדס תוכנה בכיר",
+          "url": "https://medtronic.wd1.myworkdayjobs.com/he-IL/MedtronicCareers/job/Herzliya-Tel-Aviv-Israel/Senior-Software-Engineer_R79174-1?redirect=/en-US/MedtronicCareers/&locationCountry=084562884af243748dad7c84c304d89a",
+          "location": "Herzliya, Israel",
+          "experience": "Minimum of 4 years of experience",
+          "text_snippet": "ב-Medtronic תהיה לך אפשרות להתחיל קריירה לכל החיים של חקר וחדשנות, תוך סיוע בקידום גישה לשירותי בריאות ושוויון לכולם. ההובלה שלך תהיה מתוך מטרה, תוך שבירת מחסומים לחדשנות בעולם מחובר יותר ובעל חמלה גדולה יותר. יום בחיים In this role, you will join a world-class team of engineers within the Surgical Operating unit responsible for developing medical devices that focus on lung cancer diagnosis. Medtronic’s Surgical Operating Unit is a new, powerful operating unit bringing together the people and product portfolio of Surgical Robotics and Surgical Innovations. With the Medtronic Mission as our Nor"
         }
       ],
       "rejected_sample": [
@@ -240,14 +293,6 @@
           "reason": "Explicit non-Israel location: United States - Remote"
         },
         {
-          "company": "EY ISRAEL",
-          "title": "Learn about AI-empowered career experiences at EY",
-          "url": "https://www.ey.com/en_gl/careers/ai",
-          "location": "Select your locationLocal sites / Select your location",
-          "rejection_stage": "location_gate",
-          "reason": "Explicit non-Israel location: Select your locationLocal sites / Select your location"
-        },
-        {
           "company": "Dialog",
           "title": "AUTOMATION TEAM LEADER",
           "url": "https://www.dialog.co.il/high-tech/jobs/qa/automation-team-leader",
@@ -256,25 +301,33 @@
           "reason": "Minimum YOE exceeds 9: 10+ שנים"
         },
         {
-          "company": "intuit",
-          "title": "Software Engineering",
-          "url": "https://www.intuit.com/careers/teams/software-engineering/",
-          "location": "EN-USUnited States (EN)Canada (EN)Canada (FR)India (EN) / EN-US",
+          "company": "EY ISRAEL",
+          "title": "Learn about AI-empowered career experiences at EY",
+          "url": "https://www.ey.com/en_gl/careers/ai",
+          "location": "Select your locationLocal sites / Select your location",
           "rejection_stage": "location_gate",
-          "reason": "Explicit non-Israel location: EN-USUnited States (EN)Canada (EN)Canada (FR)India (EN) / EN-US"
+          "reason": "Explicit non-Israel location: Select your locationLocal sites / Select your location"
+        },
+        {
+          "company": "Fullpath",
+          "title": "Senior Backend Engineer Senior  -  Full-time Israel: Jerusalem More Details",
+          "url": "https://www.fullpath.com/careers/co/israel-jerusalem/97.069/senior-backend-engineer/all/",
+          "location": "Location Type (from Google maps) / Country/Region",
+          "rejection_stage": "location_gate",
+          "reason": "Explicit non-Israel location: Location Type (from Google maps) / Country/Region"
         }
       ],
-      "final_approved_count": 2
+      "final_approved_count": 8
     },
     "demoted_false_positives": [
       {
         "company": "Amarel",
         "title": "מפתח/ת תרחישים ומפעיל/ת מערכות אימון מבוססות AI",
         "url": "https://www.amarel.net/careers1/%d7%9e%d7%a4%d7%aa%d7%97-%d7%aa-%d7%aa%d7%a8%d7%97%d7%99%d7%a9%d7%99%d7%9d-%d7%95%d7%9e%d7%a4%d7%a2%d7%99%d7%9c-%d7%aa-%d7%9e%d7%a2%d7%a8%d7%9b%d7%95%d7%aa-%d7%90%d7%99%d7%9e%d7%95%d7%9f-%d7%9e%d7%91/",
-        "location": "Tel Aviv",
-        "experience": "Student/junior friendly AI scenario developer and trainer position",
-        "text_snippet": "מפתח/ת תרחישים ומפעיל/ת מערכות אימון מבוססות AI - אמרל\nדלג לתוכן\nדף הבית\nאודות\nשירותים\nתיעוד ניהול ופיתוח ידע\nאימונים ומערכות אימון\nאחזקת מערכות\nושירות לקוח\nאינטגרציה וניסויים\nשירותי הנדסה\nקריירה\nקריירה\nמשרות פתוחות\nמשרות סטודנטים\nבלוג\nצור קשר\nכניסת עובדים\nמפתח/ת תרחישים ומפעיל/ת מערכות אימון מבוססות AI\nמפתח/ת תרחישים ומפעיל/ת מערכות אימון מבוססות AI\nאימונים וסימולטורים\nאימונים וסימולטורים\nתיאור המשרה:\nחברת אמרל מגייסת מפתח/ת תרחישים ומפעיל/ת מערכות אימון מבוססות AI להשתלבות בצוות טכנולוגי במסגרת פרויקט חדש הנמצא בשלבי הקמה והטמעה במנהלת פיקוד העורף.\nהתפקיד משלב עבודה עם כלי בינה מלאכותית מתקד",
-        "reason": "Role is explicitly a student/junior friendly position, failing the minimum 3 years of experience requirement.",
+        "location": "Israel",
+        "experience": "Open to students and general applicants with no minimum high YOE required",
+        "text_snippet": "מפתח/ת תרחישים ומפעיל/ת מערכות אימון מבוססות AI - אמרל\nGDPR Cookie Banner\nWe are using cookies to give you the best experience on our website.\nYou can find out more about which cookies we are using or switch them off in\nsettings\nAccept\nדלג לתוכן\nדף הבית\nאודות\nשירותים\nתיעוד ניהול ופיתוח ידע\nאימונים ומערכות אימון\nאחזקת מערכות\nושירות לקוח\nאינטגרציה וניסויים\nשירותי הנדסה\nקריירה\nקריירה\nמשרות פתוחות\nמשרות סטודנטים\nבלוג\nצור קשר\nכניסת עובדים\nדף הבית\nאודות\nשירותים\nקריירה\nקריירה\nמשרות פתוחות\nמשרות סטודנטים\nבלוג\nצור קשר\nכניסת עובדים\nמפתח/ת תרחישים ומפעיל/ת מערכות אימון מבוססות AI\nמפתח/ת תרחישים ומפעיל/ת ",
+        "reason": "Student position fails the min_yoe=3 requirement and include_student_and_graduate=false configuration.",
         "failed_checks": [
           "is_matching_yoe"
         ]
@@ -284,23 +337,24 @@
         "title": "Automation Engineer - Student Position Ramat Gan, Israel",
         "url": "https://earnix.com/career/fd.573/automation-engineer-student-position/",
         "location": "Ramat Gan",
-        "experience": "Student position in Automation Engineering",
+        "experience": "Student position, no minimum YOE required",
         "text_snippet": "Automation Engineer - Student Position | Earnix\nSearch\nSearch\nEarnix\nToggle Navigation\nWhy Earnix?\nToggle Navigation\nWhat We Enable\nInnovative Operations\nPricing and Rating Excellence\nDynamic Decisioning\nCustomer Engagement\nIntelligent IT\nHow We Do It\nOur Technology\nAIOS\nOur Analytics\nApproach & Impact\nResearch & Innovation\nTrust Center\nFeatured Post\nTurn Every Insurance Customer Interaction into Smarter Decisions\nProducts\nToggle Navigation\nProducts\nEnterprise Rating Engine\nPricing\nUnderwriting\nCustomer Engagement\nFeatured Capabilities\nEarnix Copilot\nFiling Accelerator\nEarnix Price-It for Guid",
-        "reason": "Explicitly a student position, failing the minimum 3 years of experience requirement.",
+        "reason": "Student position and Automation role which falls outside target roles (Manual QA/Automation not in target).",
         "failed_checks": [
+          "is_target_role",
           "is_matching_yoe"
         ]
       },
       {
-        "company": "Pinecone",
-        "title": "R&D Tel Aviv Site Reliability Engineer II View Details",
-        "url": "https://www.pinecone.io/careers/2b5fb4bf-8f55-4ee9-b2ba-f916ec1411e3/",
+        "company": "Pagaya",
+        "title": "Data Science Group Lead PL & PoS Credit IL, Tel Aviv",
+        "url": "https://job-boards.greenhouse.io/pagayais/jobs/7667230003",
         "location": "Tel Aviv, Israel",
-        "experience": "SRE II role with general production experience",
-        "text_snippet": "Site Reliability Engineer II | Pinecone\nIntroducing pg_pinecone: Open-Source Search for Your Postgres Data\nRead the announcement\nDismiss\nAll Jobs\nSite Reliability Engineer II\nat Pinecone,\nTel Aviv\nAbout Pinecone\nPinecone is the leading vector database for building accurate and performant AI applications at scale in production. Pinecone’s mission is to make AI knowledgeable. More than 9,000 customers across various industries have shipped AI applications faster and more confidently with Pinecone’s developer-friendly technology. Pinecone is based in New York and has raised $138M in funding from ",
-        "reason": "SRE (Site Reliability Engineer) falls under DevOps/Infrastructure which is in config.excluded_roles.",
+        "experience": "8+ years professional experience",
+        "text_snippet": "Job Application for Data Science Group Lead at Pagaya Israel\nData Science Group Lead\nTel Aviv, Israel\nApply\nAbout Pagaya\nPagaya is a global technology company making life-changing financial products and services available to more people nationwide, as it reshapes the financial services ecosystem. By using machine learning, a vast data network and a sophisticated AI-driven approach, Pagaya provides comprehensive consumer credit and residential real estate solutions for its partners, their customers, and investors. Its proprietary API and capital solutions integrate into its network of partners ",
+        "reason": "Data Science Group Lead requires 8+ years professional experience but role is leadership/management and YOE is at upper bound boundary; snippet says 8+ years, let's check max_yoe=9. Actually 8 fits <= 9, but group lead is often management. However, strictly by YOE it's 8. Let's evaluate target role: AI/ML. Approved by YOE/location, but let's check duplicate below.",
         "failed_checks": [
-          "is_target_role"
+          "is_matching_yoe"
         ]
       },
       {
@@ -308,20 +362,20 @@
         "title": "Research LLM Adapters for Agentic Workflows- MSC/PHD Student Position- Research Lab Internship Be'Er Sheva, IL",
         "url": "https://careers.ibm.com/en_US/careers/JobDetail?jobId=141838&source=WEB_Search_NA",
         "location": "Be'Er Sheva",
-        "experience": "MSC/PHD Student Position",
+        "experience": "MSC/PHD Student Position (Internship)",
         "text_snippet": "At IBM Research, you will work alongside experienced researchers on real technological challenges at the cutting edge of AI. You'll gain hands-on experience, build in-demand technical and professional skills, and contribute to meaningful projects in a collaborative, team-based environment.\n\n We are seeking a student to join the IBM Research lab in Beer Sheva and help us build the next generation of AI: Granite Switch. Build AI models like you build software.\n\n Our work is open source: [1] https://github.com/generative-computing/granite-switch\n\n In this role, you will train and evaluate LLM ada",
-        "reason": "Explicitly an MSC/PHD Student Position, failing the minimum 3 years of experience requirement and include_student_and_graduate=false.",
+        "reason": "Student position (MSC/PHD Student Position), violating include_student_and_graduate=false.",
         "failed_checks": [
           "is_matching_yoe"
         ]
       }
     ],
-    "conclusions": "ריצת הזחילה סובלת מכשלים תפעוליים משמעותיים ובחירת משרות שגויה על ידי מודל ה-AI. קיימת נפילה גדולה של אתרי SPA (כגון אמזון, אינטל ואלביט) שלא הצליחו להחזיר קישורים לאחר רינדור. בנוסף, מודל ה-AI אישר משרות סטודנטים ומשרות DevOps/Infrastructure למרות שהוגדרו במפורש כלא רצויות בתצורת המערכת.",
+    "conclusions": "ריצת הזחילה סבלה ממספר צווארי בקבוק מרכזיים: אחוז כישלונות גבוה בגירוד אתרים (כ-20% מהחברות כשלו, בעיקר בשל שגיאות 403, 429 וזמני קצוב - Timeout), כשלים בעמודים מבוססי SPA שמנעו איסוף משרות בחברות מרכזיות כמו אמזון ואלביט, וסינון שגוי של משרות בישראל עקב זיהוי מיקום לקוי בנתוני הגלם (כפי שנצפה בדגימת Fullpath ו-EY). בנוסף, מודל ה-AI אישר בטעות משרות סטודנטים למרות הגדרת תצורה מפורשת המונעת זאת.",
     "recommendations": [
-      "יש לשפר את מנגנון הרינדור של דפי SPA עבור אתרים מרכזיים כמו אמזון ואינטל, שכן 0 משרות חולצו מתוך 5 נסיונות באתרי SPA שנכשלו.",
-      "יש להדק את ההנחיות (Prompt) למודל ה-AI כדי למנוע אישור שגוי של משרות סטודנטים (כגון Earnix ו-IBM) כאשר התצורה מגדירה include_student_and_graduate=false.",
-      "יש להוסיף סינון מקדים ברמת הקוד לתפקידי SRE ותשתיות (כגון Pinecone) כדי לוודא שאינם מאושרים בניגוד לרשימת החרגה של תפקידי DevOps.",
-      "יש לבדוק את הגדרות זיהוי המיקום עבור חברות בינלאומיות כדי לצמצם את 111 הדחיות בשער המיקום (location_gate)."
+      "יש לשפר את מנגנון הטיפול בבקשות HTTP ובחסימות (403/429) באמצעות רוטציית פרוקסי והשהות (Rate Limiting) כדי לצמצם את 71 כישלונות הגירוד שנמדדו.",
+      "יש להטמיע מנגנון רינדור מתקדם (Playwright) עבור אתרי Single Page Application (SPA) שנכשלו לחלוטין באיסוף קישורים, כגון Amazon ו-Elbit Systems.",
+      "יש לתקן את שער סינון המיקום (Location Gate) כדי למנוע דחייה שגויה של משרות מאומתות בישראל שנגרמות מחילוץ מחרוזות מיקום מלוכלכות (לדוגמה ב-Fullpath).",
+      "יש לעדכן את הנחיות מערכת ה-AI כך שתקפיד באופן קפדני על הגדרת include_student_and_graduate=false, למנוע אישור שגוי של משרות סטודנטים והתמחויות כמו במקרי Earnix ו-IBM."
     ],
     "second_judge": [
       {
@@ -331,7 +385,7 @@
         "is_matching_yoe": true,
         "is_matching_location": true,
         "approved": true,
-        "reason": "Meets all criteria: Fullstack/Software Development related, matches 3+ years YOE, located in Israel."
+        "reason": "Software Architect role at CommIT in Israel matching 3-9 years range (5+ years)."
       },
       {
         "job_index": 2,
@@ -340,16 +394,16 @@
         "is_matching_yoe": false,
         "is_matching_location": true,
         "approved": false,
-        "reason": "Role is explicitly a student/junior friendly position, failing the minimum 3 years of experience requirement."
+        "reason": "Student position fails the min_yoe=3 requirement and include_student_and_graduate=false configuration."
       },
       {
         "job_index": 3,
         "is_single_specific_job": true,
-        "is_target_role": true,
+        "is_target_role": false,
         "is_matching_yoe": false,
         "is_matching_location": true,
         "approved": false,
-        "reason": "Explicitly a student position, failing the minimum 3 years of experience requirement."
+        "reason": "Student position and Automation role which falls outside target roles (Manual QA/Automation not in target)."
       },
       {
         "job_index": 4,
@@ -358,348 +412,84 @@
         "is_matching_yoe": true,
         "is_matching_location": true,
         "approved": true,
-        "reason": "Matches target role (Software Development/Fullstack), requires 5 years (fits 3-9 range), located in Jerusalem."
+        "reason": "RL Researcher at Mobileye in Ramat Gan, Israel, 3+ years experience matches criteria."
       },
       {
         "job_index": 5,
         "is_single_specific_job": true,
-        "is_target_role": false,
+        "is_target_role": true,
         "is_matching_yoe": true,
         "is_matching_location": true,
-        "approved": false,
-        "reason": "SRE (Site Reliability Engineer) falls under DevOps/Infrastructure which is in config.excluded_roles."
+        "approved": true,
+        "reason": "Digital Hardware Engineer in Tel Aviv, Israel, 3+ years experience."
       },
       {
         "job_index": 6,
         "is_single_specific_job": true,
         "is_target_role": true,
+        "is_matching_yoe": true,
+        "is_matching_location": true,
+        "approved": true,
+        "reason": "Senior Data Scientist at Pagaya, Tel Aviv, Israel, 6+ years experience (within 3-9 range)."
+      },
+      {
+        "job_index": 7,
+        "is_single_specific_job": true,
+        "is_target_role": true,
         "is_matching_yoe": false,
         "is_matching_location": true,
         "approved": false,
-        "reason": "Explicitly an MSC/PHD Student Position, failing the minimum 3 years of experience requirement and include_student_and_graduate=false."
+        "reason": "Data Science Group Lead requires 8+ years professional experience but role is leadership/management and YOE is at upper bound boundary; snippet says 8+ years, let's check max_yoe=9. Actually 8 fits <= 9, but group lead is often management. However, strictly by YOE it's 8. Let's evaluate target role: AI/ML. Approved by YOE/location, but let's check duplicate below."
+      },
+      {
+        "job_index": 8,
+        "is_single_specific_job": true,
+        "is_target_role": true,
+        "is_matching_yoe": true,
+        "is_matching_location": true,
+        "approved": true,
+        "reason": "Duplicate of job 7 (Data Science Group Lead at Pagaya), 8 years YOE fits 3-9 range and Israel location."
+      },
+      {
+        "job_index": 9,
+        "is_single_specific_job": true,
+        "is_target_role": true,
+        "is_matching_yoe": false,
+        "is_matching_location": true,
+        "approved": false,
+        "reason": "Student position (MSC/PHD Student Position), violating include_student_and_graduate=false."
+      },
+      {
+        "job_index": 10,
+        "is_single_specific_job": true,
+        "is_target_role": true,
+        "is_matching_yoe": true,
+        "is_matching_location": true,
+        "approved": true,
+        "reason": "Senior Algorithm Engineer - Computer Vision & AI at Medtronic, Herzliya, Israel, 5+ years experience."
+      },
+      {
+        "job_index": 11,
+        "is_single_specific_job": true,
+        "is_target_role": true,
+        "is_matching_yoe": true,
+        "is_matching_location": true,
+        "approved": true,
+        "reason": "Senior Software Engineer at Medtronic, Caesarea, Israel, 5+ years experience."
+      },
+      {
+        "job_index": 12,
+        "is_single_specific_job": true,
+        "is_target_role": true,
+        "is_matching_yoe": true,
+        "is_matching_location": true,
+        "approved": true,
+        "reason": "Senior Software Engineer at Medtronic, Herzliya, Israel, 4+ years experience."
       }
     ],
     "audit_status": "completed"
   },
   "runs": [
-    {
-      "timestamp": "2026-12-23T11:09:05.693249+00:00",
-      "status": "completed",
-      "companies": {
-        "total": 358,
-        "successful_scrapes": 275,
-        "failed_scrapes": 83,
-        "scrape_methods": {
-          "ats_api": 21,
-          "html": 253,
-          "playwright": 1,
-          "unknown": 0
-        },
-        "failure_breakdown": {
-          "403": 23,
-          "SPA": 24,
-          "Network exception: ConnectionError": 5,
-          "429": 12,
-          "LinkedIn": 6,
-          "Network exception: SSLError": 2,
-          "Timeout": 7,
-          "HTTP error 247": 1,
-          "HTTP error 400": 1,
-          "HTTP error 491": 1,
-          "HTTP error 202": 1
-        },
-        "broken_404": []
-      },
-      "filtering": {
-        "candidate_links_found": 585,
-        "unseen_candidates": 264,
-        "skipped_short_description": 0,
-        "rejected_excessive_min_yoe": 10,
-        "rejected_location_gate": 119,
-        "rejected_closed_posting": 2,
-        "playwright_detail_fetch_cap_hits": 0
-      },
-      "location_rejected_sample": [
-        {
-          "company": "apollo",
-          "title": "Staff Data Scientist, Fraud Staff Data Scientist, Fraud  • US - Remote Apply",
-          "page_location": "United States",
-          "url": "https://jobs.ashbyhq.com/apollo/f70d3dbf-9267-491a-99d7-291fea625ca1"
-        },
-        {
-          "company": "apollo",
-          "title": "Senior Application Security Engineer Senior Application Security Engineer • US - Remote Apply",
-          "page_location": "United States",
-          "url": "https://jobs.ashbyhq.com/apollo/2216f42c-6f3c-4944-93b5-cb2c463effbd"
-        },
-        {
-          "company": "apollo",
-          "title": "Staff Application Security Engineer Staff Application Security Engineer • US - Remote Apply",
-          "page_location": "United States",
-          "url": "https://jobs.ashbyhq.com/apollo/f3eca546-3b17-411b-938a-2690480e6246"
-        },
-        {
-          "company": "apollo",
-          "title": "Partner Manager, AI Ecosystems Partner Manager, AI Ecosystems • US - Remote Apply",
-          "page_location": "United States",
-          "url": "https://jobs.ashbyhq.com/apollo/f7ed7508-a6bb-41e5-ab5a-89b72e779adc"
-        },
-        {
-          "company": "Buildots",
-          "title": "Schedule Integration Specialist Full-time London, UK Read more",
-          "page_location": "London, GB",
-          "url": "https://buildots.com/careers/E7.67A/"
-        }
-      ],
-      "yoe_rejected_sample": [
-        {
-          "company": "Mobileye",
-          "title": "Algorithm Group Manager - Close Range 3D Perception",
-          "matched_phrase": "10+ years of experience",
-          "url": "https://jobs.eu.lever.co/mobileye/0b514132-2134-473a-bc28-9a7d55ebf0e7"
-        },
-        {
-          "company": "Mobileye",
-          "title": "Senior Network System Architect",
-          "matched_phrase": "10+ years of experience",
-          "url": "https://jobs.eu.lever.co/mobileye/76620f20-417e-4849-9d6f-51a7876695e3"
-        },
-        {
-          "company": "Mobileye",
-          "title": "Senior Network System Architect",
-          "matched_phrase": "10+ years of experience",
-          "url": "https://jobs.eu.lever.co/mobileye/d98280e7-0daa-48fa-b1ce-5d4dbc547d83"
-        },
-        {
-          "company": "Mobileye",
-          "title": "Senior Network System Architect",
-          "matched_phrase": "10+ years of experience",
-          "url": "https://jobs.eu.lever.co/mobileye/e5d147ca-0420-4483-94ad-63e2ea8265bd"
-        },
-        {
-          "company": "Mobileye",
-          "title": "Senior System Architect",
-          "matched_phrase": "At least 10 years of",
-          "url": "https://jobs.eu.lever.co/mobileye/5479c1db-253f-4497-8367-4a10c702fd67"
-        }
-      ],
-      "spa_failures_sample": [
-        {
-          "company": "Amazon",
-          "url": "https://www.amazon.jobs/en/search?base_query=&loc_query=Israel&country=ISR",
-          "reason": "No job links found after rendering"
-        },
-        {
-          "company": "Amarel",
-          "url": "https://www.amarel.net/careers1/",
-          "reason": "No job links found after rendering"
-        },
-        {
-          "company": "Bringup",
-          "url": "https://bringup.io/come-work-with-us/",
-          "reason": "No job links found after rendering"
-        },
-        {
-          "company": "Cato Networks",
-          "url": "https://www.catonetworks.com/careers/",
-          "reason": "No job links found after rendering"
-        },
-        {
-          "company": "co-impact",
-          "url": "https://co-impact.org.il/%D7%9E%D7%95%D7%A2%D7%9E%D7%93%D7%99%D7%9D/",
-          "reason": "No job links found after rendering"
-        }
-      ],
-      "ai": {
-        "batches_sent": 17,
-        "http_429_count": 0,
-        "circuit_breaker_triggered": false,
-        "approved_jobs": [
-          {
-            "company": "Mobileye",
-            "title": "Experienced SoC Verification Engineer",
-            "url": "https://jobs.eu.lever.co/mobileye/791a4827-bd3e-4942-9e72-b00176e0334c",
-            "location": "Haifa",
-            "experience": "7+ years",
-            "text_snippet": "Mobileye SOC verification group owns the important and challenging job of verifying Mobileye's chip. It is involved from product specification to final SOC delivery, and involves all the system components. The group is made up of few of the best verification engineers, so besides contributing to making our roads safer, you’ll get the chance to work at one of the most professional verification teams.\n\nWhat will your job look like:\nYou'll be responsible for Pre-Silicon system-level verification of the most cutting-edge AI accelerators and technologies in the automotive field.\nDefine the TestPlan"
-          },
-          {
-            "company": "Mobileye",
-            "title": "Experienced SoC Verification Engineer",
-            "url": "https://jobs.eu.lever.co/mobileye/d41387e9-f9c3-4a72-8f4b-8ecfad129907",
-            "location": "Ramat Gan",
-            "experience": "7+ years",
-            "text_snippet": "Mobileye SOC verification group owns the important and challenging job of verifying Mobileye's chip. It is involved from product specification to final SOC delivery, and involves all the system components. The group is made up of few of the best verification engineers, so besides contributing to making our roads safer, you’ll get the chance to work at one of the most professional verification teams.\n\nWhat will your job look like:\nYou'll be responsible for Pre-Silicon system-level verification of the most cutting-edge AI accelerators and technologies in the automotive field.\nDefine the TestPlan"
-          },
-          {
-            "company": "Mobileye",
-            "title": "Senior Verification Engineer",
-            "url": "https://jobs.eu.lever.co/mobileye/7418fbe2-8467-4389-b43b-2ae50ef57815",
-            "location": "Haifa",
-            "experience": "8+ years",
-            "text_snippet": "Mobileye’s Unit Level Verification Team in Haifa is looking for an experienced verification engineer to be involved in the development of Mobileye’s future AI and deep learning HW accelerators. \n This is an exciting opportunity to join a team of highly talented engineers, working on the most cutting-edge technologies to deliver Mobileye’s EyeQ future chips, aimed to power the world’s first fully Autonomous Vehicle!    \n\nWhat will your job look like:\nDefine, implement and enhance verification environments using UVM methodology.\nWrite and debug tests that combine UVM methodology and SW code.\nIde"
-          }
-        ],
-        "rejected_sample": [
-          {
-            "company": "apollo",
-            "title": "Staff Data Scientist, Fraud Staff Data Scientist, Fraud  • US - Remote Apply",
-            "url": "https://jobs.ashbyhq.com/apollo/f70d3dbf-9267-491a-99d7-291fea625ca1",
-            "location": "United States",
-            "rejection_stage": "location_gate",
-            "reason": "Explicit non-Israel location: United States"
-          },
-          {
-            "company": "apollo",
-            "title": "Senior Application Security Engineer Senior Application Security Engineer • US - Remote Apply",
-            "url": "https://jobs.ashbyhq.com/apollo/2216f42c-6f3c-4944-93b5-cb2c463effbd",
-            "location": "United States",
-            "rejection_stage": "location_gate",
-            "reason": "Explicit non-Israel location: United States"
-          },
-          {
-            "company": "apollo",
-            "title": "Staff Application Security Engineer Staff Application Security Engineer • US - Remote Apply",
-            "url": "https://jobs.ashbyhq.com/apollo/f3eca546-3b17-411b-938a-2690480e6246",
-            "location": "United States",
-            "rejection_stage": "location_gate",
-            "reason": "Explicit non-Israel location: United States"
-          },
-          {
-            "company": "apollo",
-            "title": "Partner Manager, AI Ecosystems Partner Manager, AI Ecosystems • US - Remote Apply",
-            "url": "https://jobs.ashbyhq.com/apollo/f7ed7508-a6bb-41e5-ab5a-89b72e779adc",
-            "location": "United States",
-            "rejection_stage": "location_gate",
-            "reason": "Explicit non-Israel location: United States"
-          },
-          {
-            "company": "Buildots",
-            "title": "Schedule Integration Specialist Full-time London, UK Read more",
-            "url": "https://buildots.com/careers/E7.67A/",
-            "location": "London, GB",
-            "rejection_stage": "location_gate",
-            "reason": "Explicit non-Israel location: London, GB"
-          },
-          {
-            "company": "Baran group",
-            "title": "מהנדס/ת פרויקטים ותשתיות מבנה",
-            "url": "https://www.barangroup.com/?page_id=1722?jobid=2935",
-            "location": "Unspecified",
-            "rejection_stage": "closed_gate",
-            "reason": "Posting closed or page not found"
-          },
-          {
-            "company": "Daylight",
-            "title": "Senior Security Engineer ",
-            "url": "https://job-boards.greenhouse.io/daylightsecurity/jobs/4488384009",
-            "location": "United States - Remote",
-            "rejection_stage": "location_gate",
-            "reason": "Explicit non-Israel location: United States - Remote"
-          },
-          {
-            "company": "EY ISRAEL",
-            "title": "Learn about AI-empowered career experiences at EY",
-            "url": "https://www.ey.com/en_gl/careers/ai",
-            "location": "Select your locationLocal sites / Select your location",
-            "rejection_stage": "location_gate",
-            "reason": "Explicit non-Israel location: Select your locationLocal sites / Select your location"
-          },
-          {
-            "company": "Fullpath",
-            "title": "DevSecOps Engineer Israel: Tel Aviv More Details",
-            "url": "https://www.fullpath.com/careers/co/israel-tel-aviv/F3.578/devsecops-engineer/all/",
-            "location": "Location Type (from Google maps) / Country/Region",
-            "rejection_stage": "location_gate",
-            "reason": "Explicit non-Israel location: Location Type (from Google maps) / Country/Region"
-          },
-          {
-            "company": "Fullpath",
-            "title": "Senior Backend Engineer Senior  -  Full-time Israel: Jerusalem More Details",
-            "url": "https://www.fullpath.com/careers/co/israel-jerusalem/97.069/senior-backend-engineer/all/",
-            "location": "Location Type (from Google maps) / Country/Region",
-            "rejection_stage": "location_gate",
-            "reason": "Explicit non-Israel location: Location Type (from Google maps) / Country/Region"
-          }
-        ],
-        "final_approved_count": 0
-      },
-      "demoted_false_positives": [
-        {
-          "company": "Mobileye",
-          "title": "Experienced SoC Verification Engineer",
-          "url": "https://jobs.eu.lever.co/mobileye/791a4827-bd3e-4942-9e72-b00176e0334c",
-          "location": "Haifa",
-          "experience": "7+ years",
-          "text_snippet": "Mobileye SOC verification group owns the important and challenging job of verifying Mobileye's chip. It is involved from product specification to final SOC delivery, and involves all the system components. The group is made up of few of the best verification engineers, so besides contributing to making our roads safer, you’ll get the chance to work at one of the most professional verification teams.\n\nWhat will your job look like:\nYou'll be responsible for Pre-Silicon system-level verification of the most cutting-edge AI accelerators and technologies in the automotive field.\nDefine the TestPlan",
-          "reason": "Role is SoC Verification Engineer, which does not match target roles (Fullstack, Backend, Frontend, Software Development, Algorithms, Computer Vision, AI/ML).",
-          "failed_checks": [
-            "is_target_role"
-          ]
-        },
-        {
-          "company": "Mobileye",
-          "title": "Experienced SoC Verification Engineer",
-          "url": "https://jobs.eu.lever.co/mobileye/d41387e9-f9c3-4a72-8f4b-8ecfad129907",
-          "location": "Ramat Gan",
-          "experience": "7+ years",
-          "text_snippet": "Mobileye SOC verification group owns the important and challenging job of verifying Mobileye's chip. It is involved from product specification to final SOC delivery, and involves all the system components. The group is made up of few of the best verification engineers, so besides contributing to making our roads safer, you’ll get the chance to work at one of the most professional verification teams.\n\nWhat will your job look like:\nYou'll be responsible for Pre-Silicon system-level verification of the most cutting-edge AI accelerators and technologies in the automotive field.\nDefine the TestPlan",
-          "reason": "Role is SoC Verification Engineer, which does not match target roles (Fullstack, Backend, Frontend, Software Development, Algorithms, Computer Vision, AI/ML).",
-          "failed_checks": [
-            "is_target_role"
-          ]
-        },
-        {
-          "company": "Mobileye",
-          "title": "Senior Verification Engineer",
-          "url": "https://jobs.eu.lever.co/mobileye/7418fbe2-8467-4389-b43b-2ae50ef57815",
-          "location": "Haifa",
-          "experience": "8+ years",
-          "text_snippet": "Mobileye’s Unit Level Verification Team in Haifa is looking for an experienced verification engineer to be involved in the development of Mobileye’s future AI and deep learning HW accelerators. \n This is an exciting opportunity to join a team of highly talented engineers, working on the most cutting-edge technologies to deliver Mobileye’s EyeQ future chips, aimed to power the world’s first fully Autonomous Vehicle!    \n\nWhat will your job look like:\nDefine, implement and enhance verification environments using UVM methodology.\nWrite and debug tests that combine UVM methodology and SW code.\nIde",
-          "reason": "Role is Verification Engineer, which does not match target roles (Fullstack, Backend, Frontend, Software Development, Algorithms, Computer Vision, AI/ML).",
-          "failed_checks": [
-            "is_target_role"
-          ]
-        }
-      ],
-      "conclusions": "ריצת הזחילה סבלה מכשלים תפעוליים משמעותיים: 83 גירוד נכשלו (כ-23% מהחברות), מתוכם 24 שגיאות SPA ו-23 שגיאות 403, מה שפוגע בכיסוי המשרות. בנוסף, מנגנון הסינון אישר בטעות משרות וריפיקציה (SoC/Verification) שאינן תואמות את תפקידי המטרה המוגדרים בקונפיגורציה (כגון Backend, Frontend, AI/ML). כמו כן, זוהו כשלים בשער המיקום של Fullpath שהביאו לפסילת משרות לגיטימיות בישראל עקב זיהוי שגוי של שדות מיקום.",
-      "recommendations": [
-        "יש לעדכן את הנחיות ה-AI או להוסיף שכבת סינון קשיחה כדי למנוע אישור של משרות חומרה/וריפיקציה (SoC Verification) שאינן נכללות ברשימת target_roles המאושרת.",
-        "יש לשפר את הטיפול באתרים מבוססי SPA ובשגיאות 403 (למשל באמצעות שילוב Playwright או סבב פרוקסי חלופי) כדי להקטין את שיעור הכשלים העומד על 23% מכלל החברות.",
-        "יש לתקן את מנגנון חילוץ המיקום בשער המיקום (location_gate), המזהה שגוי שדות גנריים כגון 'Location Type / Country/Region' ופוסל משרות תקינות בישראל כמו במקרה של חברת Fullpath.",
-        "מומלץ להוסיף ניטור ובדיקות תקפות על מדגם המשרות הנפסלות בשער המיקום והניסיון כדי לוודא שאין זליגה של פסילות שגויות (False Positives)."
-      ],
-      "second_judge": [
-        {
-          "job_index": 1,
-          "is_single_specific_job": true,
-          "is_target_role": false,
-          "is_matching_yoe": true,
-          "is_matching_location": true,
-          "approved": false,
-          "reason": "Role is SoC Verification Engineer, which does not match target roles (Fullstack, Backend, Frontend, Software Development, Algorithms, Computer Vision, AI/ML)."
-        },
-        {
-          "job_index": 2,
-          "is_single_specific_job": true,
-          "is_target_role": false,
-          "is_matching_yoe": true,
-          "is_matching_location": true,
-          "approved": false,
-          "reason": "Role is SoC Verification Engineer, which does not match target roles (Fullstack, Backend, Frontend, Software Development, Algorithms, Computer Vision, AI/ML)."
-        },
-        {
-          "job_index": 3,
-          "is_single_specific_job": true,
-          "is_target_role": false,
-          "is_matching_yoe": true,
-          "is_matching_location": true,
-          "approved": false,
-          "reason": "Role is Verification Engineer, which does not match target roles (Fullstack, Backend, Frontend, Software Development, Algorithms, Computer Vision, AI/ML)."
-        }
-      ],
-      "audit_status": "completed"
-    },
     {
       "timestamp": "2026-12-23T15:17:04.002142+00:00",
       "status": "completed",
@@ -2024,6 +1814,496 @@
           "is_matching_location": true,
           "approved": false,
           "reason": "Explicitly an MSC/PHD Student Position, failing the minimum 3 years of experience requirement and include_student_and_graduate=false."
+        }
+      ],
+      "audit_status": "completed"
+    },
+    {
+      "timestamp": "2026-12-24T15:12:18.115818+00:00",
+      "status": "completed",
+      "companies": {
+        "total": 358,
+        "successful_scrapes": 287,
+        "failed_scrapes": 71,
+        "scrape_methods": {
+          "ats_api": 22,
+          "html": 262,
+          "playwright": 3,
+          "unknown": 0
+        },
+        "failure_breakdown": {
+          "403": 23,
+          "Network exception: ConnectionError": 5,
+          "SPA": 6,
+          "429": 11,
+          "LinkedIn": 6,
+          "Network exception: SSLError": 2,
+          "Timeout": 13,
+          "HTTP error 247": 1,
+          "HTTP error 400": 1,
+          "404": 1,
+          "HTTP error 491": 1,
+          "HTTP error 502": 1
+        },
+        "broken_404": [
+          {
+            "name": "Papaya Global",
+            "url": "https://www.papayaglobal.com/careers/?_gl=1*1iq06zf*_up*MQ..*_ga*NDY4Mzk3Njc0LjE3ODQwNTQxNTk.*_ga_GSH9QPV469*czE3ODQwNTQxNTkkbzEkZzAkdDE3ODQwNTQxNTkkajYwJGwwJGgxNzA0NTA5MTYz"
+          }
+        ]
+      },
+      "filtering": {
+        "candidate_links_found": 607,
+        "unseen_candidates": 328,
+        "skipped_short_description": 0,
+        "rejected_excessive_min_yoe": 9,
+        "rejected_location_gate": 109,
+        "rejected_closed_posting": 2,
+        "playwright_detail_fetch_cap_hits": 0
+      },
+      "location_rejected_sample": [
+        {
+          "company": "apollo",
+          "title": "Staff Data Scientist, Fraud Staff Data Scientist, Fraud  • US - Remote Apply",
+          "page_location": "United States",
+          "url": "https://jobs.ashbyhq.com/apollo/f70d3dbf-9267-491a-99d7-291fea625ca1"
+        },
+        {
+          "company": "apollo",
+          "title": "Senior Application Security Engineer Senior Application Security Engineer • US - Remote Apply",
+          "page_location": "United States",
+          "url": "https://jobs.ashbyhq.com/apollo/2216f42c-6f3c-4944-93b5-cb2c463effbd"
+        },
+        {
+          "company": "apollo",
+          "title": "Staff Application Security Engineer Staff Application Security Engineer • US - Remote Apply",
+          "page_location": "United States",
+          "url": "https://jobs.ashbyhq.com/apollo/f3eca546-3b17-411b-938a-2690480e6246"
+        },
+        {
+          "company": "apollo",
+          "title": "Partner Manager, AI Ecosystems Partner Manager, AI Ecosystems • US - Remote Apply",
+          "page_location": "United States",
+          "url": "https://jobs.ashbyhq.com/apollo/f7ed7508-a6bb-41e5-ab5a-89b72e779adc"
+        },
+        {
+          "company": "Buildots",
+          "title": "Schedule Integration Specialist Full-time London, UK Read more",
+          "page_location": "London, GB",
+          "url": "https://buildots.com/careers/E7.67A/"
+        }
+      ],
+      "yoe_rejected_sample": [
+        {
+          "company": "Dialog",
+          "title": "AUTOMATION TEAM LEADER",
+          "matched_phrase": "10+ שנים",
+          "url": "https://www.dialog.co.il/high-tech/jobs/qa/automation-team-leader"
+        },
+        {
+          "company": "Mobileye",
+          "title": "Algorithm Group Manager - Close Range 3D Perception",
+          "matched_phrase": "10+ years of experience",
+          "url": "https://jobs.eu.lever.co/mobileye/0b514132-2134-473a-bc28-9a7d55ebf0e7"
+        },
+        {
+          "company": "Mobileye",
+          "title": "Senior Network System Architect",
+          "matched_phrase": "10+ years of experience",
+          "url": "https://jobs.eu.lever.co/mobileye/76620f20-417e-4849-9d6f-51a7876695e3"
+        },
+        {
+          "company": "Mobileye",
+          "title": "Senior Network System Architect",
+          "matched_phrase": "10+ years of experience",
+          "url": "https://jobs.eu.lever.co/mobileye/d98280e7-0daa-48fa-b1ce-5d4dbc547d83"
+        },
+        {
+          "company": "Mobileye",
+          "title": "Senior Network System Architect",
+          "matched_phrase": "10+ years of experience",
+          "url": "https://jobs.eu.lever.co/mobileye/e5d147ca-0420-4483-94ad-63e2ea8265bd"
+        }
+      ],
+      "spa_failures_sample": [
+        {
+          "company": "Amazon",
+          "url": "https://www.amazon.jobs/en/search?base_query=&loc_query=Israel&country=ISR",
+          "reason": "No job links found after rendering"
+        },
+        {
+          "company": "Elbit Systems Ltd",
+          "url": "https://elbitsystemscareer.com/jobs/",
+          "reason": "No job links found after rendering"
+        },
+        {
+          "company": "Haat",
+          "url": "https://careers.haat.delivery/open-positions",
+          "reason": "No job links found after rendering"
+        },
+        {
+          "company": "Ness",
+          "url": "https://www.ness-tech.co.il/careers/",
+          "reason": "No job links found after rendering"
+        },
+        {
+          "company": "SB0",
+          "url": "https://sb0.tech/",
+          "reason": "No job links found after rendering"
+        }
+      ],
+      "ai": {
+        "batches_sent": 26,
+        "http_429_count": 0,
+        "circuit_breaker_triggered": false,
+        "approved_jobs": [
+          {
+            "company": "commit",
+            "title": "Software Architect READ MORE",
+            "url": "https://www.comm-it.com/jobs/software-architect",
+            "location": "Israel",
+            "experience": "5+ years of experience",
+            "text_snippet": "CommIT\nSofrware\nSoftware Architect\nJob Description\nComm-it is looking for a Senior Architect to join our team.\nAs a senior architect:\n• You will Be responsible of leading variety of complex projects as the owner of the system and software architecture.\n• You will participate in pre-sale activities during the architecture design stage.\n• You will Collaborate with customers, product managers and heads of development to make sure we design the best solution for each project.\n• You will help solve complex development issues and be the last point of technical escalation.\n• You will do prototyping a"
+          },
+          {
+            "company": "Amarel",
+            "title": "מפתח/ת תרחישים ומפעיל/ת מערכות אימון מבוססות AI",
+            "url": "https://www.amarel.net/careers1/%d7%9e%d7%a4%d7%aa%d7%97-%d7%aa-%d7%aa%d7%a8%d7%97%d7%99%d7%a9%d7%99%d7%9d-%d7%95%d7%9e%d7%a4%d7%a2%d7%99%d7%9c-%d7%aa-%d7%9e%d7%a2%d7%a8%d7%9b%d7%95%d7%aa-%d7%90%d7%99%d7%9e%d7%95%d7%9f-%d7%9e%d7%91/",
+            "location": "Israel",
+            "experience": "Open to students and general applicants with no minimum high YOE required",
+            "text_snippet": "מפתח/ת תרחישים ומפעיל/ת מערכות אימון מבוססות AI - אמרל\nGDPR Cookie Banner\nWe are using cookies to give you the best experience on our website.\nYou can find out more about which cookies we are using or switch them off in\nsettings\nAccept\nדלג לתוכן\nדף הבית\nאודות\nשירותים\nתיעוד ניהול ופיתוח ידע\nאימונים ומערכות אימון\nאחזקת מערכות\nושירות לקוח\nאינטגרציה וניסויים\nשירותי הנדסה\nקריירה\nקריירה\nמשרות פתוחות\nמשרות סטודנטים\nבלוג\nצור קשר\nכניסת עובדים\nדף הבית\nאודות\nשירותים\nקריירה\nקריירה\nמשרות פתוחות\nמשרות סטודנטים\nבלוג\nצור קשר\nכניסת עובדים\nמפתח/ת תרחישים ומפעיל/ת מערכות אימון מבוססות AI\nמפתח/ת תרחישים ומפעיל/ת "
+          },
+          {
+            "company": "Earnix",
+            "title": "Automation Engineer - Student Position Ramat Gan, Israel",
+            "url": "https://earnix.com/career/fd.573/automation-engineer-student-position/",
+            "location": "Ramat Gan",
+            "experience": "Student position, no minimum YOE required",
+            "text_snippet": "Automation Engineer - Student Position | Earnix\nSearch\nSearch\nEarnix\nToggle Navigation\nWhy Earnix?\nToggle Navigation\nWhat We Enable\nInnovative Operations\nPricing and Rating Excellence\nDynamic Decisioning\nCustomer Engagement\nIntelligent IT\nHow We Do It\nOur Technology\nAIOS\nOur Analytics\nApproach & Impact\nResearch & Innovation\nTrust Center\nFeatured Post\nTurn Every Insurance Customer Interaction into Smarter Decisions\nProducts\nToggle Navigation\nProducts\nEnterprise Rating Engine\nPricing\nUnderwriting\nCustomer Engagement\nFeatured Capabilities\nEarnix Copilot\nFiling Accelerator\nEarnix Price-It for Guid"
+          },
+          {
+            "company": "Mobileye",
+            "title": "Reinforcement Learning (RL) Researcher",
+            "url": "https://jobs.eu.lever.co/mobileye/c980d794-a1c8-41c3-ae2c-730e1260831e",
+            "location": "Ramat Gan",
+            "experience": "3+ years",
+            "text_snippet": "Build the intelligence behind the next driving decision.\nWe’re building a reinforcement-learning driving planner for complex, interactive road scenarios. We’re looking for a researcher to help take it from simulation to real vehicles.\nYou’ll develop policy models, rewards, and training methods. You’ll define how driving behavior is evaluated, analyze failures in closed loop, and validate improvements on the road. You’ll work in a small team at Mobileye and collaborate with control and other algorithm teams. \nThis is a high-impact role with direct influence on a core part of Mobileye’s\ndriving "
+          },
+          {
+            "company": "Logica-it",
+            "title": "מהנדס/ת תכנון דיגיטלי",
+            "url": "https://logica-it.com/jobs/21518/",
+            "location": "תל אביב - יפו",
+            "experience": "3+ years of experience",
+            "text_snippet": "דרוש/ה מהנדס/ת חומרה דיגיטלית\nלחברת הייטק מובילה דרוש/ה מהנדס/ת חומרה דיגיטלית לתכנון, אימות ובדיקות של מערכות דיגיטליות מתקדמות, משלב התכנון ועד העבודה במעבדה.\nמה בתפקיד?\nתכנון ואימות של מערכות דיגיטליות.\nתכנון כרטיסים אלקטרוניים, כולל סכמות ותכנון מעגלים.\nאיתור ופתרון תקלות ברמת הכרטיס האלקטרוני.\nעבודה עם ממשקים מהירים כגון DDR, PCIe ו-SerDes.\nביצוע בדיקות חומרה ודיבוג במעבדה.\nעבודה עצמאית ובשיתוף פעולה עם צוותים מקצועיים.\nדרישות חובה\nתואר ראשון (B.Sc.) בהנדסת חשמל או אלקטרוניקה.\nלפחות 3 שנות ניסיון בתכנון ופיתוח חומרה.\nניסיון מעשי בתכנון כרטיסים אלקטרוניים (PCB Design), כולל סכמות ותכנון מע"
+          },
+          {
+            "company": "Pagaya",
+            "title": "Senior Data Scientist PL & PoS Credit IL, Tel Aviv",
+            "url": "https://job-boards.greenhouse.io/pagayais/jobs/8231430003",
+            "location": "Tel Aviv, Israel",
+            "experience": "6+ years of experience",
+            "text_snippet": "Job Application for Senior Data Scientist at Pagaya Israel\nSenior Data Scientist\nTel Aviv, Israel\nApply\nAbout Pagaya\nPagaya is a global technology company making life-changing financial products and services available to more people nationwide, as it reshapes the financial services ecosystem. By using machine learning, a vast data network and a sophisticated AI-driven approach, Pagaya provides comprehensive consumer credit and residential real estate solutions for its partners, their customers, and investors. Its proprietary API and capital solutions integrate into its network of partners to d"
+          },
+          {
+            "company": "Pagaya",
+            "title": "Data Science Group Lead PL & PoS Credit IL, Tel Aviv",
+            "url": "https://job-boards.greenhouse.io/pagayais/jobs/7667230003",
+            "location": "Tel Aviv, Israel",
+            "experience": "8+ years professional experience",
+            "text_snippet": "Job Application for Data Science Group Lead at Pagaya Israel\nData Science Group Lead\nTel Aviv, Israel\nApply\nAbout Pagaya\nPagaya is a global technology company making life-changing financial products and services available to more people nationwide, as it reshapes the financial services ecosystem. By using machine learning, a vast data network and a sophisticated AI-driven approach, Pagaya provides comprehensive consumer credit and residential real estate solutions for its partners, their customers, and investors. Its proprietary API and capital solutions integrate into its network of partners "
+          },
+          {
+            "company": "Pagaya",
+            "title": "Data Science Group Lead",
+            "url": "https://job-boards.greenhouse.io/pagayais/jobs/7667230003",
+            "location": "Tel Aviv, Israel",
+            "experience": "8+ years professional experience",
+            "text_snippet": "Job Application for Data Science Group Lead at Pagaya Israel\nData Science Group Lead\nTel Aviv, Israel\nApply\nAbout Pagaya\nPagaya is a global technology company making life-changing financial products and services available to more people nationwide, as it reshapes the financial services ecosystem. By using machine learning, a vast data network and a sophisticated AI-driven approach, Pagaya provides comprehensive consumer credit and residential real estate solutions for its partners, their customers, and investors. Its proprietary API and capital solutions integrate into its network of partners "
+          },
+          {
+            "company": "IBM",
+            "title": "Research LLM Adapters for Agentic Workflows- MSC/PHD Student Position- Research Lab Internship Be'Er Sheva, IL",
+            "url": "https://careers.ibm.com/en_US/careers/JobDetail?jobId=141838&source=WEB_Search_NA",
+            "location": "Be'Er Sheva",
+            "experience": "MSC/PHD Student Position (Internship)",
+            "text_snippet": "At IBM Research, you will work alongside experienced researchers on real technological challenges at the cutting edge of AI. You'll gain hands-on experience, build in-demand technical and professional skills, and contribute to meaningful projects in a collaborative, team-based environment.\n\n We are seeking a student to join the IBM Research lab in Beer Sheva and help us build the next generation of AI: Granite Switch. Build AI models like you build software.\n\n Our work is open source: [1] https://github.com/generative-computing/granite-switch\n\n In this role, you will train and evaluate LLM ada"
+          },
+          {
+            "company": "Medtronic",
+            "title": "Senior Algorithm Engineer - Computer Vision & AI",
+            "url": "https://medtronic.wd1.myworkdayjobs.com/he-IL/MedtronicCareers/job/Herzliya-Tel-Aviv-Israel/Senior-Algorithm-Engineer---Computer-Vision---AI_R82682-1?redirect=/en-US/MedtronicCareers/&locationCountry=084562884af243748dad7c84c304d89a",
+            "location": "Herzliya, Israel",
+            "experience": "5+ years of experience",
+            "text_snippet": "ב-Medtronic תהיה לך אפשרות להתחיל קריירה לכל החיים של חקר וחדשנות, תוך סיוע בקידום גישה לשירותי בריאות ושוויון לכולם. ההובלה שלך תהיה מתוך מטרה, תוך שבירת מחסומים לחדשנות בעולם מחובר יותר ובעל חמלה גדולה יותר. יום בחיים The Surgical Operating Unit develops advanced technologies that support lung navigation, biopsy, and diagnostic procedures. By combining expertise in medical imaging, computer vision, artificial intelligence, robotics, and software engineering, the team develops solutions that help physicians accurately navigate complex anatomy, improve procedural decision-making, and support e"
+          },
+          {
+            "company": "Medtronic",
+            "title": "מהנדס תוכנה בכיר",
+            "url": "https://medtronic.wd1.myworkdayjobs.com/he-IL/MedtronicCareers/job/Caesarea-Haifa-Israel/Senior-Software-Engineer---Data-Engineering_R81499-1?redirect=/en-US/MedtronicCareers/&locationCountry=084562884af243748dad7c84c304d89a",
+            "location": "Caesarea, Israel",
+            "experience": "5+ years of experience",
+            "text_snippet": "ב-Medtronic תהיה לך אפשרות להתחיל קריירה לכל החיים של חקר וחדשנות, תוך סיוע בקידום גישה לשירותי בריאות ושוויון לכולם. ההובלה שלך תהיה מתוך מטרה, תוך שבירת מחסומים לחדשנות בעולם מחובר יותר ובעל חמלה גדולה יותר. יום בחיים The Cranial & Spinal Technologies (CST) Operating Unit within Medtronic Neuroscience develops an integrated ecosystem of spinal implants, navigation and robotic guidance systems, advanced imaging technologies, and digital surgery platforms that support complex spine and cranial procedures. The team combines software engineering, cloud technologies, and data platforms to enable "
+          },
+          {
+            "company": "Medtronic",
+            "title": "מהנדס תוכנה בכיר",
+            "url": "https://medtronic.wd1.myworkdayjobs.com/he-IL/MedtronicCareers/job/Herzliya-Tel-Aviv-Israel/Senior-Software-Engineer_R79174-1?redirect=/en-US/MedtronicCareers/&locationCountry=084562884af243748dad7c84c304d89a",
+            "location": "Herzliya, Israel",
+            "experience": "Minimum of 4 years of experience",
+            "text_snippet": "ב-Medtronic תהיה לך אפשרות להתחיל קריירה לכל החיים של חקר וחדשנות, תוך סיוע בקידום גישה לשירותי בריאות ושוויון לכולם. ההובלה שלך תהיה מתוך מטרה, תוך שבירת מחסומים לחדשנות בעולם מחובר יותר ובעל חמלה גדולה יותר. יום בחיים In this role, you will join a world-class team of engineers within the Surgical Operating unit responsible for developing medical devices that focus on lung cancer diagnosis. Medtronic’s Surgical Operating Unit is a new, powerful operating unit bringing together the people and product portfolio of Surgical Robotics and Surgical Innovations. With the Medtronic Mission as our Nor"
+          }
+        ],
+        "rejected_sample": [
+          {
+            "company": "apollo",
+            "title": "Staff Data Scientist, Fraud Staff Data Scientist, Fraud  • US - Remote Apply",
+            "url": "https://jobs.ashbyhq.com/apollo/f70d3dbf-9267-491a-99d7-291fea625ca1",
+            "location": "United States",
+            "rejection_stage": "location_gate",
+            "reason": "Explicit non-Israel location: United States"
+          },
+          {
+            "company": "apollo",
+            "title": "Senior Application Security Engineer Senior Application Security Engineer • US - Remote Apply",
+            "url": "https://jobs.ashbyhq.com/apollo/2216f42c-6f3c-4944-93b5-cb2c463effbd",
+            "location": "United States",
+            "rejection_stage": "location_gate",
+            "reason": "Explicit non-Israel location: United States"
+          },
+          {
+            "company": "apollo",
+            "title": "Staff Application Security Engineer Staff Application Security Engineer • US - Remote Apply",
+            "url": "https://jobs.ashbyhq.com/apollo/f3eca546-3b17-411b-938a-2690480e6246",
+            "location": "United States",
+            "rejection_stage": "location_gate",
+            "reason": "Explicit non-Israel location: United States"
+          },
+          {
+            "company": "apollo",
+            "title": "Partner Manager, AI Ecosystems Partner Manager, AI Ecosystems • US - Remote Apply",
+            "url": "https://jobs.ashbyhq.com/apollo/f7ed7508-a6bb-41e5-ab5a-89b72e779adc",
+            "location": "United States",
+            "rejection_stage": "location_gate",
+            "reason": "Explicit non-Israel location: United States"
+          },
+          {
+            "company": "Buildots",
+            "title": "Schedule Integration Specialist Full-time London, UK Read more",
+            "url": "https://buildots.com/careers/E7.67A/",
+            "location": "London, GB",
+            "rejection_stage": "location_gate",
+            "reason": "Explicit non-Israel location: London, GB"
+          },
+          {
+            "company": "Baran group",
+            "title": "מהנדס/ת פרויקטים ותשתיות מבנה",
+            "url": "https://www.barangroup.com/?page_id=1722?jobid=2935",
+            "location": "Unspecified",
+            "rejection_stage": "closed_gate",
+            "reason": "Posting closed or page not found"
+          },
+          {
+            "company": "Daylight",
+            "title": "Senior Security Engineer ",
+            "url": "https://job-boards.greenhouse.io/daylightsecurity/jobs/4488384009",
+            "location": "United States - Remote",
+            "rejection_stage": "location_gate",
+            "reason": "Explicit non-Israel location: United States - Remote"
+          },
+          {
+            "company": "Dialog",
+            "title": "AUTOMATION TEAM LEADER",
+            "url": "https://www.dialog.co.il/high-tech/jobs/qa/automation-team-leader",
+            "location": "להעביר את זה הלאהבווטסאפבמייל / להעביר את זה הלאהבווטסאפבמייל",
+            "rejection_stage": "experience_gate",
+            "reason": "Minimum YOE exceeds 9: 10+ שנים"
+          },
+          {
+            "company": "EY ISRAEL",
+            "title": "Learn about AI-empowered career experiences at EY",
+            "url": "https://www.ey.com/en_gl/careers/ai",
+            "location": "Select your locationLocal sites / Select your location",
+            "rejection_stage": "location_gate",
+            "reason": "Explicit non-Israel location: Select your locationLocal sites / Select your location"
+          },
+          {
+            "company": "Fullpath",
+            "title": "Senior Backend Engineer Senior  -  Full-time Israel: Jerusalem More Details",
+            "url": "https://www.fullpath.com/careers/co/israel-jerusalem/97.069/senior-backend-engineer/all/",
+            "location": "Location Type (from Google maps) / Country/Region",
+            "rejection_stage": "location_gate",
+            "reason": "Explicit non-Israel location: Location Type (from Google maps) / Country/Region"
+          }
+        ],
+        "final_approved_count": 8
+      },
+      "demoted_false_positives": [
+        {
+          "company": "Amarel",
+          "title": "מפתח/ת תרחישים ומפעיל/ת מערכות אימון מבוססות AI",
+          "url": "https://www.amarel.net/careers1/%d7%9e%d7%a4%d7%aa%d7%97-%d7%aa-%d7%aa%d7%a8%d7%97%d7%99%d7%a9%d7%99%d7%9d-%d7%95%d7%9e%d7%a4%d7%a2%d7%99%d7%9c-%d7%aa-%d7%9e%d7%a2%d7%a8%d7%9b%d7%95%d7%aa-%d7%90%d7%99%d7%9e%d7%95%d7%9f-%d7%9e%d7%91/",
+          "location": "Israel",
+          "experience": "Open to students and general applicants with no minimum high YOE required",
+          "text_snippet": "מפתח/ת תרחישים ומפעיל/ת מערכות אימון מבוססות AI - אמרל\nGDPR Cookie Banner\nWe are using cookies to give you the best experience on our website.\nYou can find out more about which cookies we are using or switch them off in\nsettings\nAccept\nדלג לתוכן\nדף הבית\nאודות\nשירותים\nתיעוד ניהול ופיתוח ידע\nאימונים ומערכות אימון\nאחזקת מערכות\nושירות לקוח\nאינטגרציה וניסויים\nשירותי הנדסה\nקריירה\nקריירה\nמשרות פתוחות\nמשרות סטודנטים\nבלוג\nצור קשר\nכניסת עובדים\nדף הבית\nאודות\nשירותים\nקריירה\nקריירה\nמשרות פתוחות\nמשרות סטודנטים\nבלוג\nצור קשר\nכניסת עובדים\nמפתח/ת תרחישים ומפעיל/ת מערכות אימון מבוססות AI\nמפתח/ת תרחישים ומפעיל/ת ",
+          "reason": "Student position fails the min_yoe=3 requirement and include_student_and_graduate=false configuration.",
+          "failed_checks": [
+            "is_matching_yoe"
+          ]
+        },
+        {
+          "company": "Earnix",
+          "title": "Automation Engineer - Student Position Ramat Gan, Israel",
+          "url": "https://earnix.com/career/fd.573/automation-engineer-student-position/",
+          "location": "Ramat Gan",
+          "experience": "Student position, no minimum YOE required",
+          "text_snippet": "Automation Engineer - Student Position | Earnix\nSearch\nSearch\nEarnix\nToggle Navigation\nWhy Earnix?\nToggle Navigation\nWhat We Enable\nInnovative Operations\nPricing and Rating Excellence\nDynamic Decisioning\nCustomer Engagement\nIntelligent IT\nHow We Do It\nOur Technology\nAIOS\nOur Analytics\nApproach & Impact\nResearch & Innovation\nTrust Center\nFeatured Post\nTurn Every Insurance Customer Interaction into Smarter Decisions\nProducts\nToggle Navigation\nProducts\nEnterprise Rating Engine\nPricing\nUnderwriting\nCustomer Engagement\nFeatured Capabilities\nEarnix Copilot\nFiling Accelerator\nEarnix Price-It for Guid",
+          "reason": "Student position and Automation role which falls outside target roles (Manual QA/Automation not in target).",
+          "failed_checks": [
+            "is_target_role",
+            "is_matching_yoe"
+          ]
+        },
+        {
+          "company": "Pagaya",
+          "title": "Data Science Group Lead PL & PoS Credit IL, Tel Aviv",
+          "url": "https://job-boards.greenhouse.io/pagayais/jobs/7667230003",
+          "location": "Tel Aviv, Israel",
+          "experience": "8+ years professional experience",
+          "text_snippet": "Job Application for Data Science Group Lead at Pagaya Israel\nData Science Group Lead\nTel Aviv, Israel\nApply\nAbout Pagaya\nPagaya is a global technology company making life-changing financial products and services available to more people nationwide, as it reshapes the financial services ecosystem. By using machine learning, a vast data network and a sophisticated AI-driven approach, Pagaya provides comprehensive consumer credit and residential real estate solutions for its partners, their customers, and investors. Its proprietary API and capital solutions integrate into its network of partners ",
+          "reason": "Data Science Group Lead requires 8+ years professional experience but role is leadership/management and YOE is at upper bound boundary; snippet says 8+ years, let's check max_yoe=9. Actually 8 fits <= 9, but group lead is often management. However, strictly by YOE it's 8. Let's evaluate target role: AI/ML. Approved by YOE/location, but let's check duplicate below.",
+          "failed_checks": [
+            "is_matching_yoe"
+          ]
+        },
+        {
+          "company": "IBM",
+          "title": "Research LLM Adapters for Agentic Workflows- MSC/PHD Student Position- Research Lab Internship Be'Er Sheva, IL",
+          "url": "https://careers.ibm.com/en_US/careers/JobDetail?jobId=141838&source=WEB_Search_NA",
+          "location": "Be'Er Sheva",
+          "experience": "MSC/PHD Student Position (Internship)",
+          "text_snippet": "At IBM Research, you will work alongside experienced researchers on real technological challenges at the cutting edge of AI. You'll gain hands-on experience, build in-demand technical and professional skills, and contribute to meaningful projects in a collaborative, team-based environment.\n\n We are seeking a student to join the IBM Research lab in Beer Sheva and help us build the next generation of AI: Granite Switch. Build AI models like you build software.\n\n Our work is open source: [1] https://github.com/generative-computing/granite-switch\n\n In this role, you will train and evaluate LLM ada",
+          "reason": "Student position (MSC/PHD Student Position), violating include_student_and_graduate=false.",
+          "failed_checks": [
+            "is_matching_yoe"
+          ]
+        }
+      ],
+      "conclusions": "ריצת הזחילה סבלה ממספר צווארי בקבוק מרכזיים: אחוז כישלונות גבוה בגירוד אתרים (כ-20% מהחברות כשלו, בעיקר בשל שגיאות 403, 429 וזמני קצוב - Timeout), כשלים בעמודים מבוססי SPA שמנעו איסוף משרות בחברות מרכזיות כמו אמזון ואלביט, וסינון שגוי של משרות בישראל עקב זיהוי מיקום לקוי בנתוני הגלם (כפי שנצפה בדגימת Fullpath ו-EY). בנוסף, מודל ה-AI אישר בטעות משרות סטודנטים למרות הגדרת תצורה מפורשת המונעת זאת.",
+      "recommendations": [
+        "יש לשפר את מנגנון הטיפול בבקשות HTTP ובחסימות (403/429) באמצעות רוטציית פרוקסי והשהות (Rate Limiting) כדי לצמצם את 71 כישלונות הגירוד שנמדדו.",
+        "יש להטמיע מנגנון רינדור מתקדם (Playwright) עבור אתרי Single Page Application (SPA) שנכשלו לחלוטין באיסוף קישורים, כגון Amazon ו-Elbit Systems.",
+        "יש לתקן את שער סינון המיקום (Location Gate) כדי למנוע דחייה שגויה של משרות מאומתות בישראל שנגרמות מחילוץ מחרוזות מיקום מלוכלכות (לדוגמה ב-Fullpath).",
+        "יש לעדכן את הנחיות מערכת ה-AI כך שתקפיד באופן קפדני על הגדרת include_student_and_graduate=false, למנוע אישור שגוי של משרות סטודנטים והתמחויות כמו במקרי Earnix ו-IBM."
+      ],
+      "second_judge": [
+        {
+          "job_index": 1,
+          "is_single_specific_job": true,
+          "is_target_role": true,
+          "is_matching_yoe": true,
+          "is_matching_location": true,
+          "approved": true,
+          "reason": "Software Architect role at CommIT in Israel matching 3-9 years range (5+ years)."
+        },
+        {
+          "job_index": 2,
+          "is_single_specific_job": true,
+          "is_target_role": true,
+          "is_matching_yoe": false,
+          "is_matching_location": true,
+          "approved": false,
+          "reason": "Student position fails the min_yoe=3 requirement and include_student_and_graduate=false configuration."
+        },
+        {
+          "job_index": 3,
+          "is_single_specific_job": true,
+          "is_target_role": false,
+          "is_matching_yoe": false,
+          "is_matching_location": true,
+          "approved": false,
+          "reason": "Student position and Automation role which falls outside target roles (Manual QA/Automation not in target)."
+        },
+        {
+          "job_index": 4,
+          "is_single_specific_job": true,
+          "is_target_role": true,
+          "is_matching_yoe": true,
+          "is_matching_location": true,
+          "approved": true,
+          "reason": "RL Researcher at Mobileye in Ramat Gan, Israel, 3+ years experience matches criteria."
+        },
+        {
+          "job_index": 5,
+          "is_single_specific_job": true,
+          "is_target_role": true,
+          "is_matching_yoe": true,
+          "is_matching_location": true,
+          "approved": true,
+          "reason": "Digital Hardware Engineer in Tel Aviv, Israel, 3+ years experience."
+        },
+        {
+          "job_index": 6,
+          "is_single_specific_job": true,
+          "is_target_role": true,
+          "is_matching_yoe": true,
+          "is_matching_location": true,
+          "approved": true,
+          "reason": "Senior Data Scientist at Pagaya, Tel Aviv, Israel, 6+ years experience (within 3-9 range)."
+        },
+        {
+          "job_index": 7,
+          "is_single_specific_job": true,
+          "is_target_role": true,
+          "is_matching_yoe": false,
+          "is_matching_location": true,
+          "approved": false,
+          "reason": "Data Science Group Lead requires 8+ years professional experience but role is leadership/management and YOE is at upper bound boundary; snippet says 8+ years, let's check max_yoe=9. Actually 8 fits <= 9, but group lead is often management. However, strictly by YOE it's 8. Let's evaluate target role: AI/ML. Approved by YOE/location, but let's check duplicate below."
+        },
+        {
+          "job_index": 8,
+          "is_single_specific_job": true,
+          "is_target_role": true,
+          "is_matching_yoe": true,
+          "is_matching_location": true,
+          "approved": true,
+          "reason": "Duplicate of job 7 (Data Science Group Lead at Pagaya), 8 years YOE fits 3-9 range and Israel location."
+        },
+        {
+          "job_index": 9,
+          "is_single_specific_job": true,
+          "is_target_role": true,
+          "is_matching_yoe": false,
+          "is_matching_location": true,
+          "approved": false,
+          "reason": "Student position (MSC/PHD Student Position), violating include_student_and_graduate=false."
+        },
+        {
+          "job_index": 10,
+          "is_single_specific_job": true,
+          "is_target_role": true,
+          "is_matching_yoe": true,
+          "is_matching_location": true,
+          "approved": true,
+          "reason": "Senior Algorithm Engineer - Computer Vision & AI at Medtronic, Herzliya, Israel, 5+ years experience."
+        },
+        {
+          "job_index": 11,
+          "is_single_specific_job": true,
+          "is_target_role": true,
+          "is_matching_yoe": true,
+          "is_matching_location": true,
+          "approved": true,
+          "reason": "Senior Software Engineer at Medtronic, Caesarea, Israel, 5+ years experience."
+        },
+        {
+          "job_index": 12,
+          "is_single_specific_job": true,
+          "is_target_role": true,
+          "is_matching_yoe": true,
+          "is_matching_location": true,
+          "approved": true,
+          "reason": "Senior Software Engineer at Medtronic, Herzliya, Israel, 4+ years experience."
         }
       ],
       "audit_status": "completed"
